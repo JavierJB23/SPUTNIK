@@ -1,0 +1,122 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:most:1.0-draft.1:manifest",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1.0-draft.1"
+    },
+    "package_id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9._-]{0,95}$"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 2147483647
+    },
+    "operation": {
+      "enum": [
+        "lesson_snapshot"
+      ]
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300
+    },
+    "language": {
+      "const": "es-RU"
+    },
+    "created": {
+      "type": "string",
+      "format": "date"
+    },
+    "author": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300
+    },
+    "provenance": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200000
+    },
+    "target": {
+      "type": "object",
+      "properties": {
+        "level_id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9._-]{0,95}$"
+        },
+        "module_id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9._-]{0,95}$"
+        },
+        "lesson_id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9._-]{0,95}$"
+        }
+      },
+      "required": [
+        "level_id",
+        "module_id",
+        "lesson_id"
+      ],
+      "additionalProperties": false
+    },
+    "content_file": {
+      "const": "content.json"
+    },
+    "content_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "required_capabilities": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "theory.basic",
+          "activity.single_choice",
+          "activity.text",
+          "exam.basic"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "dependencies": {
+      "type": "array",
+      "maxItems": 0
+    },
+    "resources": {
+      "type": "array",
+      "maxItems": 0
+    },
+    "editorial_status": {
+      "enum": [
+        "technical_fixture",
+        "draft",
+        "reviewed"
+      ]
+    }
+  },
+  "required": [
+    "schema_version",
+    "package_id",
+    "revision",
+    "operation",
+    "title",
+    "language",
+    "created",
+    "author",
+    "provenance",
+    "target",
+    "content_file",
+    "content_sha256",
+    "required_capabilities",
+    "dependencies",
+    "resources",
+    "editorial_status"
+  ],
+  "additionalProperties": false
+}

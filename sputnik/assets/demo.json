@@ -1,0 +1,199 @@
+{
+  "level": {
+    "id": "level-demo",
+    "revision": 1,
+    "title": "Nivel de prueba",
+    "title_ru": "",
+    "order": 1,
+    "status": "partial"
+  },
+  "module": {
+    "id": "demo-module",
+    "revision": 1,
+    "title": "Módulo de prueba",
+    "title_ru": "",
+    "order": 1,
+    "status": "partial",
+    "level_id": "level-demo"
+  },
+  "lesson": {
+    "id": "demo-lesson",
+    "revision": 1,
+    "title": "Demostración técnica — no académica",
+    "title_ru": "",
+    "order": 1,
+    "status": "partial",
+    "module_id": "demo-module",
+    "prerequisites": [],
+    "objectives": [
+      {
+        "id": "demo-objective",
+        "description": "Comprobar texto, tabla y cirílico."
+      }
+    ]
+  },
+  "theory": [
+    {
+      "id": "demo-section",
+      "revision": 1,
+      "title": "Muestra de estructura",
+      "order": 1,
+      "blocks": [
+        {
+          "id": "demo-heading",
+          "scope": "core",
+          "type": "heading",
+          "text": "Prueba de Unicode"
+        },
+        {
+          "id": "demo-paragraph",
+          "scope": "core",
+          "type": "paragraph",
+          "text": "Contenido sintético, no constituye una lección académica."
+        },
+        {
+          "id": "demo-table",
+          "scope": "core",
+          "type": "table",
+          "headers": [
+            "Cadena",
+            "Prueba"
+          ],
+          "rows": [
+            [
+              "Ё / ё",
+              "Cirílico"
+            ],
+            [
+              "Москва́",
+              "Acento combinante"
+            ],
+            [
+              "СПУТНИК",
+              "Mayúsculas"
+            ]
+          ]
+        },
+        {
+          "id": "demo-example",
+          "scope": "core",
+          "type": "example",
+          "ru": "Привет",
+          "es": "Hola"
+        }
+      ]
+    }
+  ],
+  "practice": [
+    {
+      "id": "demo-q1",
+      "revision": 1,
+      "objective_id": "demo-objective",
+      "theory_ids": [
+        "demo-section"
+      ],
+      "difficulty": "basic",
+      "skill": "reading",
+      "prompt": "Seleccione la cadena idéntica a СПУТНИК.",
+      "explanation": "Coincidencia exacta de cadena.",
+      "points": 1,
+      "type": "single_choice",
+      "options": [
+        {
+          "id": "opt-a",
+          "text": "СПУТНИК"
+        },
+        {
+          "id": "opt-b",
+          "text": "МОРЕ"
+        }
+      ],
+      "correct_option_id": "opt-a"
+    },
+    {
+      "id": "demo-q2",
+      "revision": 1,
+      "objective_id": "demo-objective",
+      "theory_ids": [
+        "demo-table"
+      ],
+      "difficulty": "basic",
+      "skill": "writing",
+      "prompt": "Copie exactamente la cadena ё.",
+      "explanation": "Prueba de conservación de Unicode.",
+      "points": 1,
+      "type": "text",
+      "accepted": [
+        "ё"
+      ],
+      "normalization": {
+        "nfc": true,
+        "trim": true,
+        "casefold": false,
+        "collapse_spaces": false,
+        "ignore_stress": false,
+        "yo_equivalent": false
+      },
+      "on_unmatched": "incorrect"
+    }
+  ],
+  "test_questions": [
+    {
+      "id": "demo-q3",
+      "revision": 1,
+      "objective_id": "demo-objective",
+      "theory_ids": [
+        "demo-section"
+      ],
+      "difficulty": "basic",
+      "skill": "reading",
+      "prompt": "Seleccione la cadena idéntica a МОРЕ.",
+      "explanation": "Coincidencia exacta de cadena.",
+      "points": 1,
+      "type": "single_choice",
+      "options": [
+        {
+          "id": "opt-a",
+          "text": "СПУТНИК"
+        },
+        {
+          "id": "opt-b",
+          "text": "МОРЕ"
+        }
+      ],
+      "correct_option_id": "opt-b"
+    }
+  ],
+  "tests": [
+    {
+      "id": "demo-test",
+      "revision": 1,
+      "title": "Test técnico",
+      "questions": [
+        {
+          "id": "demo-q3",
+          "revision": 1
+        }
+      ],
+      "duration_seconds": null,
+      "show_solutions": "after_submit"
+    }
+  ],
+  "provenance": {
+    "source": "Fixture sintético de ingeniería",
+    "notes": "No es material docente ni está aprobado para estudiar.",
+    "origin_kind": "technical",
+    "references": [],
+    "reviews": {
+      "linguistic": {
+        "status": "not_started"
+      },
+      "pedagogical": {
+        "status": "not_started"
+      },
+      "editorial": {
+        "status": "not_started"
+      }
+    }
+  }
+}

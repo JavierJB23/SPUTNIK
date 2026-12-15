@@ -1,0 +1,56 @@
+[
+  {
+    "id": "level-a1",
+    "parent": null,
+    "kind": "level",
+    "title": "A1",
+    "order": 1,
+    "status": "pending",
+    "legacy": "Pendiente de incorporar el currículo académico de Sputnik."
+  },
+  {
+    "id": "level-a2",
+    "parent": null,
+    "kind": "level",
+    "title": "A2",
+    "order": 2,
+    "status": "pending",
+    "legacy": "Currículo todavía no definido."
+  },
+  {
+    "id": "level-b1",
+    "parent": null,
+    "kind": "level",
+    "title": "B1",
+    "order": 3,
+    "status": "pending",
+    "legacy": "Currículo todavía no definido."
+  },
+  {
+    "id": "level-b2",
+    "parent": null,
+    "kind": "level",
+    "title": "B2",
+    "order": 4,
+    "status": "pending",
+    "legacy": "Currículo todavía no definido."
+  },
+  {
+    "id": "level-c1",
+    "parent": null,
+    "kind": "level",
+    "title": "C1",
+    "order": 5,
+    "status": "pending",
+    "legacy": "Currículo todavía no definido."
+  },
+  {
+    "id": "level-c2",
+    "parent": null,
+    "kind": "level",
+    "title": "C2",
+    "order": 6,
+    "status": "pending",
+    "legacy": "Currículo todavía no definido."
+  }
+]

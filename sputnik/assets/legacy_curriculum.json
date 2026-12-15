@@ -1,0 +1,236 @@
+[
+  {
+    "id": "level-a1",
+    "parent": null,
+    "kind": "level",
+    "title": "A1",
+    "order": 1,
+    "status": "partial",
+    "legacy": "Currículo provisional; no importado."
+  },
+  {
+    "id": "level-a2",
+    "parent": null,
+    "kind": "level",
+    "title": "A2",
+    "order": 2,
+    "status": "pending",
+    "legacy": "Currículo todavía no definido."
+  },
+  {
+    "id": "level-b1",
+    "parent": null,
+    "kind": "level",
+    "title": "B1",
+    "order": 3,
+    "status": "pending",
+    "legacy": "Currículo todavía no definido."
+  },
+  {
+    "id": "level-b2",
+    "parent": null,
+    "kind": "level",
+    "title": "B2",
+    "order": 4,
+    "status": "pending",
+    "legacy": "Currículo todavía no definido."
+  },
+  {
+    "id": "level-c1",
+    "parent": null,
+    "kind": "level",
+    "title": "C1",
+    "order": 5,
+    "status": "pending",
+    "legacy": "Currículo todavía no definido."
+  },
+  {
+    "id": "level-c2",
+    "parent": null,
+    "kind": "level",
+    "title": "C2",
+    "order": 6,
+    "status": "pending",
+    "legacy": "Currículo todavía no definido."
+  },
+  {
+    "id": "a1-m01",
+    "parent": "level-a1",
+    "kind": "module",
+    "title": "Fundamentos del idioma",
+    "order": 1,
+    "status": "partial",
+    "legacy": "Índice del manual original"
+  },
+  {
+    "id": "a1-l01",
+    "parent": "a1-m01",
+    "kind": "lesson",
+    "title": "El alfabeto cirílico (introducción y pronunciación)",
+    "order": 1,
+    "status": "partial",
+    "legacy": "Material original existente; no importado. "
+  },
+  {
+    "id": "a1-l02",
+    "parent": "a1-m01",
+    "kind": "lesson",
+    "title": "Saludos, despedidas y cortesía",
+    "order": 2,
+    "status": "partial",
+    "legacy": "Material original existente; no importado. "
+  },
+  {
+    "id": "a1-l03",
+    "parent": "a1-m01",
+    "kind": "lesson",
+    "title": "Pronombres personales y el verbo быть (“ser/estar”)",
+    "order": 3,
+    "status": "partial",
+    "legacy": "Material original existente; no importado. "
+  },
+  {
+    "id": "a1-l04",
+    "parent": "a1-m01",
+    "kind": "lesson",
+    "title": "Género de los sustantivos y concordancia básica",
+    "order": 4,
+    "status": "partial",
+    "legacy": "Material original existente; no importado. "
+  },
+  {
+    "id": "a1-l05",
+    "parent": "a1-m01",
+    "kind": "lesson",
+    "title": "Números, nacionalidades y profesiones",
+    "order": 5,
+    "status": "partial",
+    "legacy": "Material original existente; no importado. "
+  },
+  {
+    "id": "a1-m02",
+    "parent": "level-a1",
+    "kind": "module",
+    "title": "El corazón del ruso: casos, movimiento y vida cotidiana",
+    "order": 2,
+    "status": "partial",
+    "legacy": "Índice del manual original"
+  },
+  {
+    "id": "a1-l06",
+    "parent": "a1-m02",
+    "kind": "lesson",
+    "title": "Caso acusativo",
+    "order": 6,
+    "status": "partial",
+    "legacy": "Material original existente; no importado. "
+  },
+  {
+    "id": "a1-l07",
+    "parent": "a1-m02",
+    "kind": "lesson",
+    "title": "Caso dativo",
+    "order": 7,
+    "status": "partial",
+    "legacy": "Material original existente; no importado. "
+  },
+  {
+    "id": "a1-l08",
+    "parent": "a1-m02",
+    "kind": "lesson",
+    "title": "Caso preposicional",
+    "order": 8,
+    "status": "partial",
+    "legacy": "Material original existente; no importado. "
+  },
+  {
+    "id": "a1-l09",
+    "parent": "a1-m02",
+    "kind": "lesson",
+    "title": "Caso genitivo",
+    "order": 9,
+    "status": "partial",
+    "legacy": "Material original existente; no importado. Lección en redacción."
+  },
+  {
+    "id": "a1-l10",
+    "parent": "a1-m02",
+    "kind": "lesson",
+    "title": "Verbos de movimiento I",
+    "order": 10,
+    "status": "planned",
+    "legacy": "Prevista en el índice original."
+  },
+  {
+    "id": "a1-l11",
+    "parent": "a1-m02",
+    "kind": "lesson",
+    "title": "Vida cotidiana",
+    "order": 11,
+    "status": "planned",
+    "legacy": "Prevista en el índice original."
+  },
+  {
+    "id": "a1-m03",
+    "parent": "level-a1",
+    "kind": "module",
+    "title": "Comunicación real y tiempos verbales",
+    "order": 3,
+    "status": "planned",
+    "legacy": "Índice del manual original"
+  },
+  {
+    "id": "a1-l12",
+    "parent": "a1-m03",
+    "kind": "lesson",
+    "title": "Verbos y conjugaciones",
+    "order": 12,
+    "status": "planned",
+    "legacy": "Prevista en el índice original."
+  },
+  {
+    "id": "a1-l13",
+    "parent": "a1-m03",
+    "kind": "lesson",
+    "title": "Tiempo pasado",
+    "order": 13,
+    "status": "planned",
+    "legacy": "Prevista en el índice original."
+  },
+  {
+    "id": "a1-l14",
+    "parent": "a1-m03",
+    "kind": "lesson",
+    "title": "Tiempo futuro",
+    "order": 14,
+    "status": "planned",
+    "legacy": "Prevista en el índice original."
+  },
+  {
+    "id": "a1-l15",
+    "parent": "a1-m03",
+    "kind": "lesson",
+    "title": "Gustos y aficiones",
+    "order": 15,
+    "status": "planned",
+    "legacy": "Prevista en el índice original."
+  },
+  {
+    "id": "a1-l16",
+    "parent": "a1-m03",
+    "kind": "lesson",
+    "title": "La hora, fechas y clima",
+    "order": 16,
+    "status": "planned",
+    "legacy": "Prevista en el índice original."
+  },
+  {
+    "id": "a1-l17",
+    "parent": "a1-m03",
+    "kind": "lesson",
+    "title": "Cortesía y conversación práctica",
+    "order": 17,
+    "status": "planned",
+    "legacy": "Prevista en el índice original."
+  }
+]
