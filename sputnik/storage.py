@@ -1,11 +1,11 @@
-"""SQLite: schema version 1. No academic import or scoring in BLOCK 01."""
+"""SQLite: schema version 2; v1 tables preserved and academic repository additive."""
 import json
 import sqlite3
 from contextlib import contextmanager
 from pathlib import Path
 from .paths import BASE, data_dir
 
-SCHEMA_VERSION = 1
+SCHEMA_VERSION = 2
 DDL = [
 """CREATE TABLE nodes(id TEXT PRIMARY KEY, parent_id TEXT REFERENCES nodes(id), kind TEXT NOT NULL CHECK(kind IN ('level','module','lesson')), sort_order INTEGER NOT NULL, current_revision INTEGER NOT NULL CHECK(current_revision>=1), CHECK((kind='level' AND parent_id IS NULL) OR (kind!='level' AND parent_id IS NOT NULL)), FOREIGN KEY(id,current_revision) REFERENCES node_revisions(node_id,revision) DEFERRABLE INITIALLY DEFERRED)""",
 """CREATE TABLE node_revisions(node_id TEXT NOT NULL REFERENCES nodes(id), revision INTEGER NOT NULL CHECK(revision>=1), title TEXT NOT NULL, title_ru TEXT NOT NULL DEFAULT '', status TEXT NOT NULL CHECK(status IN ('available','partial','planned','pending')), provenance TEXT NOT NULL DEFAULT '', created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP, PRIMARY KEY(node_id,revision))""",
@@ -42,6 +42,9 @@ class Store:
             raise
 
     def migrate(self):
+        from .academic import DDL2, backup
+        current=self.db.execute('PRAGMA user_version').fetchone()[0]
+        if current==1: backup(self.db,self.path.parent/'backups','before-schema2')
         with self.transaction() as db:
             v = db.execute('PRAGMA user_version').fetchone()[0]
             if v > SCHEMA_VERSION:
@@ -49,6 +52,9 @@ class Store:
             if v == 0:
                 for sql in DDL: db.execute(sql)
                 db.execute('PRAGMA user_version=1')
+            if v in (0,1):
+                for sql in DDL2: db.execute(sql)
+                db.execute('PRAGMA user_version=2')
 
     def seed(self, seed_file=None):
         rows = json.loads((Path(seed_file) if seed_file else BASE / 'assets' / 'curriculum.json').read_text(encoding='utf-8'))
