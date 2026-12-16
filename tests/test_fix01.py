@@ -45,7 +45,12 @@ def make_old(base):
         db.execute("INSERT INTO sessions(id,lesson_id,lesson_revision,mode,state,snapshot_json) VALUES('old-session','a1-l03',1,'test','draft','{}')")
         db.execute("INSERT INTO responses VALUES('old-session','q',1,'Москва́',NULL,'pending')")
         db.execute("INSERT INTO content_revisions(content_id,revision,lesson_id,section,payload_json) VALUES('test-content',1,'a1-l03','theory','{}')")
-    s.close(); (old/'resources').mkdir(); (old/'resources'/'ёлка.txt').write_text('Ё',encoding='utf-8'); (old/'backups').mkdir();(old/'backups'/'old.txt').write_text('backup'); return old
+    s.close();
+    with sqlite3.connect(old/'most.sqlite3') as db:
+        db.execute('DROP VIEW academic_current')
+        for table in ('academic_revisions','academic_entities','academic_packages','academic_blobs','academic_import_log','academic_visits'): db.execute('DROP TABLE '+table)
+        db.execute('PRAGMA user_version=1')
+    (old/'resources').mkdir(); (old/'resources'/'ёлка.txt').write_text('Ё',encoding='utf-8'); (old/'backups').mkdir();(old/'backups'/'old.txt').write_text('backup'); return old
 
 
 def test_legacy_migration(tmp_path):
@@ -163,7 +168,7 @@ def test_review_metadata_required():
 
 
 def test_brand_resources():
-    assert VERSION=='СПУТНИК v0.1 — BLOCK 01 — FIX02'
+    assert VERSION=='СПУТНИК v0.1 — BLOCK 02 — BUILD01'
     for name in ['sputnik-icon.png','sputnik-logo.png','identity-preview.png']:
         assert (BASE/'assets'/name).read_bytes().startswith(b'\x89PNG\r\n\x1a\n')
     for name in ['sputnik-icon.svg','sputnik-logo.svg']:

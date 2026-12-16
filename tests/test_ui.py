@@ -24,14 +24,15 @@ def win(app,tmp_path):
 def test_navigation(win):
     assert win.stack.currentIndex()==0
     win.nav[1].click(); assert win.stack.currentIndex()==1
-    win.tree.setCurrentItem(win.items['a1-l03'])
-    assert 'быть' in win.lesson_title.text()
+    assert 'a1-l03' not in win.items # old Word index is archived, not the new A1
+    win.tree.setCurrentItem(win.items['level-a1']); assert not win.tabs.isVisible()
     assert [win.tabs.tabText(i) for i in range(win.tabs.count())]==['TEORÍA','EJERCICIOS','TEST']
-    win.nav[0].click(); assert win.metric_labels[1].text()=='1' and win.metric_labels[2].text()=='0'
-    assert 'быть' in win.home_last.text()
+    win.store.visit('a1-l03') # historic record retained, never counted in the new course
+    win.nav[0].click(); assert win.metric_labels[1].text()=='0' and win.metric_labels[2].text()=='0'
+    assert 'Pendiente de incorporar' in win.home_last.text()
     win.resume.click(); assert win.stack.currentIndex()==1
     win.nav[2].click(); assert win.stack.currentIndex()==2
-    assert win.store.stats()['visited']==1
+    assert 'быть' in win.legacy_browser.toPlainText() and win.store.stats()['visited']==1
     win.nav[3].click(); assert win.stack.currentIndex()==3
 
 def test_demo_unicode(win):
@@ -120,3 +121,40 @@ def test_current_curriculum_message(app,tmp_path):
         assert s.node('level-a1')['provenance']=='Nuevo currículo A1 pendiente de aprobación.'
         assert s.stats()['visited']==0
     finally:w.close();s.close()
+
+# Additional mandatory Qt tests for the real BLOCK 02 surfaces.
+def test_block02_curriculum_and_library(app,tmp_path):
+    from sputnik.academic import Academy
+    s=Store(tmp_path/'current.sqlite3');w=Window(s);w.show();app.processEvents()
+    try:
+        p=BASE.parent/'examples'/'block02'/'SPUTNIK_CURRICULO_A1_v1.1.sputnik';w.academy.import_files([p]);w.refresh_after_write();w.navigate(1)
+        root=w.items['a1-official'];assert root.childCount()==8;assert sum(root.child(i).childCount() for i in range(8))==32
+        w.tree.setCurrentItem(root);app.processEvents();assert not w.tabs.isVisible() and w.overview.isVisible()
+        w.tree.setCurrentItem(w.items['a1-official-l01']);app.processEvents();assert w.tabs.isVisible();assert 'Objetivos' in w.browsers[0].toPlainText();assert 'Todavía no hay teoría publicada' in w.browsers[0].toPlainText()
+        w.navigate(0);assert [v.text() for v in w.metric_labels]==['32','1','0','0']
+        w.navigate(2);assert w.library_tabs.tabText(0)=='Contenido';assert w.lib_tree.topLevelItemCount()==155
+        w.lib_search.setText('a1-official-l01');assert w.lib_tree.topLevelItemCount()>0
+    finally:w.close();s.close()
+
+
+def test_block02_demo_and_history(app,tmp_path):
+    s=Store(tmp_path/'current.sqlite3');w=Window(s);w.show();app.processEvents()
+    try:
+        p=BASE.parent/'examples'/'block02'/'01-leccion-tecnica.sputnik';w.academy.import_files([p]);w.refresh_after_write();w.navigate(2);assert w.lib_tree.topLevelItemCount()==10
+        w.lib_scope.setCurrentText('Curso');assert w.lib_tree.topLevelItemCount()==0;w.lib_scope.setCurrentText('Demostración');assert w.lib_tree.topLevelItemCount()==10
+        w.lib_tree.setCurrentItem(w.lib_tree.topLevelItem(0));assert w.rev_tree.topLevelItemCount()==1
+        w.library_tabs.setCurrentIndex(2);assert w.hist_tree.topLevelItemCount()==1
+        w.navigate(0);assert w.metric_labels[0].text()=='0'
+    finally:w.close();s.close()
+
+
+def test_block02_validation_moved(win):
+    win.navigate(3);assert 'Biblioteca' in win.nav[2].text();assert win.demo_tabs.count()==3;assert win.windowTitle()=='СПУТНИК — Academia de Lengua Rusa'
+
+
+@pytest.mark.parametrize('width,height',[(780,520),(900,600),(1240,800)])
+def test_block02_layout(win,app,width,height):
+    win.resize(width,height);app.processEvents()
+    for i in range(4):
+        win.navigate(i);app.processEvents();assert win.stack.currentWidget().isVisible()
+    assert all(not b.icon().isNull() for b in win.nav)

@@ -80,7 +80,7 @@ def test_existing_profile_unchanged(tmp_path):
     try:
         assert s.last_lesson()['id']=='a1-l03';assert s.stats()['visited']==1
         assert s.db.execute("SELECT value FROM settings WHERE key='custom'").fetchone()[0]=='Ё'
-        assert s.db.execute('PRAGMA user_version').fetchone()[0]==SCHEMA_VERSION==1
+        assert s.db.execute('PRAGMA user_version').fetchone()[0]==SCHEMA_VERSION==2
     finally:s.close()
     assert path.read_bytes()==before
 
@@ -89,5 +89,5 @@ def test_brand_wiring_and_version():
     source=(BASE/'app.py').read_text(encoding='utf-8');spec=(BASE.parent/'SPUTNIK.spec').read_text(encoding='utf-8');workflow=(BASE.parent/'.github/workflows/build-windows.yml').read_text(encoding='utf-8')
     assert "brand_pixmap('sputnik-logo.png'" in source and "brand_pixmap('sputnik-icon.png'" in source
     assert 'homeOfficialLogo' in source and 'sidebarOfficialIcon' in source
-    assert "icon='sputnik/assets/sputnik.ico'" in spec and 'FIX02-Windows' in workflow
+    assert "icon='sputnik/assets/sputnik.ico'" in spec and 'BLOCK02-BUILD01-Windows' in workflow
     assert 'SPUTNIK_REQUIRE_QT' in workflow and 'dist/SPUTNIK.exe' in workflow
