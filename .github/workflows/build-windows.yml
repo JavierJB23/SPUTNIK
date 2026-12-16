@@ -1,4 +1,4 @@
-name: SPUTNIK Windows — BLOCK 01 FIX02
+name: SPUTNIK Windows — BLOCK 02 BUILD01
 on:
   workflow_dispatch:
 permissions:
@@ -18,19 +18,22 @@ jobs:
         env:
           QT_QPA_PLATFORM: offscreen
           SPUTNIK_REQUIRE_QT: "1"
-        run: python -m pytest -v
+        shell: pwsh
+        run: |
+          python -m pytest -v --junitxml=pytest-windows.xml
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Qt layout at scale 125 percent
         env:
           QT_QPA_PLATFORM: offscreen
           QT_SCALE_FACTOR: '1.25'
           SPUTNIK_REQUIRE_QT: '1'
-        run: python -m pytest -v tests/test_ui.py -k "brand_layout or smaller_window"
+        run: python -m pytest -v tests/test_ui.py -k "brand_layout or smaller_window or block02_layout"
       - name: Qt layout at scale 150 percent
         env:
           QT_QPA_PLATFORM: offscreen
           QT_SCALE_FACTOR: '1.5'
           SPUTNIK_REQUIRE_QT: '1'
-        run: python -m pytest -v tests/test_ui.py -k "brand_layout or smaller_window"
+        run: python -m pytest -v tests/test_ui.py -k "brand_layout or smaller_window or block02_layout"
       - name: Build standalone EXE
         run: python -m PyInstaller --clean --noconfirm SPUTNIK.spec
       - name: Smoke test packaged EXE
@@ -39,7 +42,9 @@ jobs:
           $env:LOCALAPPDATA = Join-Path $env:RUNNER_TEMP 'SPUTNIK-smoke-localappdata'
           New-Item -ItemType Directory -Force $env:LOCALAPPDATA | Out-Null
           $env:QT_QPA_PLATFORM = 'offscreen'
-          $p = Start-Process -FilePath 'dist/SPUTNIK.exe' -ArgumentList '--smoke-test' -PassThru
+          # A fixture is passed only for validation; the EXE has no runtime dependence on it.
+          $sample = (Resolve-Path 'examples/block02/01-leccion-tecnica.sputnik').Path
+          $p = Start-Process -FilePath 'dist/SPUTNIK.exe' -ArgumentList @('--smoke-test','--smoke-package',('"' + $sample + '"')) -PassThru
           if (-not $p.WaitForExit(60000)) { $p.Kill(); throw 'Smoke test timeout' }
           if ($p.ExitCode -ne 0) { throw "EXE returned $($p.ExitCode)" }
           if (-not (Test-Path (Join-Path $env:LOCALAPPDATA 'SPUTNIK/sputnik.sqlite3'))) { throw 'DB not created' }
@@ -53,21 +58,39 @@ jobs:
           $bmp = $ico.ToBitmap()
           try { $bmp.Save((Join-Path (Split-Path $exe) 'icon-inspection.png'), [System.Drawing.Imaging.ImageFormat]::Png) }
           finally { $bmp.Dispose(); $ico.Dispose() }
+      - name: Hash and antivirus availability
+        shell: pwsh
+        run: |
+          Get-FileHash dist/SPUTNIK.exe -Algorithm SHA256 | Format-List | Out-File dist/SHA256.txt
+          try {
+            $status = Get-MpComputerStatus -ErrorAction Stop
+            $status | Select-Object AntivirusEnabled,RealTimeProtectionEnabled,AntivirusSignatureVersion | Format-List | Out-File dist/antivirus.txt
+            if ($status.AntivirusEnabled) {
+              Start-MpScan -ScanType CustomScan -ScanPath (Resolve-Path dist/SPUTNIK.exe).Path -ErrorAction Stop
+              'Custom scan command completed; consult runner logs and security events. Not a guarantee of safety.' | Out-File dist/antivirus.txt -Append
+              Get-MpThreatDetection -ErrorAction Stop | Format-List | Out-File dist/antivirus.txt -Append
+              if (-not (Test-Path dist/SPUTNIK.exe)) { throw 'EXE missing after antivirus scan' }
+            } else { 'Antivirus disabled/unavailable on runner; not scanned.' | Out-File dist/antivirus.txt -Append }
+          } catch { "Scan not verified: $_" | Out-File dist/antivirus.txt -Append }
+          if (-not (Test-Path dist/SPUTNIK.exe)) { throw 'EXE missing' }
       - uses: actions/upload-artifact@v4
         with:
-          name: SPUTNIK-v0.1-BLOCK01-FIX02-Windows
+          name: SPUTNIK-v0.1-BLOCK02-BUILD01-Windows
+          path: dist/SPUTNIK.exe
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SPUTNIK-v0.1-BLOCK02-BUILD01-Validacion
           path: |
-            dist/SPUTNIK.exe
             dist/icon-inspection.png
+            dist/SHA256.txt
+            dist/antivirus.txt
+            pytest-windows.xml
             README.md
-            docs/CHECKLIST_WINDOWS.md
+            docs/*.md
+            docs/*.txt
             examples/*.sputnik
             examples/*.most
-            docs/TRANSICION.md
-            sputnik/assets/identity-preview.png
-            sputnik/assets/sputnik.ico
-            docs/IDENTIDAD.md
-            docs/COMPARACION_IDENTIDAD.png
-            docs/ICONOS_RESOLUCIONES.png
-            docs/PREVISUALIZACION_CAMPUS.png
+            examples/block02/*.sputnik
+            sputnik/schemas/**
           if-no-files-found: error
