@@ -6,10 +6,17 @@ if os.environ.get('SPUTNIK_REQUIRE_QT') == '1':
 else:
     pytest.importorskip('PySide6')
 from PySide6.QtWidgets import QApplication
+from PySide6.QtCore import Qt
 from sputnik.app import Window
 from sputnik.storage import Store
 from sputnik.paths import BASE
 LEGACY=BASE/"assets"/"legacy_curriculum.json"
+
+def capture(widget,name,app):
+    directory=os.environ.get('SPUTNIK_CAPTURE_DIR')
+    if directory:
+        from pathlib import Path
+        path=Path(directory);path.mkdir(parents=True,exist_ok=True);app.processEvents();assert widget.grab().save(str(path/(name+'.png')))
 
 @pytest.fixture(scope='module')
 def app():
@@ -84,7 +91,7 @@ def test_official_brand_widgets(win,app):
     side=win.findChild(QLabel,'sidebarOfficialIcon');assert side and not side.pixmap().isNull()
     assert side.pixmap().devicePixelRatio()==2.0
     from sputnik.app import brand_pixmap
-    assert win.home_logo.pixmap().toImage()==brand_pixmap('sputnik-logo.png',286,240).toImage()
+    assert win.home_logo.pixmap().toImage()==brand_pixmap('sputnik-logo.png',220,168).toImage()
     assert side.pixmap().toImage()==brand_pixmap('sputnik-icon.png',112,112).toImage()
     assert not win.windowIcon().pixmap(32,32).isNull()
     assert win.findChild(QLabel,'brand') is None
@@ -106,7 +113,7 @@ def test_load_official_svg_png(app,name):
 def test_brand_layout(win,app,width,height):
     win.resize(width,height);app.processEvents()
     win.navigate(0);app.processEvents();assert win.home_logo.isVisible()
-    assert win.home_logo.width()>=250
+    assert win.home_logo.pixmap().deviceIndependentSize().width()>=180
     for i in range(4):
         win.navigate(i);app.processEvents();assert win.stack.currentWidget().isVisible()
 
@@ -132,7 +139,7 @@ def test_block02_curriculum_and_library(app,tmp_path):
         w.tree.setCurrentItem(root);app.processEvents();assert not w.tabs.isVisible() and w.overview.isVisible()
         w.tree.setCurrentItem(w.items['a1-official-l01']);app.processEvents();assert w.tabs.isVisible();assert 'Objetivos' in w.browsers[0].toPlainText();assert 'Todavía no hay teoría publicada' in w.browsers[0].toPlainText()
         w.navigate(0);assert [v.text() for v in w.metric_labels]==['32','1','0','0']
-        w.navigate(2);assert w.library_tabs.tabText(0)=='Contenido';assert w.lib_tree.topLevelItemCount()==155
+        w.navigate(2);assert w.library_tabs.tabText(0)=='Contenido';assert w.lib_tree.topLevelItemCount()==1;w.inventory.setChecked(True);assert w.lib_tree.topLevelItemCount()==155
         w.lib_search.setText('a1-official-l01');assert w.lib_tree.topLevelItemCount()>0
     finally:w.close();s.close()
 
@@ -140,7 +147,7 @@ def test_block02_curriculum_and_library(app,tmp_path):
 def test_block02_demo_and_history(app,tmp_path):
     s=Store(tmp_path/'current.sqlite3');w=Window(s);w.show();app.processEvents()
     try:
-        p=BASE.parent/'examples'/'block02'/'01-leccion-tecnica.sputnik';w.academy.import_files([p]);w.refresh_after_write();w.navigate(2);assert w.lib_tree.topLevelItemCount()==10
+        p=BASE.parent/'examples'/'block02'/'01-leccion-tecnica.sputnik';w.academy.import_files([p]);w.refresh_after_write();w.navigate(2);assert w.lib_tree.topLevelItemCount()==1;w.inventory.setChecked(True);assert w.lib_tree.topLevelItemCount()==10
         w.lib_scope.setCurrentText('Curso');assert w.lib_tree.topLevelItemCount()==0;w.lib_scope.setCurrentText('Demostración');assert w.lib_tree.topLevelItemCount()==10
         w.lib_tree.setCurrentItem(w.lib_tree.topLevelItem(0));assert w.rev_tree.topLevelItemCount()==1
         w.library_tabs.setCurrentIndex(2);assert w.hist_tree.topLevelItemCount()==1
@@ -158,3 +165,54 @@ def test_block02_layout(win,app,width,height):
     for i in range(4):
         win.navigate(i);app.processEvents();assert win.stack.currentWidget().isVisible()
     assert all(not b.icon().isNull() for b in win.nav)
+
+# FIX02: visual routes, hierarchy, Spanish labels, and persisted curriculum.
+def test_fix02_card_navigation_and_materials(app,tmp_path):
+    s=Store(tmp_path/'official.sqlite3');w=Window(s);w.show();app.processEvents()
+    try:
+        p=BASE.parent/'examples'/'block02'/'SPUTNIK_CURRICULO_A1_v1.1.sputnik';w.academy.import_files([p]);w.refresh_after_write();capture(w,'01-inicio',app);w.navigate(1);app.processEvents()
+        assert len(w.card_specs)==6 and not w.quick_tree.isChecked();capture(w,'02-niveles',app)
+        w.open_course('a1-official');assert len(w.card_specs)==17;capture(w,'03-nivel-a1',app) # 8 modules, final exam, 8 annexes
+        mod=w.academy.course_children('a1-official')[0];w.open_course(mod['id']);assert len(w.card_specs)==5;capture(w,'04-modulo',app)
+        w.open_course('a1-official-l01');assert w.tabs.isVisible() and w.academy.stats()['visited']==1;capture(w,'05-leccion',app)
+        w.navigate(2);w.navigate(1);assert w.current_course=='a1-official-l01'
+        w.navigate(2);assert w.lib_scope.itemData(1)=='course' and w.lib_scope.itemText(1)=='Curso';assert w.lib_type.findText('Lección')>=0
+        w.lib_search.setText('El alfabeto cirílico');assert w.lib_tree.topLevelItemCount()==1;capture(w,'06-biblioteca',app)
+        w.inventory.setChecked(True);items=w.lib_tree.findItems('El alfabeto cirílico',Qt.MatchFlag.MatchExactly,0);assert items;w.lib_tree.setCurrentItem(items[0]);assert w.material_tabs.count()==3;capture(w,'07-inventario',app)
+        assert 'Objetivos' in w.lib_detail.toPlainText();assert 'Test de lección' in w.material_browsers[2].toPlainText()
+        w.library_tabs.setCurrentIndex(2);w.hist_tree.setCurrentItem(w.hist_tree.topLevelItem(0));assert 'Lección: 32' in w.hist_detail.toPlainText();assert '"added"' not in w.hist_detail.toPlainText();capture(w,'08-historial',app)
+        assert len(w.academy.entries())==155
+    finally:w.close();s.close()
+
+@pytest.mark.parametrize('width,height',[(780,520),(900,600),(1240,800)])
+def test_fix02_accessible_controls(win,app,width,height):
+    win.resize(width,height);app.processEvents();win.navigate(0);app.processEvents();home=win.stack.currentWidget();assert win.resume.isEnabled();home.ensureWidgetVisible(win.resume);app.processEvents();assert home.viewport().rect().intersects(win.resume.rect().translated(win.resume.mapTo(home.viewport(),win.resume.rect().topLeft())))
+    win.navigate(2);app.processEvents();assert win.lib_scope.isEnabled();win.lib_scope.showPopup();app.processEvents();assert win.lib_scope.view().isVisible();capture(win.lib_scope.view(),'10-desplegable-'+str(width),app);win.lib_scope.hidePopup()
+    assert win.create_button.isEnabled() and win.more_button.isEnabled()
+
+def test_fix02_simple_editor_preserves_data(app,tmp_path,monkeypatch):
+    import copy
+    from PySide6.QtWidgets import QDialog,QLineEdit,QTabWidget
+    s=Store(tmp_path/'edit.sqlite3');w=Window(s);p=BASE.parent/'examples'/'block02'/'SPUTNIK_CURRICULO_A1_v1.1.sputnik';w.academy.import_files([p]);original=w.academy.entry('a1-official-l01');captured=[]
+    try:
+        def edit(dialog):
+            tabs=dialog.findChild(QTabWidget);assert tabs.currentIndex()==0 and tabs.tabText(1)=='Opciones avanzadas';dialog.show();capture(dialog,'11-editor-sencillo',app);tabs.setCurrentIndex(1);capture(dialog,'12-editor-avanzado',app);tabs.setCurrentIndex(0)
+            dialog.findChild(QLineEdit,'editTitle').setText('Título de prueba')
+            dialog.findChild(QLineEdit,'editReason').setText('Regresión sin publicar');dialog.hide()
+            return QDialog.DialogCode.Accepted
+        monkeypatch.setattr(QDialog,'exec',edit);monkeypatch.setattr(w,'local_edit',lambda e,scope,op:captured.append((copy.deepcopy(e),scope,op)))
+        w.edit_dialog(original,'course',False);assert len(captured)==1;edited,scope,operation=captured[0]
+        assert edited['id']==original['id'] and edited['revision']==2 and edited['editorial']=='draft'
+        assert edited['data']==original['data'] and edited['refs']==original['refs'];assert w.academy.entry(original['id'])==original
+    finally:w.close();s.close()
+
+def test_fix02_context_menu_and_revision(app,tmp_path):
+    s=Store(tmp_path/'context.sqlite3');w=Window(s);w.show();app.processEvents()
+    try:
+        p=BASE.parent/'examples'/'block02'/'SPUTNIK_CURRICULO_A1_v1.1.sputnik';w.academy.import_files([p]);w.refresh_after_write();w.navigate(2)
+        w.lib_tree.setCurrentItem(None);w.library_selected(None);assert [a.text() for a in w.create_menu.actions()]==['Nuevo currículo']
+        w.inventory.setChecked(True);items=w.lib_tree.findItems('El alfabeto cirílico',Qt.MatchFlag.MatchExactly,0);w.lib_tree.setCurrentItem(items[0]);assert 'Añadir sección teórica' in [a.text() for a in w.create_menu.actions()]
+        assert 'Nuevo currículo' not in [a.text() for a in w.create_menu.actions()]
+        w.rev_tree.setCurrentItem(w.rev_tree.topLevelItem(0));assert 'Revisión lingüística' in w.rev_detail.toPlainText() and 'not_started' not in w.rev_detail.toPlainText();w.library_tabs.setCurrentIndex(3);capture(w,'09-revisiones',app)
+        assert not next(a for a in w.more_menu.actions() if a.text()=='Autorizar acceso al alumno').isEnabled()
+    finally:w.close();s.close()

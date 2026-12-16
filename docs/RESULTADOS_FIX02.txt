@@ -1,0 +1,7 @@
+SPUTNIK v0.1 — BLOCK 02 — FIX02
+Resultados locales previos al empaquetado: 210 passed, 1 skipped, 1 warning in 13.31s.
+162 pruebas no gráficas originales + 48 nuevas. Módulo Qt omitido por ausencia de PySide6 (24 anteriores + 6 nuevas, 30 casos previstos); escalado, EXE, smoke y artefactos pendientes en Windows.
+La advertencia ZIP duplicado es deliberada. Las pruebas gráficas no se han declarado superadas. Run 5 FIX01 (186 passed, dos escalados de 7 casos cada uno, compilación y smoke) es evidencia de la base anterior solamente.
+Reapertura de perfil generado con código exacto FIX01: 155 entidades, 32 lecciones, 1 consulta, 0 disponibles, 0 completadas, 0 sesiones, 1 importación y archivo histórico conservado. SQLite y volcado SQL idénticos antes/después.
+57 archivos críticos de fuente, paquetes, esquemas, persistencia, RC1 e identidad comparados byte a byte; intactos.
+El log y la comprobación incremental final se entregan fuera del ZIP.
