@@ -1,8 +1,7 @@
-# Approved source files are byte-identifiable documents, not working-tree text.
-/sources/** -text -filter -ident -working-tree-encoding
-# Packages and graphic resources must also survive checkout without conversion.
-*.sputnik -text
-*.most -text
-*.png -text
-*.webp -text
-*.ico -text
+__pycache__/
+.pytest_cache/
+*.pyc
+build/
+dist/
+*.sqlite3
+*.sqlite3-*
