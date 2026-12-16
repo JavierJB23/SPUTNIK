@@ -1,36 +1,26 @@
 # СПУТНИК — Academia de Lengua Rusa
-## v0.1 · BLOCK 01 · FIX02
-**Entrega para revisión. NO STABLE.** No es todavía una academia apta para estudiar contenido definitivo.
+## v0.1 — BLOCK 02 — BUILD01
 
-### 1. Qué contiene
-Campus Qt con identidad oficial aprobada (PNG extraído fielmente), navegación, seis niveles pendientes sin módulos en instalación nueva; índice histórico conservado solo en perfiles migrados o fixture de regresión, tres pestañas por lección, historial real de consultas del índice (no progreso académico), almacenamiento SQLite persistente, área técnica aislada y comprobador de paquetes .sputnik y .most legado de solo lectura. El contenido original no se importa. No se crean notas ni sesiones académicas ficticias.
+Base: BLOCK 01 FIX02 STABLE (15/12/2026). BUILD01 es candidato a validación, no STABLE. Local y offline, no necesita Python en el ordenador del alumno. El nuevo currículo se importa mediante paquete oficial, no está codificado en la aplicación. Profesor permanece en STAND BY. No hay motor de ejercicios ni visor completo, no iniciar BLOCK 03.
 
-### 2. Compilación sin Python en tu PC (GitHub)
-1. Extrae el ZIP en una carpeta normal. Dentro encontrarás `main.py`, `SPUTNIK.spec`, `requirements.txt`, `requirements-build.txt`, `pytest.ini`, `sputnik`, `tests`, `examples`, `docs`, `.github`, `.gitignore`, `README.md` y `validate_sputnik.py`.
-2. En GitHub, crea un repositorio nuevo (por ejemplo `SPUTNIK`) preferiblemente privado. Puedes inicializarlo con un README o crear la primera rama `main` al subir los archivos.
-3. Abre el repositorio y pulsa **Add file > Upload files**. Sube el contenido interior del ZIP, incluyendo carpetas, no el ZIP como un solo archivo. `main.py` debe quedar en la raíz, no dentro de una carpeta adicional. Haz commit en `main`. Si GitHub o el navegador omite carpetas ocultas, crea el workflow manualmente como indica el punto 4.
-4. Comprueba que se ve `.github/workflows/build-windows.yml`. Si falta, pulsa **Add file > Create new file**, escribe `.github/workflows/build-windows.yml` como nombre, abre el archivo local con el Bloc de notas y copia el contenido completo. Haz commit. Comprueba también `sputnik/assets`, `sputnik/schemas` y `tests`.
-5. En la pestaña **Actions** debe aparecer `SPUTNIK Windows — BLOCK 01 FIX02`. Si las Actions están desactivadas, actívalas desde la página correspondiente del repositorio. La subida a `main` inicia un workflow; si no, abre el workflow, pulsa **Run workflow**, selecciona `main` y vuelve a pulsar **Run workflow**.
-6. Abre la ejecución. Deben completarse Dependencies, Automated tests, las dos pruebas de escala Qt, Build standalone EXE, Smoke test packaged EXE e Inspect packaged Windows icon. Si hay un fallo, abre el paso rojo y conserva el log; no cambies nombres de versión ni elimines pruebas para sortearlo.
-7. Con el workflow en verde, baja a **Artifacts** y descarga `SPUTNIK-v0.1-BLOCK01-FIX02-Windows`. Extrae ese ZIP (no ejecutes directamente desde el ZIP), localiza `dist/SPUTNIK.exe` y haz doble clic. El artefacto también incluye los diez ejemplos, checklist, comparativas de marca e `icon-inspection.png` extraído del ejecutable por el runner. Si el navegador o Windows muestra una advertencia, verifica que es el EXE de tu propio repositorio y no desactives protecciones generales. El EXE no está firmado digitalmente.
-8. Completa `docs/CHECKLIST_WINDOWS.md`, comunica resultados y adjunta capturas si hay problemas. No se requiere Python, terminal ni dependencias locales.
+## Compilar en GitHub (manual, sin terminal en tu PC)
 
-### 3. Datos y actualización
-Ruta Windows: `%LOCALAPPDATA%\SPUTNIK\sputnik.sqlite3`. Antes de ejecutar FIX02, cierra MOST.exe y cualquier SPUTNIK.exe. Si solo existe MOST, el primer arranque copia la base y demás archivos al nuevo perfil, conserva la carpeta antigua intacta como respaldo y usa SPUTNIK desde entonces. No vuelvas a usar el EXE antiguo en paralelo. Si las dos carpetas existían independientemente, la aplicación se detiene sin sobrescribir; consulta `docs/TRANSICION.md`. No se fusionan perfiles. Reemplazar el EXE cerrado conserva los datos. No borres ninguna carpeta. Backup/restauración integrada en BLOCK 02; para copia manual cierra la aplicación y copia la carpeta completa.
+1. Guarda el ZIP de FIX02 STABLE y una copia de `%LOCALAPPDATA%/SPUTNIK` con la aplicación cerrada. Descomprime `SPUTNIK_v0.1_BLOCK02_BUILD01.zip`.
+2. En tu repositorio privado `SPUTNIK` sustituye el árbol anterior por el contenido nuevo conservando carpetas, incluido `.github/workflows/build-windows.yml`. `main.py`, `SPUTNIK.spec` y `requirements*.txt` en raíz. Asegúrate de no dejar workflows antiguos de compilación automática; si has subido archivos mediante web, crea la ruta oculta manualmente si falta. No subas tu perfil SQLite real al repositorio. Usa commit en la rama predeterminada.
+3. Actions > **SPUTNIK Windows — BLOCK 02 BUILD01** > Run workflow > elegir rama > Run workflow. No se ejecuta por push ni pull_request. El workflow deberá aparecer en la rama por defecto. Si hay un fallo, abre el log y comparte el error; no descargues ejecutables de otras fuentes.
+4. El runner Windows instala dependencias fijadas, ejecuta pytest con Qt obligatorio (incluidas escalas 125/150), PyInstaller onefile sin UPX, smoke test con perfil temporal, inspección de icono, SHA-256 e intento de análisis Defender si está disponible. Si no está disponible, se registra. No se desactivan protecciones. No se garantiza que Chrome/antivirus no advierta; si detecta amenaza no ejecutar, revisar CI/artefacto y origen.
+5. Artefacto `SPUTNIK-v0.1-BLOCK02-BUILD01-Windows`: ZIP con **SPUTNIK.exe exclusivamente** en la raíz (una ruta de archivo). Artefacto `SPUTNIK-v0.1-BLOCK02-BUILD01-Validacion`: informes, hash, icono, JUnit y ejemplos, documentación/esquemas. Descarga ambos; el segundo no es necesario para ejecutar el EXE. Descomprime, verifica SHA-256 (por ejemplo con propiedades de herramienta de hash de confianza de Windows; alternativa PowerShell `Get-FileHash` solo opcional, no necesaria para usar la app) y no ignores avisos de seguridad. Firma digital futura, no incluida. No se ha generado EXE aquí.
+6. Cierra FIX02 y arranca el nuevo EXE. Ruta de datos sin cambios, migración de SQLite automática y copia previa. No volver a abrir FIX02 sobre esquema 2. Si deseas regresar, guarda perfil nuevo y recupera copia esquema 1 separada (docs/MIGRACIONES.md).
 
-Si ya usabas FIX01, conserva la carpeta de datos y sustituye únicamente SPUTNIK.exe con la aplicación cerrada. No hay migración adicional ni cambio de esquema.
+## Uso
 
-### 4. Estado verificado
-Consulta `docs/RESULTADOS_PRUEBAS.txt` para el resultado real local. PySide6 no está disponible en el entorno de creación; las pruebas Qt no se han ejecutado. No se ha compilado ni ejecutado un EXE Windows. Las pruebas gráficas están incluidas y son obligatorias en GitHub. El workflow se entrega sin ejecución remota verificada.
+- Inicio: panel de consulta y métricas reales; no estudio simulado. Mi curso: niveles, módulos, fichas, TEORÍA / EJERCICIOS / TEST solo por lección. Biblioteca académica: contenido real, importación, historial, revisiones, archivo histórico, editor básico, autorización. Configuración: datos, copias/restauración, validador histórico, muestra Unicode, versión.
+- Importar A1: Biblioteca académica > Importar > Seleccionar paquetes `.sputnik`; elige `examples/block02/SPUTNIK_CURRICULO_A1_v1.1.sputnik` (también entregado por separado). Revisa previsualización, confirma. Debe haber 8 módulos/32 lecciones y 0 disponibles/0 completadas. Reimportar no duplica. No hay contenido académico redactado ni registros léxicos validados.
+- Pruebas demo: secuencia de `docs/INTEROPERABILIDAD.md` y `docs/CHECKLIST_WINDOWS.md`. No mezclar pruebas con el curso real. Archivos DRAFT1/2 se validan en Configuración, no se importan.
+- Configuración > Copias de seguridad: crear, consultar/verificar y restaurar copias. Copia anterior a actualización/importación/restauración conservada. Leer docs/COPIAS_Y_RESTAURACION.md.
 
-### 5. Documentación
-- `docs/ARQUITECTURA.md`: arquitectura y alcance.
-- `docs/CAMBIOS.md` y `docs/TRANSICION.md`: correcciones, limitaciones y compatibilidad.
-- `sputnik/assets/`: identidad oficial (WebP original, PNG, SVG raster autocontenido, ICO) y previsualización real de recursos.
-- `docs/IDENTIDAD.md`: fidelidad, limitaciones y comparación; `docs/PREVISUALIZACION_CAMPUS.png` es representación, no captura real.
-- `docs/SPUTNIK_FORMAT_SPEC_DRAFT_2.md`: contrato técnico provisional para Planteamiento y Profesor Sputnik; **no usar para producción de lecciones**.
-- `sputnik/schemas/`: esquemas JSON reales. `examples/`: paquetes válidos e inválidos.
-- `docs/CHECKLIST_WINDOWS.md`: validación manual.
-- `docs/RESULTADOS_PRUEBAS.txt`: pruebas locales.
+## Documentación y contrato
 
-Licencias/dependencias: Python (PSF), PySide6/Qt (LGPLv3/GPLv3/comercial según componentes y condiciones), SQLite (dominio público), jsonschema (MIT), PyInstaller (GPL con excepción de distribución del ejecutable), pytest (MIT), Pillow (HPND; dependencia de pruebas y herramientas de creación). Versiones directas fijadas en requirements; las transitivas no están congeladas. La entrega privada de pruebas no constituye auditoría de licencias de una distribución pública; revisar avisos y obligaciones antes de distribuir externamente. No se incluyen fuentes tipográficas: usa Segoe UI/Georgia y fallback del sistema; el logotipo es un recorte de la imagen aprobada, sin depender de fuentes.
+`docs/SPUTNIK_FORMAT_SPEC_v1.0_RC1.md`: candidato operativo 1.0-rc.1, esquemas, capacidades, generación, política editorial y seguridad. No definitivo. `docs/MODELO_DATOS.md`, `docs/MIGRACIONES.md`, `docs/CAMBIOS.md`, `docs/LIMITACIONES.md`, `docs/RESULTADOS_PRUEBAS.txt`, `docs/LOG_PYTEST.txt`, `docs/INTEROPERABILIDAD.md` y `docs/CHECKLIST_WINDOWS.md`. Fuentes maestras en `sources/` para reproducibilidad; los Word históricos no se modifican ni se incluyen en la distribución. Branding oficial de FIX02 intacto. Previsualización conceptual no captura real.
+
+Para auditoría técnica (no usuario final): Python 3.12, `pip install -r requirements-build.txt`, `python -m pytest -v`, `SPUTNIK_REQUIRE_QT=1` obliga Qt. `python validate_sputnik.py archivo.sputnik` validación estructural sin importar. Generadores `tools/create_curriculum.py`, `tools/create_examples.py` (no ejecutarlos para estudiar). Runtime usa PySide6 6.8.3, jsonschema 4.23.0, Pillow 11.3.0; PyInstaller 6.12.0, pytest 8.3.5 para CI. No internet durante uso.
