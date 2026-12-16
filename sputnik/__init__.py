@@ -1,1 +1,1 @@
-VERSION = 'СПУТНИК v0.1 — BLOCK 02 — BUILD01'
+VERSION = 'СПУТНИК v0.1 — BLOCK 02 — FIX01'

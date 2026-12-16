@@ -6,8 +6,29 @@ from sputnik.academic import entity,manifest
 from sputnik.exchange import write,sha
 ROOT=Path(__file__).resolve().parents[1]; SRC=ROOT/'sources'/'SPUTNIK_CURRICULO_A1_v1.1_OFICIAL.txt'
 NAME='SPUTNIK_CURRICULO_A1_v1.1.sputnik'
+# Fingerprint of the approved 15/12/2026 source, independently matched to
+# the original BUILD01 package and the official document. Never hash normalized text.
+APPROVED_SOURCE_SHA256='a3d366c52a15e6ce322c92bf374f41d2acfca69903142408b7576d746e486464'
+
+class CurriculumIntegrityError(ValueError):
+    """The document is not the exact approved byte sequence."""
+
+def normalize_text(raw):
+    """Decode for parsing only; preserve all Unicode characters/combining marks."""
+    return raw.decode('utf-8-sig').replace('\r\n','\n').replace('\r','\n')
+
+def verify_source(path=None):
+    raw=(SRC if path is None else Path(path)).read_bytes()
+    digest=sha(raw)
+    if digest!=APPROVED_SOURCE_SHA256:
+        newline_only=sha(raw.replace(b'\r\n',b'\n'))==APPROVED_SOURCE_SHA256
+        detail=(' Solo difieren saltos CRLF; restaura los bytes LF originales (no regeneres el paquete).'
+                if newline_only else ' El contenido o la codificación no coincide con la fuente aprobada.')
+        raise CurriculumIntegrityError(f'SHA-256 curricular incorrecto: esperado {APPROVED_SOURCE_SHA256}; obtenido {digest}.'+detail)
+    return raw
+
 def extract():
-    raw=SRC.read_bytes(); text=raw.decode('utf-8-sig'); source=SRC.name+' · SHA-256 '+sha(raw)
+    raw=verify_source(); text=normalize_text(raw); source=SRC.name+' · SHA-256 '+sha(raw)
     idx=text.split('C. ÍNDICE CURRICULAR CONSOLIDADO',1)[1].split('D. FICHAS CURRICULARES INDIVIDUALES',1)[0]
     fichas=text.split('D. FICHAS CURRICULARES INDIVIDUALES',1)[1].split('E. MAPA',1)[0]
     fields={}

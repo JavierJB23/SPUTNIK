@@ -119,7 +119,7 @@ class Window(QMainWindow):
         for i,t in enumerate(('Inicio  /  Главная','Mi curso  /  Мой курс','Biblioteca académica','Configuración')):
             if i in (0,2): sv.addWidget(label('APRENDIZAJE' if i==0 else 'ADMINISTRACIÓN','gold'))
             b=button(t,lambda checked=False,n=i:self.navigate(n)); b.setObjectName('nav'); b.setCheckable(True); b.setIcon(QIcon(str(BASE/'assets'/f'nav-{i}.svg'))); self.nav.append(b); sv.addWidget(b)
-        sv.addStretch(); sv.addWidget(label('BLOCK 02 · BUILD01','gold')); sv.addWidget(label('Campus local · sin conexión','gold')); side_scroll=QScrollArea();side_scroll.setObjectName('sideScroll');side_scroll.setWidgetResizable(True);side_scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff);side_scroll.setFixedWidth(232);side_scroll.setWidget(side);layout.addWidget(side_scroll); layout.addWidget(self.stack,1)
+        sv.addStretch(); sv.addWidget(label('BLOCK 02 · FIX01','gold')); sv.addWidget(label('Campus local · sin conexión','gold')); side_scroll=QScrollArea();side_scroll.setObjectName('sideScroll');side_scroll.setWidgetResizable(True);side_scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff);side_scroll.setFixedWidth(232);side_scroll.setWidget(side);layout.addWidget(side_scroll); layout.addWidget(self.stack,1)
         self.build_home(); self.build_course(); self.build_library(); self.build_settings(); self.navigate(0)
 
     def navigate(self,i):
@@ -415,7 +415,7 @@ def main():
         # Stable taskbar identity, independent of temporary onefile path.
         import ctypes
         ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID('SPUTNIK.Academia')
-    app=QApplication(sys.argv); app.setApplicationName('SPUTNIK'); app.setApplicationDisplayName('СПУТНИК — Academia de Lengua Rusa'); app.setApplicationVersion('0.1 BLOCK 02 BUILD01'); app.setFont(QFont('Segoe UI',10)); app.setWindowIcon(QIcon(str(BASE/'assets'/'sputnik.ico')))
+    app=QApplication(sys.argv); app.setApplicationName('SPUTNIK'); app.setApplicationDisplayName('СПУТНИК — Academia de Lengua Rusa'); app.setApplicationVersion('0.1 BLOCK 02 FIX01'); app.setFont(QFont('Segoe UI',10)); app.setWindowIcon(QIcon(str(BASE/'assets'/'sputnik.ico')))
     store=None;lock=None
     try:
         profile=data_dir();lock=QLockFile(str(profile/'sputnik.lock'));lock.setStaleLockTime(0)
