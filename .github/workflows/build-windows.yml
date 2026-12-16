@@ -1,4 +1,4 @@
-name: SPUTNIK Windows — BLOCK 02 FIX01
+name: SPUTNIK Windows — BLOCK 02 FIX02
 on:
   workflow_dispatch:
 permissions:
@@ -21,6 +21,7 @@ jobs:
         env:
           QT_QPA_PLATFORM: offscreen
           SPUTNIK_REQUIRE_QT: "1"
+          SPUTNIK_CAPTURE_DIR: qt-previews
         shell: pwsh
         run: |
           python -m pytest -v --junitxml=pytest-windows.xml
@@ -30,13 +31,13 @@ jobs:
           QT_QPA_PLATFORM: offscreen
           QT_SCALE_FACTOR: '1.25'
           SPUTNIK_REQUIRE_QT: '1'
-        run: python -m pytest -v tests/test_ui.py -k "brand_layout or smaller_window or block02_layout"
+        run: python -m pytest -v tests/test_ui.py -k "brand_layout or smaller_window or block02_layout or fix02_accessible_controls"
       - name: Qt layout at scale 150 percent
         env:
           QT_QPA_PLATFORM: offscreen
           QT_SCALE_FACTOR: '1.5'
           SPUTNIK_REQUIRE_QT: '1'
-        run: python -m pytest -v tests/test_ui.py -k "brand_layout or smaller_window or block02_layout"
+        run: python -m pytest -v tests/test_ui.py -k "brand_layout or smaller_window or block02_layout or fix02_accessible_controls"
       - name: Build standalone EXE
         run: python -m PyInstaller --clean --noconfirm SPUTNIK.spec
       - name: Smoke test packaged EXE
@@ -78,17 +79,18 @@ jobs:
           if (-not (Test-Path dist/SPUTNIK.exe)) { throw 'EXE missing' }
       - uses: actions/upload-artifact@v4
         with:
-          name: SPUTNIK-v0.1-BLOCK02-FIX01-Windows
+          name: SPUTNIK-v0.1-BLOCK02-FIX02-Windows
           path: dist/SPUTNIK.exe
           if-no-files-found: error
       - uses: actions/upload-artifact@v4
         with:
-          name: SPUTNIK-v0.1-BLOCK02-FIX01-Validacion
+          name: SPUTNIK-v0.1-BLOCK02-FIX02-Validacion
           path: |
             dist/icon-inspection.png
             dist/SHA256.txt
             dist/antivirus.txt
             pytest-windows.xml
+            qt-previews/*.png
             README.md
             docs/*.md
             docs/*.txt
