@@ -1,0 +1,548 @@
+СПУТНИК — ACADEMIA DE LENGUA RUSA
+SPUTNIK — PROTOCOLO ACADÉMICO v1.0
+Encargo académico 004 | 15/12/2026 | Profesor Sputnik
+Estado: entrega de protocolo operativo editorial para revisión de dirección.
+No es contrato técnico .sputnik ni autorización para producir L01.
+
+AUTORIDAD Y ALCANCE
+Documentación de referencia: MOST_MASTER_v1.0.txt, MOST_MASTER_ADENDA_01.txt,
+SPUTNIK_MASTER_ADENDA_02.txt, SPUTNIK_CURRICULO_A1_v1.1_OFICIAL.txt y Encargo 004.
+Prevalecen las decisiones expresamente aprobadas por Javier. El currículo define
+qué y cuándo; este protocolo define cómo. Se aplica a L01–L32 y sus ampliaciones;
+su adaptación a A2–C2 requerirá el currículo correspondiente. Los cuatro Word
+son archivo histórico, no material obligatorio ni evidencia de dominio.
+Planteamiento decide y autoriza; Profesor investiga, redacta y audita; Diseño
+implementa y publica contrato técnico; Javier aprueba y valida. No se simula
+comunicación entre chats. El logo aprobado se conserva sin rediseño: cohete
+retroespacial crema/rojo, fondo azul tinta, órbita dorada, estrella de cuatro puntas.
+
+ÍNDICE: 01–25 metodología permanente; ANEXO A registro léxico maestro;
+ANEXO B requisitos para Diseño; ANEXO C preparación conceptual L01;
+ANEXO D puertas de aceptación y pendientes; ANEXO E referencias de esta entrega.
+
+01. INVESTIGACIÓN PREVIA
+Antes de escribir una lección, abrir la ficha oficial de Lxx, la versión vigente
+del protocolo y el último registro léxico. Confirmar autorización, alcance, tipo
+de entrega, objetivos y revisiones anteriores. Preparar una matriz de afirmaciones
+que necesitan comprobación: forma, uso, excepción, pronunciación, traducción,
+régimen, registro y alcance evaluativo. Consultar realmente las fuentes específicas;
+no basta con repetir la bibliografía curricular. Registrar pasajes o entradas
+consultados y qué sustentan. Comparar dos referencias competentes cuando exista
+una discrepancia, una regla de amplio alcance o una excepción dudosa; una entrada
+normativa inequívoca puede bastar para una grafía. No presentar frecuencia como
+hecho si no hay corpus o fuente que la respalde. Si el acceso falla, buscar una
+alternativa legítima, consignar el alcance de acceso y dejar la afirmación pendiente
+si no puede verificarse. No inventar consultas ni acceso a materiales cerrados.
+
+02. FUENTES ACEPTABLES Y JERARQUÍA
+Para alcance: MCER/CEFR, documentación ТЭУ/ТРКИ y programas РКИ universitarios.
+Para norma escrita: diccionarios y reglas académicas de ortografía. Para acento y
+pronunciación: diccionarios ortoépicos, publicaciones fonéticas y audio competente.
+Para gramática: gramáticas académicas y materiales РКИ; para régimen y significado:
+diccionarios de uso, gramática y corpus contextualizado. Para metodología: cursos
+universitarios y estudios contrastados. Un corpus acredita usos, no convierte toda
+ocurrencia en normativa; distinguir época, variedad y registro. Un diccionario
+bilingüe apoya la traducción, pero no sustituye la explicación semántica. Priorizar
+fuentes primarias; las secundarias se identifican y se contrastan. No usar IA como
+autoridad. No reproducir capítulos, listados o audio protegidos sin autorización;
+redactar material original y registrar licencias de recursos. Las fuentes pueden
+estar en ruso, español o inglés. Una fuente identificada no equivale a consultada.
+
+03. PREPARACIÓN DE OBJETIVOS
+Extraer los objetivos académicos y comunicativos de la ficha vigente y asignarles
+identificadores editoriales estables. Para cada uno definir conducta observable,
+condiciones (ayudas, tiempo, modalidad), evidencia y criterio de éxito. Ejemplo de
+estructura: reconocer X en contexto Y con apoyo Z; producir X sin apoyo cuando sea
+exigible. Conectar objetivos con índice teórico, léxico, actividades y test mediante
+una matriz: objetivo | alcance F/C/A | teoría | actividad | prueba | criterio.
+No confundir reconocer, recordar, aplicar y producir; una tarea de reconocimiento
+no demuestra producción. Cualquier ampliación que cambie el currículo se eleva a
+dirección; aclaraciones locales sin alterar alcance se documentan editorialmente.
+
+04. PRERREQUISITOS Y FÓRMULAS (CONVENCIONES M, O)
+Cruzar cada estructura y cada palabra de ejemplos, instrucciones, distractores,
+respuestas, textos y audios con el inventario acumulativo. Clasificar: ya enseñado;
+enseñado localmente antes de uso; fórmula funcional; material glosado; anticipo.
+Una fórmula se presenta como unidad completa con significado, contexto, registro,
+pronunciación y límites de sustitución. No exigir generalización de morfología
+no enseñada. Registrar su futura lección de análisis. El material glosado no se
+evalúa como léxico nuevo; una tarea de inferencia explícita puede usar apoyo.
+Para dependencias adelantadas usar el microapartado aprobado (L12, L16, L20, L29),
+sin duplicar capítulos contradictorios. Si la actividad requiere una forma no
+enseñada, suministrarla, cambiar el contexto o aplazar la actividad. No trasladar
+el problema al alumno. Documentar la resolución y comprobar el orden efectivo.
+
+05. DESARROLLO TEÓRICO Y TERMINOLOGÍA (I, J, K)
+Cada lección mantiene TEORÍA / EJERCICIOS / TEST. La teoría contiene introducción,
+objetivos, prerrequisitos, índice, conceptos, reglas con condiciones, formación,
+usos, paradigmas pertinentes, excepciones, contraste ES/RU, errores frecuentes,
+fonética, vocabulario, situaciones, diálogos/textos, síntesis y fuentes. Adaptar
+la estructura al tema; evitar epígrafes vacíos. Para cada regla distinguir qué
+cambia, cuándo, por qué si es útil y contraejemplo que delimita su alcance.
+Usar terminología estable en español y ruso: sustantivo (имя существительное),
+caso (падеж), nominativo (именительный падеж), aspecto (вид глагола), etc.
+Explicar términos antes de emplearlos como prerrequisito. En morfología distinguir
+raíz, base, terminación cero, sufijo y prefijo; no mezclar letra, sonido, fonema y
+grafía. Marcar remisiones con lección y apartado, no solo «ver arriba». Separar
+regla general, excepción, tendencia, variante y recurso mnemotécnico. Enseñar la
+regla correcta, aunque el alumno todavía no necesite todas sus excepciones.
+No fijar máximos arbitrarios de páginas ni generar relleno: profundidad según tema.
+Si se divide una entrega, mantener índice global y consolidar sin pérdida.
+
+06. TABLAS, EJEMPLOS Y CONVENCIONES DE ESCRITURA (A, B, C, F, G, H)
+Mantener texto ruso estándar y, cuando ayude, una representación acentuada separada.
+Acento pedagógico: agudo combinante U+0301 en la vocal tónica; nunca sustituir una
+letra rusa por una latina acentuada. No añadir agudos redundantes a ё normalmente;
+no asumir que la posición de acento de un lema permanece en todas sus formas.
+Usar ё en textos didácticos cuando la grafía corresponda y explicar posteriormente
+la omisión habitual en otros textos, sus límites y diferencias de sentido; no
+aplicar sustitución e/ё automáticamente. Conservar mayúsculas de nombres propios,
+puntuación y formas normativas; errores ilustrativos siempre marcados como tales.
+Las tablas tendrán encabezados explícitos, orden de casos estable (N, G, D, A, I, P),
+singular/plural, género y animacidad según necesidad; las celdas no aplicables
+se identifican, no se inventan formas. Paradigmas verbales: infinitivo, aspecto,
+personas, número y tiempo pertinente; incluir acentos móviles e irregularidades
+verificadas. No mostrar un paradigma incompleto como completo. Ejemplos bilingües
+originales: traducción española natural primero, glosa literal solo cuando ayude
+y marcada; señalar diferencias de significado, cortesía y contexto. Alternar
+hablantes y situaciones plausibles; no imponer género, formalidad o posesión que
+el enunciado no especifica. Validar todas las celdas, no solo el patrón general.
+
+07. FONÉTICA, PRONUNCIACIÓN Y AUDIO (D, E)
+Distinguir /fonema/, [realización fonética], grafía y transliteración. AFI cuando
+aclare un contraste, con nivel de detalle coherente; no deducir pronunciación de
+la ortografía sin comprobar acento y contexto. Evitar equivalencias absolutas con
+sonidos españoles. Transliteración latina auxiliar: declarar convención y finalidad;
+si se usa aproximación para hispanohablantes, rotularla como aproximación, no AFI
+ni transliteración reversible. Retirar ayudas progresivamente; no mostrarlas en
+pruebas de lectura cirílica. Planificar discriminación, repetición, lectura y
+entonación por objetivos, con pares y contextos previamente verificados.
+Tres estados separados: guion textual; audio real producido/disponible; audio
+revisado para su objetivo. Registrar ID editorial, texto exacto, hablante/voz
+sintética, variedad, velocidad, condiciones de grabación, licencia/permiso, duración,
+revisión y limitaciones. Validar correspondencia guion-audio, claridad, acento,
+ritmo y ausencia de pistas. No decir que se escuchó si solo se leyó transcripción.
+Los clips lentos no deben deformar la articulación; distinguir repetición guiada
+de prueba formal. Sin audio real validado no hay ítem de escucha publicado; sin
+muestra oral e interlocución cuando corresponda no hay calificación oral definitiva.
+Las grabaciones del alumno requieren consentimiento y almacenamiento local por defecto.
+
+08. VOCABULARIO ACUMULATIVO (N)
+Mantener registro maestro editorial del anexo A, independiente del formato técnico.
+Cada entrada se verifica en fuentes pertinentes para grafía, acento, sentido,
+registro, categoría, formas, aspecto y régimen; una fuente de frecuencia no basta.
+Identificar exposición y exigencia por separado. Asignar productivo, receptivo,
+complementario o anticipo; las promociones no crean una unidad nueva. Registrar
+fórmulas tempranas y su desglose posterior. Cada lección entrega un delta con altas,
+revisiones, promociones, referencias y recuentos; no recrea todo el diccionario ni
+cambia identidades. El objetivo 780 = 600 productivas + 180 receptivas es orientativo,
+no inventario validado. No añadir palabras irrelevantes para alcanzar una cuota.
+En pruebas, comprobar vocabulario necesario incluso en distractores e instrucciones.
+
+09. EJERCICIOS
+Construir una matriz objetivo × modalidad × dificultad × destreza. Empezar por
+reconocimiento, pasar a recuperación, transformación, aplicación y producción.
+Seleccionar actividades útiles: identificación, lectura, dictado, relación de pares,
+huecos, ordenación, traducción, flexión, conjugación, corrección, comprensión y diálogo.
+No usar todas las modalidades por obligación si no corresponden a la lección. Cada
+ítem debe tener ID/revisión editorial, objetivo, subtema, alcance, dificultad,
+instrucción inequívoca, contexto, estímulos, solución/rúbrica, variantes, explicación,
+puntuación, referencia teórica, requisitos de recursos y estado. Un bloque puede
+tener subítems con criterios de puntuación explícitos. Distractores plausibles,
+únicos y erróneos en el contexto; si hay varias respuestas válidas, cambiar tipo,
+aceptarlas o acotar la tarea. No multiplicar ítems cambiando una palabra sin aportar
+práctica nueva. El banco ampliable no es carga obligatoria. Mantener el modo práctica
+con pistas opcionales, explicaciones y reintentos, separado del test formal.
+
+10. SOLUCIONES RAZONADAS (P)
+Toda pregunta objetiva tiene solución exacta, explicación lingüística y referencia
+al apartado donde se enseñó. Explicar por qué es correcta y qué error introduce
+cada distractor relevante. En traducción, indicar sentido, registro y condiciones
+que justifican la variante. Para tareas abiertas proporcionar rúbrica, ejemplo
+orientativo (no respuesta exclusiva), criterios de puntos y casos límite. Para
+pronunciación diferenciar inteligibilidad, acento y ritmo de mera ortografía.
+No adjudicar error gramatical a una discrepancia que puede ser ortográfica o una
+alternativa válida; no adivinar la intención del alumno. Conservar enunciado y
+solución de la revisión exacta utilizada en cada intento. Sin evidencia suficiente:
+pendiente de revisión, no una calificación inventada.
+
+11. VARIANTES VÁLIDAS Y NORMALIZACIÓN (Q)
+Registrar variantes por ítem: orden de palabras, sinónimo pertinente, omisión
+admisible de pronombre, tratamiento, género y número cuando el contexto lo permita.
+No aprobar automáticamente cualquier paráfrasis por similitud semántica o distancia
+de edición. Normalización de Unicode NFC y espacios exteriores; otras tolerancias
+se declaran por objetivo: mayúscula, puntuación, acento auxiliar, ё/е y espacios
+internos. Mantener respuesta original y normalizada; preservar la distinción de
+letras cirílicas y latinas visualmente similares. Si el ejercicio evalúa acento,
+ortografía, ё, puntuación o forma precisa, no neutralizar ese rasgo. No eliminar
+todos los diacríticos (й/ё forman parte de la grafía). No confundir error de caso
+con errata de teclado. Una respuesta nueva plausible no prevista se revisa; su
+aceptación en un intento no modifica el banco global sin revisión editorial.
+Ejemplos de control: una pregunta de identificar letra distingue Р y P; una de
+traducción puede admitir mayúscula inicial opcional; una de acento debe conservar
+la marca. Los criterios exactos se documentan antes de evaluar, no después.
+
+12. TESTS Y EVALUACIÓN
+El test de cada lección muestrea todos los objetivos F con ítems distintos del
+banco de entrenamiento cuando sea posible. No exigir C/A ni léxico no enseñado.
+Diseñar plano de prueba, dificultad, puntuación, tiempos, recursos, respuestas y
+condiciones de ayuda; no revelar soluciones ni transcripción durante escucha.
+Mantener versiones paralelas comparables por objetivos y complejidad, no solo por
+número de preguntas. Exámenes de módulo acumulativos; final interno A1 con 15/15/15/
+15/20/20 puntos (gramática, léxico, CE, EE, CO, EO/IO), umbral global 80/100 y mínimo
+65% de cada competencia, duración orientativa 195 min en sesiones separables.
+Aplicar tablas y rúbricas cuantificadas de sección M del currículo oficial; no
+sustituirlas por una nota global subjetiva. No redondear para decidir aprobado.
+Los tiempos, dificultad, rúbricas y equivalencia necesitan piloto. La política de
+recuperación se ratificará antes de publicar exámenes: repetir competencias con
+modelos equivalentes si se conservan evidencias válidas; registrar revisiones y
+repetir el examen completo si se pierde comparabilidad. Sin evaluación real de
+alguna competencia o respuesta pendiente: resultado provisional. No certificación
+externa ni equivalencia automática con ТЭУ/MCER.
+
+13. REPASOS ACUMULATIVOS
+Proporción orientativa 60% actual, 30% anterior y 10% refuerzo de errores; adaptar
+según competencia y datos reales, especialmente L01 sin historial. Alternar práctica
+inmediata, intercalada y recuperación espaciada. Referenciar objetivos previos y
+reintroducir vocabulario en contextos nuevos. No repetir mecánicamente cientos de
+preguntas como requisito de avance. Una sesión selecciona una muestra suficiente,
+no obliga a agotar el banco. Registrar aciertos, errores, blancos, ayudas e intentos;
+no confundir exposición con dominio ni asignar progreso por falta de datos.
+
+14. CONTENIDOS FUNDAMENTALES, COMPLEMENTARIOS Y ANTICIPOS (L, M)
+F: enseñado y evaluable tras explicación; C: ampliación útil, no exigible salvo
+aprobación explícita de su paso al núcleo antes del examen; A: anticipo no exigible.
+Aplicar etiquetas a apartados, ejemplos y actividades donde sea relevante, no solo
+al título de la lección. Si una fórmula F contiene gramática A, evaluar su función
+como fórmula y no la generalización morfológica. Diferenciar profundidad explicativa
+de dificultad exigible. No introducir contenidos superiores por llenar una tabla.
+
+15. ANEXOS ACADÉMICOS
+Construir progresivamente K01 alfabeto/fonética; K02 atlas de casos; K03 gramática
+verbal; K04 preposiciones y régimen; K05 diccionario acumulativo; K06 errores de
+hispanohablantes; K07 numerales, cantidades, horas y fechas; K08 fórmulas habituales.
+Cada entrada remite a la explicación canónica, nivel y estado; una corrección de
+regla se propaga a anexos mediante referencia o revisión coordinada. No generar
+una segunda versión contradictoria. Permitir consulta y exportación independiente;
+no considerar contenido de niveles superiores automáticamente exigible.
+
+16. AUDITORÍA LINGÜÍSTICA
+Revisar todos los textos rusos, tablas, audios disponibles, claves, ejemplos y
+traducciones: grafía, acentuación, flexión, concordancia, animacidad, conjugación,
+aspecto, régimen, sentido, registro, naturalidad, puntuación y coherencia contextual.
+Cruzar formas irregulares con entradas y referencias pertinentes. Revisar también
+los enunciados españoles. Verificar signos, acentos combinantes y cirílico/latín.
+Registrar hallazgo, localización, original, propuesta, evidencia y resolución.
+Un error crítico o duda relevante bloquea publicación del elemento. No presentar
+revisión IA como validación nativa o certificación de un docente especializado.
+Cuando la cuestión lo exija, remitir a revisor competente; si no está disponible,
+consignar limitación y mantener estado pendiente.
+
+17. AUDITORÍA PEDAGÓGICA
+Recorrer la lección en orden real como alumno desde sus prerrequisitos aprobados.
+Verificar que cada concepto se define antes de aplicarlo y que hay práctica de
+reconocimiento, recuperación y uso. Confirmar adecuación a hispanohablantes, ayudas
+retirables, carga razonable y progresión de destrezas. Revisar microdependencias,
+fórmulas, anticipos y glosas. Evitar explicaciones circulares, reglas falsas por
+simplificación y pruebas sobre formas no enseñadas. Una lección muy extensa puede
+organizarse en sesiones sin perder contenido ni cambiar su identidad curricular.
+
+18. AUDITORÍA DE COBERTURA
+Completar matriz objetivo → sección teórica → práctica → evidencia de test.
+Comprobar que todo F tiene explicación y evaluación; los C/A no se exigen. Cruzar
+la lista de la ficha oficial con los apartados producidos y documentar omisiones.
+Verificar fonética, escucha, escritura e interacción previstas, delta léxico y
+actualización de anexos. Si una modalidad está pendiente por recursos o software,
+conservarla explícitamente; no declararla cubierta por otra destreza. Controlar
+referencias internas, terminología, versiones y coherencia con otras lecciones.
+
+19. AUDITORÍA DE EJERCICIOS
+Resolver cada actividad sin mirar la clave y luego cotejar solución y explicación.
+Comprobar opciones duplicadas, ambigüedad, concordancia, dirección de traducción,
+número de huecos, pares, tokens repetidos, claves, variantes y puntuación. Revisar
+que distractores no tengan errores no pretendidos o pistas de formato. Para tareas
+abiertas comprobar rúbrica y ejemplos de puntuación. Detectar duplicados exactos y
+casi duplicados por objetivo/contexto; conservar repetición deliberada etiquetada.
+Revisar normalización con casos positivos y negativos, sin aprobar falsos amigos
+visuales ni terminaciones incorrectas. Informar número real revisado y pendientes.
+
+20. AUDITORÍA DE TESTS Y REVISIÓN ABIERTA
+Probar la clave completa y el cálculo bruto/ponderado, mínimos por competencia,
+blancos, parciales y casos pendientes. Confirmar equilibrio y que ninguna respuesta
+es visible antes de entrega. Verificar comparabilidad mediante pilotos posteriores,
+registrar condiciones, ayudas y tiempos. Para revisión abierta exportar solo ID de
+intento, pregunta/revisión, enunciado, respuesta literal, rúbrica y evidencia
+pertinente. Revisor competente aplica puntos por indicador, justifica y devuelve
+revisión asociada al intento exacto; conservar calificación anterior y trazabilidad.
+Una transcripción no permite puntuar pronunciación ni interacción real. Si falta
+revisor fiable o audio, dejar pendiente; la IA puede proporcionar feedback formativo
+sin fingir certificación. Segunda revisión en casos fronterizos o discrepancias
+según sección M del currículo. No publicar prueba oral sin procedimiento real.
+
+21. TRAZABILIDAD ACADÉMICA (R)
+Registro mínimo: identificador editorial | lección/apartado | afirmación/forma |
+autor/institución | título | edición/URL | entrada/página/sección | fecha efectiva |
+contenido respaldado | acceso completo/parcial | resultado | observaciones |
+revisión y responsable. Distinguir fuentes consultadas e identificadas, evidencia
+externa y decisión propia de Sputnik. Para ejercicios originales, enlazar reglas y
+entradas contrastadas; no afirmar que un recurso contiene un ejemplo creado por
+Sputnik. Conservar dudas, alternativas descartadas y permisos de recursos. No usar
+referencias genéricas como prueba de cada afirmación. Informar fuentes fallidas y
+sustituciones; si hay contradicción importante, no resolverla silenciosamente.
+
+22. CONTROL DE REVISIONES
+Mantener identidad estable de lección, apartado, objetivo, unidad léxica, pregunta,
+test y recurso; los códigos editoriales no son esquema JSON. Una corrección crea
+revisión con fecha, motivo, diferencia, fuente, impacto y responsable; no reutilizar
+ID para otro significado ni borrar historial. Cambios de currículo requieren
+aprobación expresa; ampliaciones locales no sobrescriben partes no solicitadas.
+Registrar dependencias de intentos, anotaciones y resultados con revisión exacta.
+Conservar originales y deltas; distinguir revisión de nota de revisión editorial.
+Si una corrección invalida una pregunta histórica, documentar y ofrecer revisión
+trazable, no cambiar notas retroactivamente sin registro.
+
+23. ESTADOS EDITORIALES
+Prueba técnica: fixture, no conocimiento validado. Borrador: contenido en trabajo.
+Pendiente de revisión: dudas o comprobaciones abiertas. Revisado: auditorías
+académicas pertinentes completadas con alcance explícito. Publicado: aprobado para
+uso, recursos requeridos y validaciones satisfechos. Mantener estados lingüístico,
+pedagógico, editorial y técnico separados; un importador exitoso no certifica el
+ruso. Un contenido revisado puede quedar no publicable por motor no compatible.
+No declarar publicada una lección completa si partes imprescindibles están pendientes;
+señalar disponibilidad parcial con alcance real cuando dirección lo autorice.
+
+24. EXPORTACIÓN WORD/PDF
+Preparar jerarquía semántica, índices, secciones, tablas editables, listas,
+referencias, ejemplos bilingües, acentos y recursos con licencia. Separar teoría,
+cuaderno de ejercicios, soluciones explicadas, test y solucionario; inclusión de
+soluciones optativa. Numeración, paginación, espacio de respuesta, encabezados y
+fuentes cirílicas legibles; evitar imágenes de texto que debería ser editable.
+Mantener identidad visual aprobada, contraste y accesibilidad. Exportación no cambia
+contenido ni soluciona automáticamente erratas; comprobar correspondencia, tablas,
+Unicode y representación visual cuando se genere un documento real. No redactar
+dos versiones independientes de una misma regla para pantalla y papel.
+
+25. VALIDACIÓN TÉCNICA Y ENTREGA
+Antes de crear paquetes: autorización y SPUTNIK_FORMAT_SPEC vigente, esquemas,
+ejemplos, capacidades, reglas de ID/revisión, recursos, validación y empaquetado
+proporcionados por Diseño. No inventar estructura JSON, extensión operativa ni
+compatibilidad. Verificar esquema, semántica, referencias, conteos, recursos,
+seguridad, integridad, reimportación y actualización cuando los motores existan.
+Registrar herramientas, versión, entorno, resultados y pruebas no realizadas.
+Una validación de fichero no implica importación real; una importación real no
+implica corrección lingüística. Mantener contenido no soportado como pendiente
+según contrato y comunicar brecha; no recortarlo en silencio. Entrega académica:
+contenido solicitado, fuentes, matriz de cobertura, delta léxico, anexos afectados,
+registro de revisión, auditorías y limitaciones, más paquete solo si autorizado.
+
+ANEXO A — INVENTARIO LÉXICO MAESTRO Y PROCEDIMIENTO DE MANTENIMIENTO
+A1. Estado inicial: 780 previstas (600 P + 180 R); cero entradas individualmente
+validadas en el registro de esta entrega. No significa que ninguna palabra del
+curso antiguo sea correcta, sino que no se ha efectuado la auditoría individual
+según el nuevo protocolo. Archivo editorial adjunto:
+SPUTNIK_INVENTARIO_LEXICO_A1_REGISTRO.tsv (UTF-8, cabecera de 38 campos, cero filas).
+Es plantilla de trabajo, no formato de importación ni diccionario terminado.
+A2. Campos: ID estable, revisión, tipo de unidad (lema/expresión), lema, grafía
+normativa, grafía acentuada, identidad de sentido, traducción contextual, categoría,
+género, animacidad, número inherente, formas relevantes, irregularidades, aspecto,
+parejas, régimen, conjugación, reflexividad, transitividad, AFI, notas fonéticas,
+registro, ejemplos RU/ES, exposición inicial, exigencia inicial, clasificación,
+historial de clasificación, objetivo, fuente/edición, localizador, fecha, contenido
+respaldado, estado de validación, observaciones, ID de audio y licencia. Para varios
+sentidos y fuentes, usar referencias editoriales auxiliares y conservar relación con
+la misma identidad; no duplicar artificialmente lemas por sentidos. Campos no
+aplicables: N/A; comprobación pendiente: PENDIENTE, no completar por conjetura.
+A3. Identidad: asignar correlativo editorial una vez aceptado el candidato (p. ej.
+LEX-A1-000001, patrón propuesto de trabajo, no contrato); conservar ID al corregir
+acento o traducción. Homónimos distinguidos cuando constituyan unidades distintas;
+parejas aspectuales dos lemas enlazados, salvo convención de la fuente anotada.
+Formas flexionadas, grafías alternativas y transliteraciones no cuentan como nuevas.
+Una fórmula cuenta si tiene función propia y se decide expresamente; evitar doble
+conteo de componentes, registrar relación. Registrar cambios P/R, C y A, sin volver
+a contar una unidad promovida. Exposición puede preceder a exigencia, nunca al revés.
+A4. Fuente de selección: Andryushina/Kozlova, mínimo elemental, Златоуст,
+ISBN 978-5-86547-858-4; ficha consultada (véase anexo E). Acceso autorizado al texto
+completo pendiente; existen metadatos de edición/año distintos. Conseguir ejemplar
+legítimo y fijar edición antes de cotejar. No copiar listado protegido ni afirmar
+coincidencia con una lista no vista. Mientras tanto seleccionar por objetivos de
+la ficha, contrastar cada entrada con diccionarios adecuados y marcar la pertenencia
+al mínimo como no comprobada; reconciliar posteriormente con edición accesible.
+A5. Flujo por lección: (1) recuperar versión anterior; (2) extraer candidatos de
+objetivos, ejemplos y pruebas; (3) deduplicar por lema/categoría/sentido/expresión,
+revisar manualmente homónimos y ё/е; (4) comprobar forma, acento, significado,
+registro, flexión, aspecto, régimen y pronunciación pertinente; (5) asignar exposición,
+exigencia, clase y objetivo; (6) registrar fuente y estado por propiedad; (7) comprobar
+léxico de toda la lección y glosar lo no exigible; (8) entregar delta + versión
+acumulativa, recuento por clase, promociones, pendientes y log de cambios.
+A6. Control: unicidad de IDs, ninguna exigencia anterior a exposición, sin campos
+obligatorios vacíos en entradas revisadas, referencias válidas, ejemplos coherentes,
+sin duplicados involuntarios, recuentos de unidades y no de filas/sentidos, ninguna
+entrada pendiente contada como validada. Mantener copia anterior y revisión del
+registro. Para auditoría final cotejar repertorio por dominios y objetivos, edición
+real del mínimo, inclusiones/omisiones justificadas; no forzar cifra.
+A7. Distribución orientativa ratificada (nuevas por lección): M01 20/20/20/20=80;
+M02 23/22/23/22=90; M03 25/25/25/25=100; M04 25/25/25/25=100;
+M05 27/28/27/28=110; M06 25/25/25/25=100; M07 25/25/25/25=100;
+M08 25/25/25/25=100. Total 780. P/R se decide por objetivos y evidencia; metas
+600/180 al cierre, no cupos obligatorios por lección. Complementarios y anticipos
+fuera del total fundamental. Ajustes justificados, sin reducir rigor.
+
+ANEXO B — REQUISITOS ACADÉMICOS CONSOLIDADOS PARA DISEÑO SPUTNIK
+No es contrato técnico ni orden de adelantar bloques. Debe contrastarse con P01–P18
+del currículo oficial, la hoja de ruta y capacidades realmente implementadas.
+B01 Currículo dinámico: 8/32 como datos; orden separado de IDs; árbol, objetivos,
+prerrequisitos, fórmulas y F/C/A; historial de exposición, práctica y dominio.
+B02 Visor: tres pestañas, texto rico, tablas, listas, ejemplos bilingües, referencias,
+notas, énfasis, acentos Unicode, ё, transliteración y traducción ocultables; recursos
+manuscritos, tamaño de texto, búsqueda y navegación accesible. No OCR obligatorio.
+B03 Teclado: 33 letras, mayúsculas, signos y puntuación; cursor y foco correctos;
+no confundir caracteres latinos con cirílicos ni destruir diacríticos.
+B04 Léxico: identidades y sentidos, formas, relaciones aspectuales, régimen,
+pronunciación, fuentes, estados, exposición/exigencia, promociones y deltas; no
+fusionar homónimos ni confundir formas con unidades. Registro editorial externo
+se mapeará solo tras contrato aprobado, sin exigir los nombres de columnas TSV.
+B05 Actividades: opciones simples/múltiples, pares, ordenación con tokens repetidos,
+huecos, flexión, conjugación, traducciones, texto, diálogo, escucha, dictado, oral y
+respuestas abiertas; estímulos y soluciones semánticamente separados; IDs/revisión,
+objetivos, puntuación parcial, rúbricas, variantes y referencias.
+B06 Corrección: conservar literal y normalizada; opciones de normalización por ítem;
+correcto/variante/error con evidencia/pendiente/blanco diferenciados; revisión externa
+vinculada al intento y revisión, sin cambios retrospectivos silenciosos.
+B07 Evaluación: exámenes de lección/módulo/nivel y versiones, matrices, pesos y
+mínimos configurables, ayudas, tiempos, reanudación, criterios de entrega, evidencias
+y resultado provisional. Recuperación por competencias cuando se ratifique política;
+no aprobar por falta de datos. Revisión externa y rúbricas cuantificadas.
+B08 Audio y oral: recursos reales con licencia, texto/guion separado, estado de
+validación, controles, conteo de escuchas, ocultación de transcripción, grabaciones
+con consentimiento; distinguir TTS, reconocimiento y evaluación de pronunciación.
+No sustituir evaluación oral real por respuesta textual. Recursos no soportados:
+conservar como pendientes, sin falsear disponibilidad ni calificación.
+B09 Repaso: sesiones configurables, bancos extensibles, historial, errores y
+repetición espaciada; sin exigir agotar banco. Mantener datos del alumno separados.
+B10 Anexos K01–K08, exportación Word/PDF fiel, tablas editables, cirílico y recursos;
+soluciones optativas; accesibilidad e identidad aprobada. No rediseñar logo.
+B11 Trazabilidad: fuentes por elemento, revisiones y estados académicos y técnicos
+separados. Fixtures no publicables. Ampliaciones idempotentes, preservación de IDs,
+referencias, intentos, copias de seguridad y previsualización, rechazo de conflictos.
+B12 Contrato: documentación, esquemas, ejemplos válidos e inválidos, reglas de ID/
+revisión, capacidades, recursos, formato de revisión externa, validador y guía;
+prueba de importación real cuando proceda. No asumir que draft.1 de MOST es válido.
+B13 Offline, privacidad, instalación autónoma sin Python para Javier; no adelantar
+bloques. Diseño decidirá implementación y Planteamiento aprobará cambios de alcance.
+
+ANEXO C — PREPARACIÓN CONCEPTUAL L01 (NO LECCIÓN REDACTADA)
+A1 / M01 / L01 — El alfabeto cirílico — Русский алфавит.
+La ficha D del currículo oficial es autoridad. Sin prerrequisitos. Objetivos:
+identificar las 33 letras, distinguir grafía de sonido, copiar sin mezclar alfabetos,
+reconocer un saludo y responder, leer 5 palabras útiles con apoyo sonoro y pedir
+repetición mediante fórmula. Núcleo F: orden y nombres, mayúsculas/minúsculas,
+vocales/consonantes/signos, falsas semejanzas con latín, lectura silábica, teclado,
+copia, dictado visual, reconocimiento manuscrito progresivo y fórmulas Привет,
+Спасибо, Повторите, пожалуйста (formas tomadas de ficha, no entradas ya validadas).
+C: caligrafía activa, transliteración bibliográfica. A: reducción y palatalización
+sistemáticas L02–03, morfología de fórmulas L12/L28. Evitar enseñar correspondencia
+letra-sonido como biyección; incluir Й/Ё/Ь/Ъ en inventario sin exigir reglas futuras.
+C1. Investigación específica requerida antes de redactar: fuentes E1/E2 para
+inventario gráfico y ё; E3 para alcance fonético; E4/E5/E6 para secuenciación,
+manuscrita y prácticas; E7 para selección léxica. Consultar entradas normativas y
+ortoépicas de cada palabra y nombre de letra, verificar acento, significado, registro
+y pronunciación. Revisar ejemplos y fórmulas en contexto; confirmar escritura
+manuscrita con material fiable antes de crear láminas. Fuentes de currículo S1–S5
+como referencia de alcance, no sustituyen esa consulta individual.
+C2. Visuales previstos: tabla de 33 grafías en mayúscula/minúscula con columnas
+separadas para nombre y valor inicial contextual, láminas de variantes manuscritas
+verificadas, comparación de caracteres visualmente semejantes, teclado y diagramas
+articulatorios solo cuando aporten claridad. Crear material original o licenciado,
+texto accesible y alternativa textual; no usar tipos de letra cursiva como garantía
+de manuscrita auténtica. No se han creado láminas ni rediseñado logo.
+C3. Sonido previsto: clips de nombres de letras separados de sonidos en contexto,
+sílabas, palabras, contraste inicial В/Б, saludos, petición de repetición y estímulos
+de test diferenciados. Guiones con acento, contexto y objetivo; grabación o síntesis
+identificada, permisos, control de calidad auditivo y correspondencia con guion.
+No inventar audio ni certificar pronunciación a partir del guion. En esta entrega
+no se generan guiones completos ni recursos. Sin audio validado, CO/EO pendientes.
+C4. Ejercicios: reconocimiento de grafías y nombres, correspondencia mayúscula/
+minúscula, orden, lectura, discriminación visual, teclado, copia, dictado visual,
+relación letra/estímulo sonoro, identificación manuscrita, lectura de palabras y
+respuesta oral guiada. Progresión visual → recuperación → lectura → uso funcional;
+no exigir transcripción latina ni fonética de L02–03 en test. Léxico orientativo
+20 unidades, alta tras verificación individual y delta acumulativo. No es banco
+redactado ni cuota rígida. Test según ficha: 33 grafías en conjunto de tareas,
+lectura de 5 palabras, copia de 3, respuesta a 2 estímulos sonoros, cursiva solo
+reconocimiento. Las tareas exactas y puntuación se fijarán en encargo de producción.
+C5. Dependencias técnicas: visor con tablas y cirílico, teclado físico/integrado,
+texto acentuado, controles de ayudas, recursos de imagen/audio y estados de
+capacidad, modalidades objetivas y de revisión oral, resultados provisionales,
+referencias y exportación. No exigir motor de escritura manuscrita automática.
+Si no se soportan, conservar diseño académico y comunicar brecha a Diseño.
+C6. Criterios de aceptación antes de publicación: 33 grafías sin omisión, nombres
+y valores iniciales contrastados, no mezcla accidental de alfabetos, manuscrita
+verificada, distinción letra/fonema/sonido, fórmulas con contexto y límites, F/C/A
+coherentes, objetivos cubiertos por teoría/práctica/test, inventario léxico con
+fuentes y exposición/exigencia, claves y variantes auditadas, audio real revisado
+cuando se evalúe escucha, pronunciación evaluada solo con evidencia pertinente,
+revisión editorial y técnica separadas. Aceptación documental no equivale a que el
+alumno haya aprendido las letras. Sin autorización expresa no comenzar capítulo,
+cuaderno, test definitivo ni paquete .sputnik.
+
+ANEXO D — PUERTAS DE ACEPTACIÓN Y ASUNTOS PENDIENTES
+D1. Antes de iniciar producción: currículo oficial (resuelto); protocolo entregado
+para revisión de dirección; encargo específico de L01 (pendiente); registro léxico
+operativo (plantilla y procedimiento entregados, entradas pendientes); fuentes
+específicas consultadas y formas verificadas en la fase de redacción (pendiente);
+contrato suficientemente validado para producción masiva y paquetes (pendiente).
+D2. Antes de publicar cada lección: 100% de objetivos F trazados; ninguna duda
+lingüística crítica abierta; ítems y claves revisados; estados y limitaciones
+explícitos; recursos de competencias orales verificados o modalidad pendiente;
+validación técnica real conforme a contrato y alcance autorizado. No fingir revisión
+externa; si se necesita y falta, bloquear publicación del elemento afectado.
+D3. Antes de cerrar nivel: inventario acumulativo contrastado con edición real del
+mínimo, pruebas piloto de tiempos/rúbricas/dificultad/equivalencia, política de
+recuperación ratificada, procedimientos de revisión oral y abierta fiables.
+D4. Entrega actual no modifica Word ni currículo v1.1 en su contenido, no genera
+lección L01, ejercicios masivos, test definitivo ni .sputnik. No declara STABLE
+ningún bloque informático. Diseño sigue en BLOCK 01 FIX01 según encargo.
+
+ANEXO E — FUENTES DE ESTA PREPARACIÓN Y ALCANCE DE CONSULTA
+Fecha: 15/12/2026. Las referencias S1–S10 del currículo oficial conservan la
+trazabilidad de la investigación anterior; no se afirma que todas se hayan vuelto
+a abrir en este encargo. Aquí se registra exclusivamente consulta actual.
+E1. Грамота.ру, respuesta 284500, https://gramota.ru/spravka/vopros/284500
+    Extracto indexado consultado: número de letras y uso de ё; apertura directa
+    fallida. Verificar fuente íntegra y nombres de letras antes de L01.
+E2. Грамота.ру, Правила русской орфографии и пунктуации, Употребление буквы ё
+    в текстах разного назначения:
+    https://gramota.ru/biblioteka/spravochniki/pravila-russkoy-orfografii-i-punktuatsii/upotreblenie-bukvy-e-v-tekstakh-raznogo-naznacheniya
+    Extracto indexado consultado: uso sistemático de ё en textos didácticos para
+    extranjeros y desambiguación. Consulta completa pendiente en redacción.
+E3. I. Yanushevskaya y D. Bunčić, Russian, JIPA 45(2), 2015, 221–228,
+    DOI 10.1017/S0025100314000395. Página editorial abierta y extracto consultado:
+    https://www.cambridge.org/core/journals/journal-of-the-international-phonetic-association/article/russian/55589EC639ADEF1764B5ECD0B76970FA
+    Confirma identificación bibliográfica; remite a descripción fonética. No se
+    declara escucha ni revisión íntegra de grabaciones ni de cada sonido en este turno.
+E4. Universidad Estatal de San Petersburgo, curso de alfabeto ruso, OpenEdu:
+    https://openedu.ru/course/spbu/RUSLANG_ALPH/?session=self_paced_2022
+    Descripción pública indexada consultada: lectura, escritura, reconocimiento
+    auditivo y materiales fonéticos. No se accedió a las clases completas.
+E5. Cornell University, Russian Language Program, programa RUSSA1121:
+    https://russian.cornell.edu/index.cfm?CourseID=RUSSA1121&LinkID=RUSSA1121&MainFrameURL=syllabus&Section=courses
+    Extracto indexado consultado: alfabetización y laboratorio de audio integrados.
+    Material de lecciones y grabaciones no inspeccionado.
+E6. University of Texas at Austin, COERLL, Teaching with Different Orthographies:
+    https://coerll.utexas.edu/methods/modules/writing/01/orthographies.php
+    Extracto indexado consultado: enseñanza del alfabeto ruso (Thomas Garza).
+    Vídeo no visualizado; orientación metodológica, no prueba de formas individuales.
+E7. Н.П. Андрюшина, Т.В. Козлова, Лексический минимум по русскому языку как
+    иностранному. Элементарный уровень. Общее владение. Златоуст, ISBN
+    978-5-86547-858-4. https://www.ros-edu.ru/book?id=81262
+    Ficha bibliográfica abierta: A1, 80 páginas, acceso para usuarios autorizados,
+    registro visible 5.ª edición 2019; otros extractos indexados indican 6.ª 2025.
+    No se ha consultado listado interno; fijar edición tras acceso legítimo.
+    https://www.russkiymir.ru/education2/library/rl/112999/ (ficha identificada en
+    resultados; alternativa bibliográfica, no consulta íntegra del libro).
+Pendiente para cada lección: entradas de diccionarios normativos/ortoépicos y de
+uso (Грамота.ру y ediciones académicas), material universitario de manuscrita,
+fuentes y licencias de audio, comprobación de cada ejemplo. No se declara
+validación individual del léxico, del capítulo L01 ni de una grabación.
+
+FIN DEL PROTOCOLO — v1.0. El currículo está aprobado; la producción todavía no.

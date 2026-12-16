@@ -1,0 +1,20 @@
+МОСТ — ACADEMIA DE LENGUA RUSA
+ADENDA 01 AL MASTER v1.0 — RECONSTRUCCIÓN ACADÉMICA DEL A1
+Fecha: 13/12/2026
+Estado: decisión de dirección académica basada en autorización expresa de Javier; currículo nuevo pendiente de propuesta y aprobación.
+
+1. PREVALENCIA Y ALCANCE
+Esta adenda prevalece sobre las disposiciones del MASTER v1.0 que exijan conservar la estructura, numeración, contenidos o conversión fiel del curso Word como base obligatoria del nuevo currículo. El resto del MASTER permanece vigente. No cambia la hoja de ruta informática ni autoriza avanzar bloques.
+
+2. NATURALEZA DE LOS DOCUMENTOS ORIGINALES
+Los cuatro Word son referencias históricas y pedagógicas, no temario oficial validado. Se conservarán como archivo sin sobrescribirlos. Profesor MOST puede aprovechar material correcto y útil, corregirlo, ampliarlo, dividirlo, combinarlo, sustituirlo, reorganizarlo o descartarlo en el nuevo currículo con justificación académica. No es obligatorio migrar todas sus preguntas ni mantener sus notas, textos, capítulos o numeración. No trasladar automáticamente notas y progreso históricos al nuevo curso; conservarlos separados si se archivan. El nuevo A1 puede comenzar desde cero.
+
+3. NUEVO CURRÍCULO A1
+Profesor MOST elaborará una propuesta integral y razonada de currículo desde cero, tomando el índice anterior como punto de partida orientativo y contrastándolo con descriptores MCER/CEFR, requisitos específicos de ruso como lengua extranjera (РКИ, ТЭУ/A1), programas universitarios y fuentes lingüísticas fiables. Libertad para cambiar el número de módulos y lecciones, títulos, secuencia y reparto de contenidos. No existe cuota de 17/18 lecciones. Entregar propuesta recomendada a Planteamiento MOST para aprobación antes de producir masivamente contenido definitivo.
+La propuesta deberá incluir objetivos medibles por lección, prerrequisitos, contenidos fundamentales/complementarios/anticipos, vocabulario, situaciones comunicativas, destrezas, repaso acumulativo y evaluaciones. Cubrir los seis casos en sus usos adecuados al A1, fonética y ortografía, concordancia, presente verbal temprano, pasado y futuro, introducción al aspecto, movimiento, pronombres, preposiciones y demás contenidos pertinentes según fuentes. Integrar escucha, lectura, escritura, producción e interacción oral desde el principio. No exigir contenidos no enseñados salvo fórmulas previamente explicadas y acotadas. Distinguir exigencia A1 de profundización voluntaria y A2+.
+
+4. IMPLICACIONES INFORMÁTICAS
+Diseño MOST tratará el currículo inicial anterior como provisional o de prueba, sin convertirlo en currículo definitivo codificado en duro. El motor deberá admitir cualquier número de niveles, módulos y lecciones, orden independiente de identificadores estables y sustitución del plan provisional sin crear progreso ficticio. No obliga a modificar el contrato técnico ni a iniciar otros bloques; comunicar posibles incompatibilidades. Mantener las tres pestañas TEORÍA / EJERCICIOS / TEST, exámenes de módulo/nivel, importación .most y exportación Word/PDF según MASTER. No generar paquetes definitivos sin contrato validado.
+
+5. CONTROL DE CALIDAD
+No publicar materiales solo porque existían en Word. Elaborar contenido nuevo, riguroso, detallado, natural y progresivo; comprobar fuentes, reglas, ejemplos, soluciones y cobertura. No declarar competencia oral evaluada si no se ha medido realmente. Separar auditoría lingüística y validación técnica. El examen final A1 es interno y sus umbrales y ponderaciones siguen pendientes de aprobación. Documentar la procedencia cuando se reutilice material antiguo y las decisiones curriculares relevantes.

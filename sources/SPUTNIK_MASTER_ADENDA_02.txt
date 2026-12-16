@@ -1,0 +1,107 @@
+СПУТНИК — ACADEMIA DE LENGUA RUSA
+ADENDA 02 AL MASTER v1.0 — CAMBIO DE IDENTIDAD Y CONTROL DE CALIDAD ACADÉMICA
+Fecha: 15/12/2026
+Estado: decisión de dirección aprobada por Javier.
+1. PREVALENCIA Y ALCANCE
+Esta adenda prevalece sobre las disposiciones anteriores del MASTER v1.0 y de las comunicaciones posteriores en todo aquello relativo al nombre del proyecto, identidad visual, denominación de conversaciones, denominación de ejecutables, denominación del formato académico y control de calidad del contenido.
+El resto del MASTER y de la Adenda 01 permanece vigente.
+2. CAMBIO OFICIAL DE IDENTIDAD
+El proyecto deja de denominarse МОСТ / MOST y pasa a denominarse oficialmente:
+
+СПУТНИК — Academia de Lengua Rusa
+Nombre latino: SPUTNIK
+
+El significado “compañero de viaje / satélite” se considera especialmente adecuado para la filosofía del proyecto.
+
+Se actualizan las denominaciones de las conversaciones del proyecto:
+- Planteamiento Sputnik
+- Profesor Sputnik
+- Diseño Sputnik
+Las referencias históricas a MOST se considerarán equivalentes al mismo proyecto antes del cambio de identidad.
+3. NUEVA DIRECCIÓN VISUAL DEL LOGO
+Se abandona el símbolo anterior como dirección principal y se aprueba un nuevo concepto de identidad gráfica.
+
+La nueva identidad visual deberá estar basada en:
+- un cohete retro de aventura espacial
+- estética años 50
+- estilo moderno, limpio y elegante
+- aire editorial clásico
+- relación conceptual con el viaje y el aprendizaje progresivo
+- incorporación de uno o varios aros/orbitas que evoquen los anillos de un planeta o una trayectoria orbital
+- integración del nombre СПУТНИК
+La referencia visual deseada es la de un cohete clásico europeo de línea clara e inspiración retroespacial, sin copiar de forma literal ningún diseño protegido o claramente reconocible de terceros.
+
+El logotipo deberá transmitir:
+- acompañamiento
+- viaje
+- descubrimiento
+- aprendizaje
+- personalidad fuerte
+- claridad
+- legibilidad
+Se mantienen como colores de referencia:
+- Azul tinta: #142D40
+- Rojo ruso: #A33D32
+- Papel crema: #F5F2E9
+- Oro antiguo: #D5A35B
+- Verde auxiliar: #386D59
+Se deberán crear al menos dos versiones:
+1. Logo editorial completo
+2. Icono simplificado
+4. DENOMINACIÓN TÉCNICA
+Las denominaciones técnicas deberán evolucionar progresivamente de MOST a SPUTNIK, manteniendo compatibilidad cuando proceda.
+
+Se prevén las siguientes denominaciones:
+- ejecutable: SPUTNIK.exe
+- repositorio: SPUTNIK
+- formato académico definitivo previsto: .sputnik
+- documento técnico previsto: SPUTNIK_FORMAT_SPEC
+Las denominaciones antiguas podrán conservarse solo como referencias históricas o transitorias, no como identidad definitiva.
+5. CONTROL DE CALIDAD ACADÉMICA
+Todo el contenido académico de Sputnik deberá ser real, riguroso, contrastado y validado.
+
+Los documentos Word históricos son referencias de trabajo, no materiales académicos automáticamente aprobados.
+
+No podrá considerarse contenido definitivo por el mero hecho de:
+- existir en los Word originales
+- estar estructurado técnicamente
+- validarse contra un esquema JSON
+- haberse importado correctamente
+La validación técnica y la validación académica son procesos distintos.
+6. OBLIGACIÓN DE CONTRASTE DE FUENTES
+Profesor Sputnik deberá consultar realmente fuentes fiables para la elaboración del curso.
+
+Esto incluye teoría, ejemplos, tablas, ejercicios, tests, soluciones, traducciones, pronunciación, fonética, acentuación y cobertura curricular.
+
+Se priorizarán:
+- instituciones oficiales
+- universidades
+- gramáticas académicas
+- recursos especializados de ruso como lengua extranjera
+- referencias del MCER/CEFR
+- requisitos del sistema РКИ/ТЭУ/ТРКИ
+- diccionarios y manuales fiables
+No se considerará suficiente la mera plausibilidad del contenido.
+7. ESTADOS EDITORIALES Y DE VALIDACIÓN
+La aplicación deberá poder distinguir claramente entre:
+- material de prueba técnica
+- borrador
+- pendiente de revisión
+- revisado
+- publicado
+No se permitirá que un contenido puramente técnico aparezca como académicamente revisado o validado.
+
+La revisión lingüística, pedagógica y editorial deberá poder trazarse por separado.
+8. IMPLICACIONES PARA DISEÑO SPUTNIK
+Diseño Sputnik deberá aplicar esta nueva identidad sin romper la arquitectura del proyecto.
+
+El cambio de marca no autoriza avanzar bloques, pero sí exige:
+- rediseño del logo
+- actualización de la identidad visual
+- preparación de la transición MOST → SPUTNIK
+- revisión de ejecutable, artefactos, documentación y pruebas
+- conservación segura de la persistencia y los datos
+9. IMPLICACIONES PARA PROFESOR SPUTNIK
+Profesor Sputnik continuará con la reconstrucción del currículo A1 desde cero, pero adoptará ya la nueva identidad del proyecto y el nuevo estándar de rigor y trazabilidad académica.
+10. CONTROL FINAL
+La presente adenda se considera plenamente vigente desde su aprobación por Javier y deberá ser tenida en cuenta por Planteamiento Sputnik, Profesor Sputnik y Diseño Sputnik.

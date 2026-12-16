@@ -1,0 +1,11 @@
+Currículo oficial: importado 155 entidades; 32 planificadas, 0 disponibles, 0 completadas; reimportación idempotente.
+7 paquetes demo: lote importado y aislado; revisiones y recursos conservados.
+08-revision-obsoleta.sputnik: rechazado correctamente (Revisión de entidad obsoleta o salto: demo-q)
+10-conflicto.sputnik: rechazado correctamente (Conflicto de paquete demo-full r1)
+11-dependencia-ausente.sputnik: rechazado correctamente (Dependencias de paquetes pendientes o cíclicas)
+12-hash-incorrecto.sputnik: rechazado correctamente (Hash del contenido incorrecto)
+13-ruta-insegura.sputnik: rechazado correctamente (Ruta o extensión no permitida)
+14-editorial-incoherente.sputnik: rechazado correctamente (Ámbito técnico y estado incompatibles)
+15-capacidad-incompatible.sputnik: rechazado correctamente (manifest: $.capabilities[4]: 'execute.javascript' is not one of ['curriculum', 'theory.structured', 'activity.storage', 'assessment.storage', 'resource.image', 'resource.audio', 'metadata', 'lexicon.storage'])
+16-padre-ausente.sputnik: rechazado correctamente (Padre ausente/archivado: demo-orphan → demo-absent)
+Duplicado exacto: sin cambios.

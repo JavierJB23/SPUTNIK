@@ -1,0 +1,2783 @@
+СПУТНИК — ACADEMIA DE LENGUA RUSA
+SPUTNIK — CURRÍCULO OFICIAL A1 v1.1 (OFICIAL)
+ENCARGO ACADÉMICO 004 — APROBACIÓN Y PREPARACIÓN DE PRODUCCIÓN
+Procedencia: Encargo 003 — revisión y consolidación de la propuesta v1.1.
+Departamento académico: Profesor Sputnik
+Fecha de aprobación: 15/12/2026 | Estado: CURRÍCULO APROBADO; contenido de lecciones NO publicado.
+Ámbito: ruso como lengua extranjera para hispanohablantes adultos (autoestudio).
+
+Documento maestro autosuficiente de planificación. No es un manual de teoría ya
+redactado, un listado léxico certificado, un paquete .sputnik ni una prueba de
+importación. Las cifras de organización, evaluación, práctica y tiempo son
+decisiones de diseño propias, salvo cuando se atribuyen expresamente a una fuente.
+Las metas, tiempos y rúbricas conservan su carácter orientativo cuando así se
+indica; su aprobación inicial no sustituye la validación mediante pilotos.
+
+AUTORIDAD Y CONTINUIDAD
+MASTER v1.0, Adenda 01 (reconstrucción desde cero), Adenda 02 (identidad y control
+académico), Encargo 003 y Encargo 004 (aprobación expresa de Javier). La Adenda 01 prevalece sobre la obligación histórica de
+migrar el antiguo curso. Los cuatro Word son referencias conservadas, no temario
+aprobado ni evidencia de progreso del nuevo A1. No se han modificado. El logo
+aprobado por Javier (cohete retroespacial crema/rojo, fondo azul tinta, órbita
+dorada, estrella de cuatro puntas) se conserva; no se rediseña.
+Planteamiento Sputnik decide y aprueba; Profesor Sputnik desarrolla el contenido;
+Diseño Sputnik implementa software y contrato. El estado comunicado es BLOCK 01
+FIX01; .sputnik y SPUTNIK_FORMAT_SPEC son denominaciones previstas. El borrador
+MOST_FORMAT 1.0-draft.1 no constituye contrato definitivo. No se crean paquetes.
+
+REGISTRO DE APROBACIÓN — 15/12/2026
+Javier, mediante Encargo Académico 004, aprueba v1.1 como base oficial.
+Ratifica 8 módulos, 32 lecciones, 32 tests iniciales, 8 exámenes acumulativos,
+1 examen final ampliable, 8 anexos, secuencia, prerrequisitos y distribución.
+Ratifica pesos 15/15/15/15/20/20, umbrales iniciales 80 global y 65 por
+competencia, duración orientativa 195 minutos y sesiones separables; resultado
+provisional si falta evaluación. Ratifica objetivo léxico 780 (600 productivas,
+180 receptivas), no cuota ni inventario validado. Se permite recuperar
+competencias mediante modelos equivalentes conservando notas válidas; política
+final pendiente de ratificación antes de publicar exámenes. Se cierra el diseño
+curricular general; no se autoriza v1.2 ni producción de lecciones por este acto.
+Documento complementario de método: SPUTNIK_PROTOCOLO_ACADEMICO_v1.0.txt.
+Toda modificación futura requiere justificación y aprobación expresa. La aprobación
+del currículo no certifica teoría, ejercicios, soluciones, audio ni exámenes.
+
+ÍNDICE DEL DOCUMENTO
+A. Informe de revisión. B. Registro de modificaciones. C. Índice de lecciones.
+D. 32 fichas curriculares (18 campos cada una). E. Mapa y auditoría de prerrequisitos.
+F. Matriz gramatical. G. Matriz comunicativa. H. Plan léxico acumulativo.
+I. Fonética y pronunciación. J. Ejercicios y repaso. K. Anexos. L. Tests y exámenes
+por módulo. M. Examen final A1 y rúbricas. N. Frontera A1/A2. O. Fuentes y límites.
+P. Requisitos para Diseño. Q. Auditoría final y decisiones pendientes.
+
+==============================================================================
+A. INFORME DE REVISIÓN
+==============================================================================
+
+Se mantiene 8 módulos × 4 lecciones porque separa conceptos sin fragmentar
+artificialmente la comunicación. Se conserva el orden general v1.0 y se corrigen
+sus dependencias internas. No se confunde A1 comunicativo (MCER) con un inventario
+universal de gramática; se contrasta con requisitos específicos ТЭУ y РКИ.
+El texto del приказ № 255 de 01/04/2014 ha sido localizado en el registro de
+publicación del Ministerio de Justicia y se han inspeccionado las primeras tres
+páginas de su copia oficial. Confirma los objetivos básicos del nivel elemental y
+el límite de referencia de hasta 780 unidades, así como una producción escrita
+personal de al menos siete frases con preguntas de apoyo [S2]. No es un mínimo
+numérico universal del MCER; tampoco es exactamente la misma cifra publicada por
+todos los centros: RUDN usa 760 [S9]. Conservamos 780 como objetivo de diseño.
+S3 es una reproducción especializada de especificaciones detalladas, no un texto
+normativo primario. S1 y S2 sustentan las metas; S3 permite localizar las áreas de
+cobertura; S4–S10 aportan criterios fonéticos, metodológicos, léxicos y de examen.
+Se recomienda 160–200 horas de referencia para estudio inicial (5–6 h/lección
+aprox.), con evaluación, repaso y práctica adaptados; no es una equivalencia
+certificada y puede ampliarse sustancialmente. El banco total no equivale a carga
+obligatoria de estudio. La progresión incluye escucha, lectura, escritura y
+producción/interacción oral desde el primer módulo. El examen exige evidencias
+reales, sin simular una competencia no medida.
+Convención de fichas: F = fundamental y evaluable tras explicación; C = complemento
+(no exigible salvo decisión expresa de incorporarlo al núcleo antes del test); A =
+anticipo no exigible. Las cifras de tareas son metas de diseño, no tests ya creados.
+CE = comprensión escrita; CO = comprensión oral; EE = expresión escrita; EO =
+expresión oral; IE/IO = interacción escrita/oral. Una tarea puede evidenciar varias
+destrezas pero no duplicará puntuación por la misma respuesta sin rúbrica explícita.
+
+==============================================================================
+B. REGISTRO DE MODIFICACIONES RESPECTO A v1.0
+==============================================================================
+
+B01 L01–04: saludos, respuestas, peticiones y reparación desde la primera lección;
+la comunicación no espera a L04. Las fórmulas se registran como unidades enseñadas.
+B02 L01–03: escritura manuscrita receptiva, 33 letras, acento, ritmo, contraste
+articulatorio y ortografía. Se enseña lo que corresponde a una letra/sonido.
+B03 L05–10: raíz, base, terminación cero, sufijo, prefijo y alternancia; morfología
+progresiva, no capítulo abstracto separado. Cada conjugación se verifica por sus
+formas y no por una regla infalible basada en el infinitivo.
+B04 L09–10: presente real imperfectivo y etiqueta aspectual desde el principio;
+los complementos no enseñados se suministran íntegros o no se exigen.
+B05 L12: microparadigma genitivo singular/plural de animados antes del acusativo
+animado; L17–18 completan y amplían el mismo contenido canónico.
+B06 L16: cardinales hasta 59 y microformas nominales antes de la hora; L18 completa
+cuantificación. L18 introduce ordinal nominativo; L29 enseña localmente su flexión.
+B07 L20: pasado de ambos aspectos con repertorio y contexto dado; elección
+sistemática solo desde L25. Se añade было/не было y formas cortas frecuentes.
+B08 L07–24: adjetivos, posesivos, demostrativos, personales e interrogativos
+acompañan cada caso; каждый, свой acotado, formas con н- tras preposición.
+B09 L17/L22/L32: concordancia negativa; рад, занят, должен, болен en L20/L22/L31.
+B10 L15/L25/L28/L31/L32: finalidad, causa, tiempo, contraste, conjunciones,
+relativas limitadas, discurso referido, puntuación y orden informativo.
+B11 L01–32: objetivos comunicativos verificables, plan fonético, léxico acumulativo,
+práctica intercalada, modalidades y trazabilidad por ficha.
+B12 Evaluación: se recomendó 15/15/15/15/20/20 y 80/65; ratificados como
+referencia inicial por Encargo 004, pendientes de pilotos.
+Se añaden rúbricas cuantificadas, procedimiento de revisión y modelos paralelos.
+B13 Ocho anexos consultables/exportables con fuente canónica común; no son capítulos
+redactados. B14 Contraste de fuentes: acceso al texto de 2014, centros de examen,
+modelo del Instituto Pushkin y ficha editorial del mínimo léxico. Se registran
+límites y discrepancias; no se declara inventario de 780 entradas validado.
+No se cambia el número ni el orden de las 32 lecciones. Los cambios de
+planificación de v1.1 quedan ratificados por Encargo 004; no son validación
+automática de futuras realizaciones didácticas.
+
+==============================================================================
+C. ÍNDICE CURRICULAR CONSOLIDADO
+==============================================================================
+
+M01 — Primer contacto con el ruso / Первые шаги
+Objetivo: Alfabetización, fonética y comunicación desde L01; leer y escribir palabras útiles, entender instrucciones simples y presentarse.
+Léxico nuevo previsto: 80; acumulado: 80.
+
+  L01. El alfabeto cirílico — Русский алфавит | +20 unidades
+
+  L02. Vocales, acento y ritmo — Гласные звуки и ударение | +20 unidades
+
+  L03. Consonantes y pronunciación rusa — Согласные звуки и произношение | +20 unidades
+
+  L04. Saludos y primeras conversaciones — Приветствие и знакомство | +20 unidades
+
+  EM01: examen acumulativo de módulo. Cada L tiene un test propio.
+
+M02 — Construir las primeras frases / Первые предложения
+Objetivo: Identificar, describir y expresar pertenencia con nominativo y concordancia; consolidar pronombres.
+Léxico nuevo previsto: 90; acumulado: 170.
+
+  L05. Sustantivos y nominativo — Имя существительное и именительный падеж | +23 unidades
+
+  L06. El plural nominativo — Множественное число | +22 unidades
+
+  L07. Adjetivos y concordancia — Имя прилагательное и согласование | +23 unidades
+
+  L08. Pronombres y pertenencia — Местоимения и принадлежность | +22 unidades
+
+  EM02: examen acumulativo de módulo. Cada L tiene un test propio.
+
+M03 — Acciones y vida cotidiana / Повседневная жизнь
+Objetivo: Conjugar presente imperfectivo de repertorio básico y seleccionar acusativo de objeto según animacidad.
+Léxico nuevo previsto: 100; acumulado: 270.
+
+  L09. Presente verbal I — Настоящее время: первое спряжение | +25 unidades
+
+  L10. Presente verbal II — Настоящее время: второе спряжение | +25 unidades
+
+  L11. Acusativo I: inanimados — Винительный падеж: неодушевлённые существительные | +25 unidades
+
+  L12. Acusativo II: animados — Винительный падеж: одушевлённые существительные | +25 unidades
+
+  EM03: examen acumulativo de módulo. Cada L tiene un test propio.
+
+M04 — Lugares, tiempo y movimiento / Место, время и движение
+Objetivo: Distinguir localización/destino, movimiento y horarios; utilizar preposicional y acusativo espacial/temporal.
+Léxico nuevo previsto: 100; acumulado: 370.
+
+  L13. Preposicional I: localización — Предложный падеж: место | +25 unidades
+
+  L14. Preposicional II: tema y lugar — Предложный падеж: тема и место | +25 unidades
+
+  L15. Verbos de movimiento I — Глаголы движения без приставок | +25 unidades
+
+  L16. Hora y organización del día — Время и распорядок дня | +25 unidades
+
+  EM04: examen acumulativo de módulo. Cada L tiene un test propio.
+
+M05 — Posesión, cantidades y pasado / Количество и прошлое
+Objetivo: Usar genitivo de pertenencia, ausencia, cantidad y origen; relatar el pasado con formas previamente explicadas.
+Léxico nuevo previsto: 110; acumulado: 480.
+
+  L17. Genitivo I: posesión y ausencia — Родительный падеж: принадлежность и отсутствие | +27 unidades
+
+  L18. Genitivo II: cantidades — Родительный падеж: количество | +28 unidades
+
+  L19. Genitivo III: procedencia — Родительный падеж: происхождение | +27 unidades
+
+  L20. Tiempo pasado — Прошедшее время | +28 unidades
+
+  EM05: examen acumulativo de módulo. Cada L tiene un test propio.
+
+M06 — Personas, necesidades y relaciones / Люди и отношения
+Objetivo: Usar dativo, instrumental y modalidad; consolidar los seis casos y expresar relaciones y necesidades.
+Léxico nuevo previsto: 100; acumulado: 580.
+
+  L21. Dativo I: destinatario — Дательный падеж: адресат | +25 unidades
+
+  L22. Dativo II, edad y modalidad — Дательный падеж, возраст и модальность | +25 unidades
+
+  L23. Instrumental I: compañía y actividades — Творительный падеж: совместность и занятия | +25 unidades
+
+  L24. Instrumental II y síntesis de casos — Творительный падеж и система падежей | +25 unidades
+
+  EM06: examen acumulativo de módulo. Cada L tiene un test propio.
+
+M07 — Acciones, resultados y planes / Действия и планы
+Objetivo: Distinguir aspecto en repertorio acotado, hablar del futuro, de desplazamientos y formular peticiones.
+Léxico nuevo previsto: 100; acumulado: 680.
+
+  L25. Aspecto verbal — Вид глагола | +25 unidades
+
+  L26. Tiempo futuro — Будущее время | +25 unidades
+
+  L27. Verbos de movimiento II — Глаголы движения с приставками | +25 unidades
+
+  L28. Imperativo, peticiones e instrucciones — Повелительное наклонение, просьбы и инструкции | +25 unidades
+
+  EM07: examen acumulativo de módulo. Cada L tiene un test propio.
+
+M08 — Comunicarse en ruso / Общение на русском языке
+Objetivo: Integrar destrezas en citas, compras, servicios, mensajes, narración y conversación; consolidar sintaxis elemental.
+Léxico nuevo previsto: 100; acumulado: 780.
+
+  L29. Calendario, fechas y clima — Календарь, даты и погода | +25 unidades
+
+  L30. Compras, restaurantes y alimentación — Магазин, ресторан и питание | +25 unidades
+
+  L31. Salud, alojamiento y servicios — Здоровье, гостиница и услуги | +25 unidades
+
+  L32. Mi vida en ruso: integración — Моя жизнь по-русски | +25 unidades
+
+  EM08: examen acumulativo de módulo. Cada L tiene un test propio.
+
+EF-A1: examen interno de nivel, con seis indicadores y modelos paralelos.
+Total de referencia: 32 lecciones, 32 tests iniciales, 8 exámenes de módulo, 1 examen final (ampliable), 780 unidades nuevas planificadas.
+
+==============================================================================
+D. FICHAS CURRICULARES INDIVIDUALES
+==============================================================================
+
+------------------------------------------------------------------------------
+
+L01 — El alfabeto cirílico
+
+01. Identificación y título ES: L01 — El alfabeto cirílico
+
+02. Título RU: Русский алфавит
+
+03. Módulo: M01 — Primer contacto con el ruso
+
+04. Objetivos académicos: Identificar las 33 letras, distinguir grafía de sonido y copiar palabras sin mezclar alfabetos.
+
+05. Objetivos comunicativos medibles: Reconocer un saludo y responder; leer 5 palabras útiles con apoyo sonoro; pedir repetición mediante una fórmula.
+
+06. Prerrequisitos: Ninguno
+
+07. Índice teórico (apartados y subapartados): 1. Escritura: 1.1 orden y nombres; 1.2 mayúsculas/minúsculas; 1.3 semejanzas y falsos amigos.
+      2. Correspondencia grafía-sonido inicial: 2.1 vocales/consonantes/signos; 2.2 lectura silábica.
+      3. Escritura práctica: 3.1 teclado; 3.2 copia y dictado visual; 3.3 reconocimiento de cursiva.
+      4. Comunicación: saludo y despedida; ayuda en clase.
+
+08. Fundamentales evaluables (F): 33 letras; lectura de palabras familiares; escritura legible y reconocimiento de variantes manuscritas frecuentes; Привет, Спасибо, Повторите, пожалуйста como fórmulas. Introducir muestras manuscritas de las 33 letras de manera acumulativa; reconocer la forma aislada y en palabras conocidas, sin exigir caligrafía.
+
+09. Complementarios (C): Caligrafía manuscrita activa y transliteración bibliográfica.
+
+10. Anticipos no exigibles (A): Reducción y palatalización sistemáticas L02–03; morfología de las fórmulas L12/L28.
+
+11. Objetivos fonéticos: Asociar grafía y sonido sin equiparar letra a fonema; escuchar y repetir sílabas; contraste inicial В/Б.
+
+12. Vocabulario previsto: Alfabeto, nombres, objetos transparentes, saludos, sí/no; 20 unidades.
+
+13. Competencias trabajadas: CE: carteles; CO: saludo; EE: copiar; EO/IO: respuesta breve; IE: nombre.
+
+14. Modalidades de ejercicios: Reconocimiento visual y auditivo, teclado, parejas, dictado, respuesta oral guiada.
+
+15. Repaso acumulativo: Sin prerrequisitos; diagnóstico de alfabetización inicial.
+
+16. Cobertura del test de lección: 33 grafías en conjunto de tareas, lectura de 5 palabras, copia de 3 y respuesta a 2 estímulos sonoros; cursiva solo reconocimiento.
+
+17. Justificación de ubicación: La alfabetización y comunicación arrancan juntas; se evita un módulo exclusivamente teórico.
+
+18. Referencias académicas pertinentes: S1,S2,S3 §2.1,S4,S5
+
+Nota editorial: las referencias sustentan la planificación; S8 es referencia léxica identificada, pendiente de cotejo de entradas. Verificar las formas, ejemplos y soluciones concretos en el encargo de redacción. No evaluar anticipos.
+
+------------------------------------------------------------------------------
+
+L02 — Vocales, acento y ritmo
+
+01. Identificación y título ES: L02 — Vocales, acento y ritmo
+
+02. Título RU: Гласные звуки и ударение
+
+03. Módulo: M01 — Primer contacto con el ruso
+
+04. Objetivos académicos: Reconocer diez letras vocálicas, localizar acento y distinguir vocales tónicas y átonas.
+
+05. Objetivos comunicativos medibles: Comprender y decir un número del 0 al 10; pedir una repetición más lenta; identificar 4 palabras oídas.
+
+06. Prerrequisitos: L01
+
+07. Índice teórico (apartados y subapartados): 1. Letras vocálicas y realizaciones: 1.1 inventario; 1.2 И/Ы.
+      2. Sílaba y acento: 2.1 acento libre; 2.2 ritmo.
+      3. Reducción: 3.1 О/А; 3.2 Е/Я tras consonante blanda; 3.3 límites de las aproximaciones.
+      4. Números 0–10 y reparación comunicativa.
+
+08. Fundamentales evaluables (F): Acento de palabras conocidas; reducción básica en habla estándar; contraste И/Ы; cardinales 0–10 aislados; Медленнее, пожалуйста y Я не понимаю como fórmulas.
+
+09. Complementarios (C): AFI amplio y explicación articulatoria; variación regional solo reconocimiento.
+
+10. Anticipos no exigibles (A): Acento móvil en flexión L06/L18; fonología teórica no exigida.
+
+11. Objetivos fonéticos: Discriminación tónica/átona; evitar imponer un patrón acentual español o pronunciar sistemáticamente la letra о átona como [o].
+
+12. Vocabulario previsto: Números 0–10, bebidas, palabras de aula y objetos; 20 unidades.
+
+13. Competencias trabajadas: CO: discriminación; CE: lectura acentuada; EE: dictado; EO: numerar; IO: pedir ayuda.
+
+14. Modalidades de ejercicios: Marcar acento, pares auditivos, dictado, lectura grabada, microdiálogo.
+
+15. Repaso acumulativo: L01 letras, fórmulas de saludo y teclado.
+
+16. Cobertura del test de lección: Acento y ritmo 8 estímulos; reconocimiento 10 números; lectura 4 palabras y reparación de un intercambio.
+
+17. Justificación de ubicación: El alumno aprende desde el inicio que ortografía y pronunciación no coinciden uno a uno.
+
+18. Referencias académicas pertinentes: S1,S3 §2.1,S4,S5
+
+Nota editorial: las referencias sustentan la planificación; S8 es referencia léxica identificada, pendiente de cotejo de entradas. Verificar las formas, ejemplos y soluciones concretos en el encargo de redacción. No evaluar anticipos.
+
+------------------------------------------------------------------------------
+
+L03 — Consonantes y pronunciación rusa
+
+01. Identificación y título ES: L03 — Consonantes y pronunciación rusa
+
+02. Título RU: Согласные звуки и произношение
+
+03. Módulo: M01 — Primer contacto con el ruso
+
+04. Objetivos académicos: Distinguir dureza/blandura, sonoridad y signos separadores; aplicar ortografía elemental.
+
+05. Objetivos comunicativos medibles: Pedir cómo se escribe o pronuncia una palabra y reconocer pares sencillos en un dictado.
+
+06. Prerrequisitos: L01–02
+
+07. Índice teórico (apartados y subapartados): 1. Inventario consonántico: 1.1 pares duros/blandos; 1.2 consonantes sin par habitual.
+      2. Sonoridad: 2.1 ensordecimiento final; 2.2 asimilación básica.
+      3. Й y vocales iotadas: 3.1 posición inicial/tras vocal; 3.2 tras consonante; 3.3 Ь/Ъ.
+      4. Ortografía: 4.1 жи/ши, ча/ща, чу/щу; 4.2 grupos consonánticos; 4.3 ё/е y límites.
+      5. Preguntas de aula.
+
+08. Fundamentales evaluables (F): Distinguir contrastes seleccionados, aplicar signos en palabras aprendidas, escribir patrones básicos; Как это пишется?, Как это сказать? como fórmulas.
+
+09. Complementarios (C): AFI más detallado; reconocimiento de variantes de pronunciación; cursiva activa voluntaria.
+
+10. Anticipos no exigibles (A): Excepciones léxicas, ассимиляция avanzada y ortografía de prefijos.
+
+11. Objetivos fonéticos: Palatalización sin insertar una i independiente; Ш/Щ, Ж/З, Ч/Ц, /v/ y /b/; grupos sin vocal epentética.
+
+12. Vocabulario previsto: Objetos, alimentos y pares fonéticos; fórmulas de escritura y significado; 20 unidades.
+
+13. Competencias trabajadas: CO/EO: contrastes; CE/EE: lectura y dictado; IO: aclaración.
+
+14. Modalidades de ejercicios: Pares mínimos, clasificación, dictado, corrección ortográfica, lectura y diálogo guiado.
+
+15. Repaso acumulativo: L01–02 acento, vocales y grafías.
+
+16. Cobertura del test de lección: Discriminación de 8 pares; signos y ortografía en 8 palabras; lectura y solicitud oral.
+
+17. Justificación de ubicación: Completa el mecanismo de lectura antes de intensificar la morfología.
+
+18. Referencias académicas pertinentes: S1,S3 §2.1,S4,S5,S6
+
+Nota editorial: las referencias sustentan la planificación; S8 es referencia léxica identificada, pendiente de cotejo de entradas. Verificar las formas, ejemplos y soluciones concretos en el encargo de redacción. No evaluar anticipos.
+
+------------------------------------------------------------------------------
+
+L04 — Saludos y primeras conversaciones
+
+01. Identificación y título ES: L04 — Saludos y primeras conversaciones
+
+02. Título RU: Приветствие и знакомство
+
+03. Módulo: M01 — Primer contacto con el ruso
+
+04. Objetivos académicos: Usar pronombres nominativos y estructuras nominales elementales; distinguir tú/usted y negación básica.
+
+05. Objetivos comunicativos medibles: Sostener un diálogo de 6 turnos con saludo, nombre, pregunta, aclaración y despedida.
+
+06. Prerrequisitos: L01–03
+
+07. Índice teórico (apartados y subapartados): 1. Registro: 1.1 saludos y horarios flexibles; 1.2 despedidas/cortesía.
+      2. Pronombres: 2.1 persona y número; 2.2 ты/вы.
+      3. Oración nominal: 3.1 cópula cero habitual; 3.2 negación не; 3.3 это y preguntas por entonación.
+      4. Fórmulas: 4.1 Меня зовут; 4.2 Как вас зовут?; 4.3 Что это значит?; 4.4 recuperación de ayuda.
+      5. Diálogo y mensajes.
+
+08. Fundamentales evaluables (F): Pronombres sujeto, identificación, registro, fórmulas de presentación y reparación; pregunta sí/no y especial básica. Вот y это para señalar; las fórmulas Как сказать по-русски? y Что это значит? se enseñan con situación y respuesta modelo.
+
+09. Complementarios (C): Nombre/patronímico; Вы en cartas individuales; nota sobre usos de есть.
+
+10. Anticipos no exigibles (A): Acusativo меня L12, posesión L17, imperativos L28; no análisis flexivo aún.
+
+11. Objetivos fonéticos: Entonaciones afirmativa, interrogativa general y parcial; grupos de sentido; saludo inteligible.
+
+12. Vocabulario previsto: Presentación, países muy frecuentes como nombres, cortesía y aula; 20 unidades.
+
+13. Competencias trabajadas: CO/CE: diálogo; EO/IO: presentación; EE/IE: mensaje de 2–3 frases.
+
+14. Modalidades de ejercicios: Ordenar turnos, escuchar, elegir registro, traducir fórmulas, diálogo y mensaje.
+
+15. Repaso acumulativo: L01–03 lectura, acento y peticiones.
+
+16. Cobertura del test de lección: Diálogo 6 turnos; pronombres y registro; lectura y escritura de presentación; identificación de información en audio.
+
+17. Justificación de ubicación: Conecta el alfabeto con el primer sistema sintáctico sin exigir declinación.
+
+18. Referencias académicas pertinentes: S1,S2,S3 §1.1,2.1,2.3,S5
+
+Nota editorial: las referencias sustentan la planificación; S8 es referencia léxica identificada, pendiente de cotejo de entradas. Verificar las formas, ejemplos y soluciones concretos en el encargo de redacción. No evaluar anticipos.
+
+------------------------------------------------------------------------------
+
+L05 — Sustantivos y nominativo
+
+01. Identificación y título ES: L05 — Sustantivos y nominativo
+
+02. Título RU: Имя существительное и именительный падеж
+
+03. Módulo: M02 — Construir las primeras frases
+
+04. Objetivos académicos: Identificar género, animacidad, raíz/base y terminación; utilizar nominativo singular en sujeto e identificación.
+
+05. Objetivos comunicativos medibles: Identificar 6 personas/objetos y decir qué profesión tiene alguien.
+
+06. Prerrequisitos: L01–04
+
+07. Índice teórico (apartados y subapartados): 1. Categorías: 1.1 sustantivo, género y animacidad; 1.2 número y caso.
+      2. Forma nominal: 2.1 base, raíz y terminación cero; 2.2 masculino/femenino/neutro; 2.3 -ь y excepciones -а/-я; 2.4 indeclinables frecuentes.
+      3. Nominativo: 3.1 sujeto; 3.2 denominación y predicado; 3.3 кто/что.
+      4. Formación: 4.1 sufijos de profesiones; 4.2 género gramatical y sexo.
+
+08. Fundamentales evaluables (F): Género y nominativo singular en repertorio A1; animacidad básica; profesiones y это; reconocer base y terminación.
+
+09. Complementarios (C): Género común, préstamos y sufijos de nacionalidad.
+
+10. Anticipos no exigibles (A): Casos oblicuos L11+; excepciones de animacidad y declinación avanzada.
+
+11. Objetivos fonéticos: Acento de lemas, terminación cero y consonantes finales.
+
+12. Vocabulario previsto: Familia, profesiones, objetos, categorías; 23 unidades.
+
+13. Competencias trabajadas: CE/CO: identificación; EE/EO: descripción; IO: pregunta-respuesta.
+
+14. Modalidades de ejercicios: Clasificar género/animacidad, segmentar, completar sujetos, identificar imágenes, audio, descripción.
+
+15. Repaso acumulativo: L04 pronombres y cópula cero; L03 ortografía.
+
+16. Cobertura del test de lección: Género y animacidad en 12 lemas; 6 frases de identificación; comprensión de datos de una persona.
+
+17. Justificación de ubicación: El género y la base nominal son prerrequisitos de concordancia y flexión.
+
+18. Referencias académicas pertinentes: S2,S3 §2.2.1–2.2.2,S5
+
+Nota editorial: las referencias sustentan la planificación; S8 es referencia léxica identificada, pendiente de cotejo de entradas. Verificar las formas, ejemplos y soluciones concretos en el encargo de redacción. No evaluar anticipos.
+
+------------------------------------------------------------------------------
+
+L06 — El plural nominativo
+
+01. Identificación y título ES: L06 — El plural nominativo
+
+02. Título RU: Множественное число
+
+03. Módulo: M02 — Construir las primeras frases
+
+04. Objetivos académicos: Formar y reconocer plural de sustantivos frecuentes; distinguir cambio de terminación, raíz y acento.
+
+05. Objetivos comunicativos medibles: Identificar varios objetos y personas en una escena y responder quiénes son.
+
+06. Prerrequisitos: L05
+
+07. Índice teórico (apartados y subapartados): 1. Número: 1.1 singular/plural; 1.2 concordancia del pronombre.
+      2. Paradigmas: 2.1 -ы/-и; 2.2 -а/-я; 2.3 neutros; 2.4 -ь/-й.
+      3. Ortografía: 3.1 siete letras y -и; 3.2 ц y límites.
+      4. Irregularidades: 4.1 plurales frecuentes; 4.2 palabras solo plurales; 4.3 acento.
+      5. Aplicación nominativa.
+
+08. Fundamentales evaluables (F): Plural nominativo regular y léxico frecuente (дом — дома, друг — друзья); dinero/tijeras como pluralia tantum; no confundir con otros casos.
+
+09. Complementarios (C): Cambios menos frecuentes y singularia tantum en reconocimiento.
+
+10. Anticipos no exigibles (A): Formas tras numerales y genitivo plural L12/L16/L18.
+
+11. Objetivos fonéticos: Acento móvil y contraste de terminaciones; no deducir dureza de ortografía aislada.
+
+12. Vocabulario previsto: Familia ampliada, objetos de casa y aula; 22 unidades.
+
+13. Competencias trabajadas: CE/CO: grupos; EE/EO: plural; IO: identificación.
+
+14. Modalidades de ejercicios: Transformar, clasificar, corregir, dictado singular/plural, describir escena.
+
+15. Repaso acumulativo: L05 género, base y animacidad; L03 ortografía.
+
+16. Cobertura del test de lección: Plural regular e irregular, selección auditiva de número, descripción de 4 grupos.
+
+17. Justificación de ubicación: Separa número de cantidad para evitar confundir nominativo plural con genitivo.
+
+18. Referencias académicas pertinentes: S2,S3 §2.2.2,S5,S6
+
+Nota editorial: las referencias sustentan la planificación; S8 es referencia léxica identificada, pendiente de cotejo de entradas. Verificar las formas, ejemplos y soluciones concretos en el encargo de redacción. No evaluar anticipos.
+
+------------------------------------------------------------------------------
+
+L07 — Adjetivos y concordancia
+
+01. Identificación y título ES: L07 — Adjetivos y concordancia
+
+02. Título RU: Имя прилагательное и согласование
+
+03. Módulo: M02 — Construir las primeras frases
+
+04. Objetivos académicos: Seleccionar terminaciones nominativas de adjetivos completos y distinguir adjetivo de adverbio.
+
+05. Objetivos comunicativos medibles: Describir una persona y un objeto con 5 atributos y comprender una descripción breve.
+
+06. Prerrequisitos: L05–06
+
+07. Índice teórico (apartados y subapartados): 1. Función del adjetivo.
+      2. Paradigmas nominativos: 2.1 duro; 2.2 blando; 2.3 mixto y acentuado; 2.4 plural.
+      3. Concordancia: 3.1 atributiva; 3.2 predicativa.
+      4. Derivación: 4.1 sufijos comunes; 4.2 adjetivo/adverbio.
+      5. Ortografía de terminaciones y orden neutro.
+
+08. Fundamentales evaluables (F): Adjetivos completos en nominativo de tres géneros y plural; какой y variantes en nominativo; comparación adjetivo/adverbio de forma básica.
+
+09. Complementarios (C): Adjetivos de nacionalidad, sustantivación frecuente; breve reconocimiento de formas cortas.
+
+10. Anticipos no exigibles (A): Declinación por casos L11+; comparación L30; formas cortas L20/L22.
+
+11. Objetivos fonéticos: -ый/-ий/-ой y acentos; terminaciones no tónicas, ritmo de grupo nominal.
+
+12. Vocabulario previsto: Colores, tamaño, cualidades, descripción física y vivienda; 23 unidades.
+
+13. Competencias trabajadas: CE/CO: descripción; EE/EO: producción; IO: pregunta con какой.
+
+14. Modalidades de ejercicios: Completar, concordar, describir, corregir, dictado, comparar audio-texto.
+
+15. Repaso acumulativo: L05–06 género/número; L03 ortografía.
+
+16. Cobertura del test de lección: Concordancia de 12 grupos nominales y descripción breve de dos referentes.
+
+17. Justificación de ubicación: La concordancia nominal precede a la declinación adjetival.
+
+18. Referencias académicas pertinentes: S2,S3 §2.2.1,2.2.4,2.3.6,S5
+
+Nota editorial: las referencias sustentan la planificación; S8 es referencia léxica identificada, pendiente de cotejo de entradas. Verificar las formas, ejemplos y soluciones concretos en el encargo de redacción. No evaluar anticipos.
+
+------------------------------------------------------------------------------
+
+L08 — Pronombres y pertenencia
+
+01. Identificación y título ES: L08 — Pronombres y pertenencia
+
+02. Título RU: Местоимения и принадлежность
+
+03. Módulo: M02 — Construir las primeras frases
+
+04. Objetivos académicos: Usar posesivos, demostrativos, чей, каждый en nominativo y preguntas de identificación.
+
+05. Objetivos comunicativos medibles: Preguntar y responder de quién son 4 objetos y describir una familia.
+
+06. Prerrequisitos: L04–07
+
+07. Índice teórico (apartados y subapartados): 1. Pronombres: 1.1 personales; 1.2 мой/твой/наш/ваш; 1.3 его/её/их invariables.
+      2. Demostrativos: 2.1 этот/эта/это/эти; 2.2 это identificativo.
+      3. Interrogativos: 3.1 чей/какой/кто/что.
+      4. Определительные: каждый y concordancia.
+      5. Orden y pertenencia; 5.1 свой como reconocimiento contextual.
+      6. Registro.
+
+08. Fundamentales evaluables (F): Posesivos y demostrativos en nominativo; чей/какой/каждый en usos sencillos; posesivos invariables distinguidos de personales.
+
+09. Complementarios (C): тот, все en repertorio acotado; свой cuando sujeto y poseedor coinciden, solo reconocimiento inicial.
+
+10. Anticipos no exigibles (A): Flexión de posesivos y demostrativos en casos L11–24; posesión existencial L17; свой productivo L12/L24.
+
+11. Objetivos fonéticos: Acentuación de мой, моя, моё, мои; ё; entonación de interrogativos.
+
+12. Vocabulario previsto: Pertenencias, familia, idiomas, nacionalidades; 22 unidades.
+
+13. Competencias trabajadas: CE/CO: relaciones; EE/IE: descripción; EO/IO: intercambio.
+
+14. Modalidades de ejercicios: Elegir referente, completar posesivos, descripción, diálogos, corregir género.
+
+15. Repaso acumulativo: L04–07 oración nominal y concordancia.
+
+16. Cobertura del test de lección: 8 relaciones de pertenencia, 6 grupos concordados, diálogo de 4 turnos.
+
+17. Justificación de ubicación: Consolida grupo nominal antes de introducir verbos y casos dependientes.
+
+18. Referencias académicas pertinentes: S1,S3 §2.2.3,2.3,S5
+
+Nota editorial: las referencias sustentan la planificación; S8 es referencia léxica identificada, pendiente de cotejo de entradas. Verificar las formas, ejemplos y soluciones concretos en el encargo de redacción. No evaluar anticipos.
+
+------------------------------------------------------------------------------
+
+L09 — Presente verbal I
+
+01. Identificación y título ES: L09 — Presente verbal I
+
+02. Título RU: Настоящее время: первое спряжение
+
+03. Módulo: M03 — Acciones y vida cotidiana
+
+04. Objetivos académicos: Identificar infinitivo y base verbal; conjugar presente imperfectivo de primera conjugación en seis personas.
+
+05. Objetivos comunicativos medibles: Describir 5 actividades habituales y preguntar qué hace otra persona.
+
+06. Prerrequisitos: L04–08
+
+07. Índice teórico (apartados y subapartados): 1. Verbo: 1.1 infinitivo/base/terminación; 1.2 persona/número.
+      2. Aspecto inicial: 2.1 presente real imperfectivo; 2.2 perfectivo sin presente real (solo reconocer etiqueta).
+      3. Primera conjugación: 3.1 modelos читать/делать; 3.2 -овать/-евать; 3.3 otros modelos frecuentes.
+      4. Negación/preguntas; 4.1 adverbios de modo/frecuencia; 4.2 régimen indicado como bloque.
+      5. Rutina y conectores и/а/но.
+
+08. Fundamentales evaluables (F): Conjugar repertorio de primera conjugación; presente imperfectivo; sujeto expreso u omitido cuando claro; no generalizar conjugación por infinitivo; complementos ya conocidos o proporcionados.
+
+09. Complementarios (C): Otros patrones como уметь y trabajar con raíz; diferencias entre hablar de hábito y acción actual.
+
+10. Anticipos no exigibles (A): Acusativo productivo L11; futuro de perfectivos L25–26.
+
+11. Objetivos fonéticos: Acento de terminaciones y ritmo verbal; no leer -тся aún como grafía literal.
+
+12. Vocabulario previsto: Actividades, trabajo, idiomas, frecuencia; 25 unidades.
+
+13. Competencias trabajadas: CO/CE: rutina; EE/EO: describir; IO: preguntar.
+
+14. Modalidades de ejercicios: Conjugar, completar, escuchar personas, ordenar, traducir con complementos dados, microdiálogo.
+
+15. Repaso acumulativo: L04 pronombres; L07 adjetivo/adverbio; L08 cada y posesivos.
+
+16. Cobertura del test de lección: Seis personas en dos modelos; afirmación/negación; rutina de 5 acciones; comprensión auditiva.
+
+17. Justificación de ubicación: Introduce el motor verbal antes de pedir declinaciones regidas por él.
+
+18. Referencias académicas pertinentes: S2,S3 §2.2.5,2.3,S5
+
+Nota editorial: las referencias sustentan la planificación; S8 es referencia léxica identificada, pendiente de cotejo de entradas. Verificar las formas, ejemplos y soluciones concretos en el encargo de redacción. No evaluar anticipos.
+
+------------------------------------------------------------------------------
+
+L10 — Presente verbal II
+
+01. Identificación y título ES: L10 — Presente verbal II
+
+02. Título RU: Настоящее время: второе спряжение
+
+03. Módulo: M03 — Acciones y vida cotidiana
+
+04. Objetivos académicos: Conjugar segunda conjugación y repertorio irregular; reconocer reflexivos y alternancias.
+
+05. Objetivos comunicativos medibles: Entrevistar a alguien sobre estudios y hábitos con 5 preguntas y respuestas.
+
+06. Prerrequisitos: L09, L04–08
+
+07. Índice teórico (apartados y subapartados): 1. Segunda conjugación: 1.1 modelo говорить; 1.2 terminaciones; 1.3 alternancias y acento.
+      2. Primera irregular: 2.1 писать/жить/ждать; 2.2 clasificación por formas reales.
+      3. Irregulares frecuentes: хотеть, мочь en formas seleccionadas.
+      4. Reflexivos: -ся/-сь, -тся/-ться y учиться; 4.1 no siempre reflexivo semántico.
+      5. Régimen como ficha y contraste de adverbios.
+
+08. Fundamentales evaluables (F): Presente imperfectivo de modelos I/II y verbos frecuentes; -ся/-сь; no identificar automáticamente -ить con II; régimen de complementos dado cuando no estudiado. Incorporar por separado formas frecuentes брать/берут, давать/дают y чувствовать/чувствую según disponibilidad léxica, sin imponer que todas se aprendan como un patrón único.
+
+09. Complementarios (C): Conjugaciones de más verbos irregulares frecuentes, alternancias no productivas.
+
+10. Anticipos no exigibles (A): Infinitivo modal L22; aspecto pleno L25; regímenes oblicuos L11–24.
+
+11. Objetivos fonéticos: Acento de говорю/говоришь, terminaciones -тся/-ться y grupos consonánticos.
+
+12. Vocabulario previsto: Estudios, ocio, hábitos, frecuencia, comunicación; 25 unidades.
+
+13. Competencias trabajadas: CO/CE: entrevista; EE/EO: rutina; IO/IE: preguntas.
+
+14. Modalidades de ejercicios: Paradigmas, contraste, dictado de terminaciones, reparar errores, entrevista.
+
+15. Repaso acumulativo: L09 primera conjugación y presente imperfectivo.
+
+16. Cobertura del test de lección: Conjugación de 3 patrones, irregular frecuente, reflexivo y entrevista breve.
+
+17. Justificación de ubicación: Completa la producción verbal básica antes de los casos de objeto.
+
+18. Referencias académicas pertinentes: S2,S3 §2.2.5,S5
+
+Nota editorial: las referencias sustentan la planificación; S8 es referencia léxica identificada, pendiente de cotejo de entradas. Verificar las formas, ejemplos y soluciones concretos en el encargo de redacción. No evaluar anticipos.
+
+------------------------------------------------------------------------------
+
+L11 — Acusativo I: inanimados
+
+01. Identificación y título ES: L11 — Acusativo I: inanimados
+
+02. Título RU: Винительный падеж: неодушевлённые существительные
+
+03. Módulo: M03 — Acciones y vida cotidiana
+
+04. Objetivos académicos: Identificar complemento directo y transitividad; declinar grupo nominal inanimado singular/plural.
+
+05. Objetivos comunicativos medibles: Expresar qué compra, lee, escucha y utiliza una persona en 5 frases.
+
+06. Prerrequisitos: L05–10
+
+07. Índice teórico (apartados y subapartados): 1. Caso y régimen: 1.1 sujeto/objeto; 1.2 transitividad.
+      2. Sustantivos inanimados: 2.1 masculino/neutro; 2.2 femenino -а/-я/-ь; 2.3 plural.
+      3. Adjetivos y determinantes: 3.1 femenino; 3.2 coincidencias nominativas; 3.3 posesivos/demostrativos/какой/каждый.
+      4. Verbos frecuentes con acusativo.
+      5. Contraste con a personal español y orden.
+
+08. Fundamentales evaluables (F): Acusativo inanimado y concordancia; verbos читать, покупать, слушать, смотреть en contextos enseñados; вопрос что.
+
+09. Complementarios (C): Verbos con objetos implícitos y variación informativa del orden.
+
+10. Anticipos no exigibles (A): Animados L12; dirección L15; genitivo de negación A2+.
+
+11. Objetivos fonéticos: Terminaciones femeninas -у/-ю y -ую/-юю; reducción átona.
+
+12. Vocabulario previsto: Comida, lectura, música, compras, objetos; 25 unidades.
+
+13. Competencias trabajadas: CE/CO: objetos de acciones; EE/EO: frases; IO: intercambio de gustos simples.
+
+14. Modalidades de ejercicios: Transformar, seleccionar caso, corregir, audio, traducción y tareas de objetos.
+
+15. Repaso acumulativo: L05–08 concordancia; L09–10 presente.
+
+16. Cobertura del test de lección: Objeto directo 12 formas, 5 frases nuevas y audio con información de compra.
+
+17. Justificación de ubicación: El acusativo inanimado permite aplicar la flexión sin introducir aún todo el genitivo.
+
+18. Referencias académicas pertinentes: S2,S3 §2.2.2,2.2.4–5,S5
+
+Nota editorial: las referencias sustentan la planificación; S8 es referencia léxica identificada, pendiente de cotejo de entradas. Verificar las formas, ejemplos y soluciones concretos en el encargo de redacción. No evaluar anticipos.
+
+------------------------------------------------------------------------------
+
+L12 — Acusativo II: animados
+
+01. Identificación y título ES: L12 — Acusativo II: animados
+
+02. Título RU: Винительный падеж: одушевлённые существительные
+
+03. Módulo: M03 — Acciones y vida cotidiana
+
+04. Objetivos académicos: Aplicar animacidad en singular/plural y pronombres de objeto; manejar microparadigmas necesarios.
+
+05. Objetivos comunicativos medibles: Decir a quién ve, conoce o espera y comprender un intercambio sobre personas.
+
+06. Prerrequisitos: L05–11; microprerrequisito local de genitivo nominal
+
+07. Índice teórico (apartados y subapartados): 1. Animacidad: 1.1 contraste nominativo/acusativo; 1.2 masculino singular animado.
+      2. Puente al genitivo: 2.1 formas de sustantivos y adjetivos animados seleccionados en genitivo singular/plural; 2.2 -ов/-ев/-ей, cero e irregulares frecuentes.
+      3. Acusativo animado: 3.1 femenino; 3.2 plural de todos los géneros; 3.3 adjetivos y determinantes.
+      4. Pronombres personales de objeto y кого.
+      5. Régimen, свой en contextos simples.
+      6. Reanalizar la fórmula Меня зовут: objeto formal en acusativo, referente de la presentación; no confundir con sujeto nominativo.
+
+08. Fundamentales evaluables (F): Declinación de animados frecuentes; correspondencia acusativo-genitivo en masculino singular y plural animado con formas explícitamente enseñadas; pronombres меня/тебя/его/её/нас/вас/их; posesivos/demostrativos/каждый en formas pertinentes.
+
+09. Complementarios (C): Animacidad no biológica y nombres colectivos, solo reconocimiento; свой productivo limitado.
+
+10. Anticipos no exigibles (A): Genitivo posesivo y plural general L17–18; pronombres tras preposición L15/L19.
+
+11. Objetivos fonéticos: Acento de друзей, братьев y formas enseñadas; terminaciones adjetivales -ого/-его con pronunciación habitual.
+
+12. Vocabulario previsto: Personas, animales, relaciones, verbos de percepción y espera; 25 unidades.
+
+13. Competencias trabajadas: CO/CE: identificar persona; EE/EO: objetos animados; IO: encuentro.
+
+14. Modalidades de ejercicios: Pares animado/inanimado, tablas parciales, huecos, dictado, conversación, traducción.
+
+15. Repaso acumulativo: L06 plurales; L11 caso; L04 Меня зовут; L08 posesivos.
+
+16. Cobertura del test de lección: Singular/plural animado con lemas enseñados; pronombres y grupos concordados; diálogo de encuentro.
+
+17. Justificación de ubicación: Resuelve el prerrequisito sin esperar a L18 ni simular que toda forma plural termina igual.
+
+18. Referencias académicas pertinentes: S2,S3 §2.2.2–5,S5
+
+Nota editorial: las referencias sustentan la planificación; S8 es referencia léxica identificada, pendiente de cotejo de entradas. Verificar las formas, ejemplos y soluciones concretos en el encargo de redacción. No evaluar anticipos.
+
+------------------------------------------------------------------------------
+
+L13 — Preposicional I: localización
+
+01. Identificación y título ES: L13 — Preposicional I: localización
+
+02. Título RU: Предложный падеж: место
+
+03. Módulo: M04 — Lugares, tiempo y movimiento
+
+04. Objetivos académicos: Distinguir localización de destino; formar preposicional nominal y concordancia singular.
+
+05. Objetivos comunicativos medibles: Indicar dónde vive, trabaja o estudia una persona y ubicar 5 lugares.
+
+06. Prerrequisitos: L05–11
+
+07. Índice teórico (apartados y subapartados): 1. Где? 1.1 lugar frente a destino; 1.2 в/на con repertorio lexicalizado.
+      2. Sustantivos singular: 2.1 -е/-и; 2.2 -ия/-ий/-ие; 2.3 -ь femenino.
+      3. Adjetivos/posesivos/demostrativos/interrogativos singular; 3.1 terminaciones -ом/-ем/-ой/-ей; 3.2 formas pronominales básicas.
+      4. Жить, работать, учиться; 4.1 aquí/allí.
+      5. Localización en frases y planos.
+      6. Existencia local: В городе есть театр como modelo de orden; la negación de existencia se reserva a L17.
+
+08. Fundamentales evaluables (F): Preposicional singular de grupos nominales; в/на local; dónde; elección de preposición según uso, no regla rígida interior/superficie. Existencia local afirmativa mediante nominativo; la ausencia se da solo como fórmula si aparece.
+
+09. Complementarios (C): Formas locativas frecuentes в лесу, на мосту como léxico; estar de pie/sentado.
+
+10. Anticipos no exigibles (A): Dirección productiva L15; plural y tema L14; otros locativos A2+.
+
+11. Objetivos fonéticos: Acentos en топónimos, terminaciones y enlace de preposición.
+
+12. Vocabulario previsto: Vivienda, ciudad, lugares de estudio y trabajo; 25 unidades.
+
+13. Competencias trabajadas: CE: plano; CO: localización; EE/EO: dirección estática; IO: preguntar.
+
+14. Modalidades de ejercicios: Mapa sencillo, declinar, contrastar, escuchar direcciones estáticas, descripción.
+
+15. Repaso acumulativo: L11 acusativo de objeto; L09–10 verbos y L07 concordancia.
+
+16. Cobertura del test de lección: 8 grupos singular, 5 localizaciones, diálogo de pregunta y respuesta.
+
+17. Justificación de ubicación: Establece contraste lugar/destino antes de movimiento.
+
+18. Referencias académicas pertinentes: S1,S3 §2.2.2,2.2.4,2.3,S5
+
+Nota editorial: las referencias sustentan la planificación; S8 es referencia léxica identificada, pendiente de cotejo de entradas. Verificar las formas, ejemplos y soluciones concretos en el encargo de redacción. No evaluar anticipos.
+
+------------------------------------------------------------------------------
+
+L14 — Preposicional II: tema y lugar
+
+01. Identificación y título ES: L14 — Preposicional II: tema y lugar
+
+02. Título RU: Предложный падеж: тема и место
+
+03. Módulo: M04 — Lugares, tiempo y movimiento
+
+04. Objetivos académicos: Formar preposicional plural y pronominal; seleccionar о/об/обо y distinguir función temática de local.
+
+05. Objetivos comunicativos medibles: Decir de qué habla, piensa o lee alguien y describir 4 lugares.
+
+06. Prerrequisitos: L13,L08–10
+
+07. Índice teórico (apartados y subapartados): 1. Repaso singular y locativo lexicalizado.
+      2. Plural nominal -ах/-ях.
+      3. Adjetivos y determinantes plural -ых/-их.
+      4. Pronombres personales y formas con н- tras preposición; 4.1 о ком/о чём; 4.2 о/об/обо según contexto fonético y léxico.
+      5. Gobierno говорить/думать/читать о.
+      6. Comparación de funciones.
+
+08. Fundamentales evaluables (F): Grupo nominal singular/plural, pronombres tras о, posesivos/demostrativos/какой/каждый en formas pertinentes; tema y lugar.
+
+09. Complementarios (C): Locativos frecuentes con -у/-ю; usos adicionales de при como reconocimiento.
+
+10. Anticipos no exigibles (A): Genitivo de origen L19; cuadro completo de pronombres L24.
+
+11. Objetivos fonéticos: Acento en семьях, друзьях y -ах/-ях; grupos о/об/обо.
+
+12. Vocabulario previsto: Medios, idiomas, ciudad, familia y temas de conversación; 25 unidades.
+
+13. Competencias trabajadas: CE/CO: temas; EE/EO: descripción; IO: conversación breve.
+
+14. Modalidades de ejercicios: Paradigmas, clasificar función, audio y tema, traducir, diálogo.
+
+15. Repaso acumulativo: L13 singular, L12 pronombres; L08 concordancia.
+
+16. Cobertura del test de lección: Tema/lugar en 12 contextos, plural/pronombres, comprensión de conversación.
+
+17. Justificación de ubicación: Completa preposicional antes de comparar con acusativo direccional.
+
+18. Referencias académicas pertinentes: S2,S3 §2.2.2–5,S5
+
+Nota editorial: las referencias sustentan la planificación; S8 es referencia léxica identificada, pendiente de cotejo de entradas. Verificar las formas, ejemplos y soluciones concretos en el encargo de redacción. No evaluar anticipos.
+
+------------------------------------------------------------------------------
+
+L15 — Verbos de movimiento I
+
+01. Identificación y título ES: L15 — Verbos de movimiento I
+
+02. Título RU: Глаголы движения без приставок
+
+03. Módulo: M04 — Lugares, tiempo y movimiento
+
+04. Objetivos académicos: Conjugar идти/ходить y ехать/ездить; distinguir movimiento unidireccional frente a multidireccional/habitual y expresar destino.
+
+05. Objetivos comunicativos medibles: Decir cómo va al trabajo habitualmente y adónde va ahora; preguntar por destino.
+
+06. Prerrequisitos: L09–14
+
+07. Índice teórico (apartados y subapartados): 1. Pares básicos: 1.1 a pie/en vehículo; 1.2 unidireccional/multidireccional; 1.3 presente y usos contextuales.
+      2. Paradigmas irregulares frecuentes.
+      3. Куда? в/на + acusativo: 3.1 concordancia; 3.2 contraste где.
+      4. Adverbios домой/дома, сюда/туда.
+      5. Transporte: на автобусе, на метро (formas enseñadas).
+      6. Finalidad con infinitivo en estructura sencilla.
+
+08. Fundamentales evaluables (F): Cuatro verbos, destinos frecuentes, ubicación/dirección, transporte y finalidad con infinitivo; evitar equivaler habitual a todo uso multidireccional.
+
+09. Complementarios (C): Movimiento de ida y vuelta en contextos seleccionados.
+
+10. Anticipos no exigibles (A): Origen L19; к L22; prefijos L27; transporte instrumental como ampliación futura.
+
+11. Objetivos fonéticos: Acentos е́хать/е́здить, идёт/идут; enlace preposicional.
+
+12. Vocabulario previsto: Transporte, edificios, orientación, actividades de desplazamiento; 25 unidades.
+
+13. Competencias trabajadas: CE: trayecto; CO: viaje; EE/EO: desplazamiento; IO: preguntar adónde.
+
+14. Modalidades de ejercicios: Elegir verbo por situación, conjugación, planos, audio, diálogo de transporte.
+
+15. Repaso acumulativo: L13–14 lugar, L11 acusativo, L09–10 verbo.
+
+16. Cobertura del test de lección: 6 pares contextualizados, 8 destinos, diálogo y lectura de ruta.
+
+17. Justificación de ubicación: Integra los casos ya estudiados sin introducir todavía todo el genitivo ni prefijos.
+
+18. Referencias académicas pertinentes: S1,S3 §2.2.2,2.2.5,2.3.3,S5
+
+Nota editorial: las referencias sustentan la planificación; S8 es referencia léxica identificada, pendiente de cotejo de entradas. Verificar las formas, ejemplos y soluciones concretos en el encargo de redacción. No evaluar anticipos.
+
+------------------------------------------------------------------------------
+
+L16 — Hora y organización del día
+
+01. Identificación y título ES: L16 — Hora y organización del día
+
+02. Título RU: Время и распорядок дня
+
+03. Módulo: M04 — Lugares, tiempo y movimiento
+
+04. Objetivos académicos: Leer cardinales hasta 59 y estructuras de hora/duración; aplicar microparadigmas час/минута.
+
+05. Objetivos comunicativos medibles: Interpretar 5 horarios y concertar una hora en 4 turnos.
+
+06. Prerrequisitos: L02,L09–15; puente cuantitativo local
+
+07. Índice teórico (apartados y subapartados): 1. Cardinales 11–59: 1.1 11–19; 1.2 decenas; 1.3 compuestos.
+      2. Microgramática cuantitativa: 2.1 час/часа/часов; 2.2 минута/минуты/минут; 2.3 11–14 y género один/два.
+      3. Hora: 3.1 lectura directa; 3.2 сейчас/в; 3.3 mediodía/medianoche como bloques.
+      4. Días de semana; acusativo temporal в понедельник.
+      5. Duración básica sin preposición; adverbios утром/вечером; agenda.
+
+08. Fundamentales evaluables (F): Hora directa, números hasta 59, concordancia cuantitativa de unidades temporales enseñadas, día y duración básica.
+
+09. Complementarios (C): Formas coloquiales de medias horas y minutos antes/después, solo reconocimiento.
+
+10. Anticipos no exigibles (A): Genitivo cuantitativo general L18; ordinales de fecha L18/L29; calendarios avanzados.
+
+11. Objetivos fonéticos: Acento en часы/часа/часов, decenas y grupos numéricos.
+
+12. Vocabulario previsto: Hora, minuto, semana, días, agenda y adverbios; 25 unidades.
+
+13. Competencias trabajadas: CE/CO: horarios; EE: agenda; EO/IO: cita; IE: mensaje.
+
+14. Modalidades de ejercicios: Dictado numérico, completar horarios, transformar, escuchar avisos, concertar cita.
+
+15. Repaso acumulativo: L02 números; L12 puente genitivo; L11 caso; L15 trayecto.
+
+16. Cobertura del test de lección: Lectura de 5 horas, 6 formas de unidad, diálogo y horario escrito.
+
+17. Justificación de ubicación: Enseña explícitamente las formas temporales antes de exigirlas, sin adelantar toda L18.
+
+18. Referencias académicas pertinentes: S1,S2,S3 §2.2.6–7,2.3.3,S7
+
+Nota editorial: las referencias sustentan la planificación; S8 es referencia léxica identificada, pendiente de cotejo de entradas. Verificar las formas, ejemplos y soluciones concretos en el encargo de redacción. No evaluar anticipos.
+
+------------------------------------------------------------------------------
+
+L17 — Genitivo I: posesión y ausencia
+
+01. Identificación y título ES: L17 — Genitivo I: posesión y ausencia
+
+02. Título RU: Родительный падеж: принадлежность и отсутствие
+
+03. Módulo: M05 — Posesión, cantidades y pasado
+
+04. Objetivos académicos: Formar genitivo singular de grupos nominales y pronombres; construir posesión/existencia/ausencia.
+
+05. Objetivos comunicativos medibles: Explicar qué tiene, qué no tiene y de quién es un objeto en 6 frases.
+
+06. Prerrequisitos: L05–12,L14
+
+07. Índice teórico (apartados y subapartados): 1. Funciones: 1.1 dependencia nominal; 1.2 у + poseedor; 1.3 есть frente a нет y omisión contextual.
+      2. Sustantivo singular por declinación; 2.1 -а/-я; 2.2 -ы/-и; 2.3 -ь.
+      3. Concordancia de adjetivos, posesivos, demostrativos, чей/какой/каждый.
+      4. Pronombres y н- tras у.
+      5. Ausencia singular/plural con formas proporcionadas; никто/ничто como introducción con negación verbal.
+      6. Contraste con мой e иметь.
+      7. Ausencia local: В городе нет театра, frente a la existencia de L13; análisis del genitivo singular.
+
+08. Fundamentales evaluables (F): Posesión, existencia, ausencia; genitivo singular y pronombres; plural solo repertorio L12 o formas suministradas; distinguir нет de не; Никто не... en sujeto.
+
+09. Complementarios (C): Иметь en contextos limitados; genitivo predicativo avanzado no exigido.
+
+10. Anticipos no exigibles (A): Genitivo plural general L18; negación de objeto A2+; pasado/ausencia L20.
+
+11. Objetivos fonéticos: -ого/-его, acento de formas y enlace у меня/у него.
+
+12. Vocabulario previsto: Pertenencias, familia, objetos, disponibilidad; 27 unidades.
+
+13. Competencias trabajadas: CE/CO: disponibilidad; EE/EO: posesión; IO: consultar.
+
+14. Modalidades de ejercicios: Declinar, transformar existencia/ausencia, contrastar posesivos, diálogo, corregir negación.
+
+15. Repaso acumulativo: L08 posesivos; L12 microgenitivo; L14 pronombres con preposición.
+
+16. Cobertura del test de lección: 10 grupos singular, 6 transformaciones, diálogo; distinguir ausencia de negación verbal.
+
+17. Justificación de ubicación: Construye el genitivo desde una función cotidiana y reutiliza formas anticipadas.
+
+18. Referencias académicas pertinentes: S2,S3 §2.2.2–4,2.3,S5
+
+Nota editorial: las referencias sustentan la planificación; S8 es referencia léxica identificada, pendiente de cotejo de entradas. Verificar las formas, ejemplos y soluciones concretos en el encargo de redacción. No evaluar anticipos.
+
+------------------------------------------------------------------------------
+
+L18 — Genitivo II: cantidades
+
+01. Identificación y título ES: L18 — Genitivo II: cantidades
+
+02. Título RU: Родительный падеж: количество
+
+03. Módulo: M05 — Posesión, cantidades y pasado
+
+04. Objetivos académicos: Formar genitivo plural frecuente; manejar cardinales, ordinales nominativos y cantidades.
+
+05. Objetivos comunicativos medibles: Leer precios, pedir cantidades y preparar una lista con 6 productos.
+
+06. Prerrequisitos: L06,L12,L16–17
+
+07. Índice teórico (apartados y subapartados): 1. Genitivo plural nominal: 1.1 -ов/-ев/-ей; 1.2 terminación cero; 1.3 vocales móviles e irregulares.
+      2. Concordancia plural y pronominal; posesivos/demostrativos.
+      3. Cardinales hasta 1000 en situaciones básicas: 3.1 uno/dos por género; 3.2 2–4 y 5–20; 3.3 finales 1,2–4 excepto 11–14.
+      4. Много/мало/сколько y contables/no contables; 4.1 recipientes/medidas; 4.2 precio con рубль.
+      5. Ordinales nominativos; 5.1 compuestos; 5.2 uso como adjetivos. 5.3 Microparadigma год/года/лет para cantidades de años, consolidado en la expresión de edad L22.
+      6. Síntesis de negación de existencia.
+
+08. Fundamentales evaluables (F): Genitivo plural de lemas frecuentes, grupos de cantidad en nominativo/acusativo inanimado elemental, ordinales nominativos, precios y ausencia plural; no universalizar regla a casos oblicuos.
+
+09. Complementarios (C): Patrones de adjetivo con 2–4 en reconocimiento, numerales grandes; formas flexionadas seleccionadas de ordinales si necesarias.
+
+10. Anticipos no exigibles (A): Declinación general de numerales y colectivos A2+; fecha L29; edad L22.
+
+11. Objetivos fonéticos: Acento móvil en cantidades; рубль/рубля/рублей, consonantes finales.
+
+12. Vocabulario previsto: Alimentos, recipientes, cantidades, precios, números y ordinales; 28 unidades.
+
+13. Competencias trabajadas: CE: lista/precio; CO: números; EE: lista; EO/IO: compra.
+
+14. Modalidades de ejercicios: Dictado numérico, paradigmas, menú, comprar, detectar errores de cantidad.
+
+15. Repaso acumulativo: L16 microformas; L17 genitivo; L06 plural.
+
+16. Cobertura del test de lección: 12 genitivos, 8 cantidades/precios, comprensión de compra y lista de 6 productos.
+
+17. Justificación de ubicación: Centraliza cantidad tras haber enseñado formas locales, evitando duplicación de reglas.
+
+18. Referencias académicas pertinentes: S2,S3 §2.2.2,2.2.6,S7,S8
+
+Nota editorial: las referencias sustentan la planificación; S8 es referencia léxica identificada, pendiente de cotejo de entradas. Verificar las formas, ejemplos y soluciones concretos en el encargo de redacción. No evaluar anticipos.
+
+------------------------------------------------------------------------------
+
+L19 — Genitivo III: procedencia
+
+01. Identificación y título ES: L19 — Genitivo III: procedencia
+
+02. Título RU: Родительный падеж: происхождение
+
+03. Módulo: M05 — Posesión, cantidades y pasado
+
+04. Objetivos académicos: Seleccionar preposiciones de origen y relación espacial; usar pronombres con н- cuando proceda.
+
+05. Objetivos comunicativos medibles: Explicar de dónde viene alguien, de dónde es y hasta dónde va en 5 intercambios.
+
+06. Prerrequisitos: L13–18
+
+07. Índice teórico (apartados y subapartados): 1. Откуда? 1.1 из/в; 1.2 с/на; 1.3 от con origen/separación.
+      2. У/около/до/без en usos frecuentes.
+      3. Pronombres tras preposición y contraste con его/её/их posesivos; 3.1 н- en preposiciones seleccionadas.
+      4. Topónimos y concordancia.
+      5. Пространство: ruta origen-destino; 5.1 до y без en fórmulas.
+      6. Desde/hasta temporal seleccionado.
+
+08. Fundamentales evaluables (F): из, с, от, у, до, без en contextos aprendidos; de dónde/desde/hasta; grupos en singular/plural y pronombres; no reducir от a personas.
+
+09. Complementarios (C): Около, после y antes como repertorio limitado; excepciones de н- solo reconocimiento.
+
+10. Anticipos no exigibles (A): Prefijos movimiento L27; demás régimen preposicional A2+.
+
+11. Objetivos fonéticos: Enlace из/с/от, asimilación de sonoridad, acento de topónimos.
+
+12. Vocabulario previsto: Países, ciudades, viajes, servicios, origen; 27 unidades.
+
+13. Competencias trabajadas: CE: plano; CO: procedencia; EE/EO: ruta; IO: preguntas.
+
+14. Modalidades de ejercicios: Relacionar origen/destino, completar, diálogo, leer plano, dictado.
+
+15. Repaso acumulativo: L15 movimiento, L17–18 genitivo, L14 pronombres.
+
+16. Cobertura del test de lección: 8 preposiciones contextualizadas, 4 pronombres y descripción de ruta.
+
+17. Justificación de ubicación: Completa el sistema espacial iniciado en M04.
+
+18. Referencias académicas pertinentes: S1,S3 §2.2.2–3,2.3,S5
+
+Nota editorial: las referencias sustentan la planificación; S8 es referencia léxica identificada, pendiente de cotejo de entradas. Verificar las formas, ejemplos y soluciones concretos en el encargo de redacción. No evaluar anticipos.
+
+------------------------------------------------------------------------------
+
+L20 — Tiempo pasado
+
+01. Identificación y título ES: L20 — Tiempo pasado
+
+02. Título RU: Прошедшее время
+
+03. Módulo: M05 — Posesión, cantidades y pasado
+
+04. Objetivos académicos: Formar pasado de ambos aspectos en verbos conocidos; concordar género/número y manejar было/были.
+
+05. Objetivos comunicativos medibles: Contar en 7 frases qué hizo ayer y comprender un relato breve.
+
+06. Prerrequisitos: L09–10,L15–19
+
+07. Índice teórico (apartados y subapartados): 1. Tiempo y aspecto: 1.1 pasado de imperfectivos; 1.2 perfectivos como parejas léxicas explícitas, no selección autónoma compleja.
+      2. Formación: 2.1 -л/-ла/-ло/-ли; 2.2 excepciones frecuentes; 2.3 идти/ехать y otros modelos.
+      3. Быть: было/были, у меня был/была; не было + genitivo.
+      4. Predicados cortos frecuentes: занят, рад y sus formas, introducción en presente/pasado simple.
+      5. Marcadores вчера/раньше; relato y orden temporal.
+
+08. Fundamentales evaluables (F): Pasado de repertorio dado de ambos aspectos, concordancia, было/не было; uso de аспект etiquetado y contraste contextual básico; рад/занят y concordancia acotada.
+
+09. Complementarios (C): Pasado de más verbos irregulares; contexto de был/была con predicado nominal (instrumental se sistematiza L24).
+
+10. Anticipos no exigibles (A): Selección aspectual sistemática L25; predicado profesión instrumental L24.
+
+11. Objetivos fonéticos: Acento был/была/было/были, verbos en -ла; grupos de sentido narrativos.
+
+12. Vocabulario previsto: Actividades pasadas, biografía inicial, ayer, semana pasada; 28 unidades.
+
+13. Competencias trabajadas: CE/CO: relato; EE/EO: narración; IO: entrevista.
+
+14. Modalidades de ejercicios: Transformar presente/pasado, ordenar eventos, audio, relato y entrevista.
+
+15. Repaso acumulativo: L09 aspecto inicial, L17 posesión, L15 movimiento.
+
+16. Cobertura del test de lección: 10 formas de pasado, 4 de existencia/ausencia, relato 7 frases con verbos dados.
+
+17. Justificación de ubicación: Permite narrar sin convertir el aspecto todavía en una selección libre no enseñada.
+
+18. Referencias académicas pertinentes: S2,S3 §2.2.4–5,2.3,S5
+
+Nota editorial: las referencias sustentan la planificación; S8 es referencia léxica identificada, pendiente de cotejo de entradas. Verificar las formas, ejemplos y soluciones concretos en el encargo de redacción. No evaluar anticipos.
+
+------------------------------------------------------------------------------
+
+L21 — Dativo I: destinatario
+
+01. Identificación y título ES: L21 — Dativo I: destinatario
+
+02. Título RU: Дательный падеж: адресат
+
+03. Módulo: M06 — Personas, necesidades y relaciones
+
+04. Objetivos académicos: Formar dativo de sustantivos, adjetivos y pronombres; reconocer régimen verbal.
+
+05. Objetivos comunicativos medibles: Indicar a quién llama, escribe, da o ayuda una persona y formular 5 preguntas.
+
+06. Prerrequisitos: L08–12,L17–18
+
+07. Índice teórico (apartados y subapartados): 1. Función destinatario/beneficiario: 1.1 кому? 1.2 contraste acusativo.
+      2. Singular por género y declinación.
+      3. Plural -ам/-ям.
+      4. Adjetivos, posesivos, demostrativos, interrogativos y каждый.
+      5. Pronombres мне/тебе/ему/ей/нам/вам/им.
+      6. Verbos давать, писать, звонить, помогать; 6.1 objeto directo y destinatario; 6.2 conjugaciones específicas.
+
+08. Fundamentales evaluables (F): Dativo singular/plural de grupos y personales, verbos frecuentes con régimen dado, distinción objeto/destinatario.
+
+09. Complementarios (C): Alternancias de давать, дать como pareja reconocida.
+
+10. Anticipos no exigibles (A): Edad, к y modalidad L22; usos impersonales avanzados A2+.
+
+11. Objetivos fonéticos: Acento en мне, тебе, ему y nombres; terminaciones -ам/-ям.
+
+12. Vocabulario previsto: Regalos, comunicación, personas, ayuda; 25 unidades.
+
+13. Competencias trabajadas: CE/CO: destinatario; EE/EO: acción; IO: mensaje o llamada.
+
+14. Modalidades de ejercicios: Declinar, doble complemento, escuchar, mensajes, corregir régimen.
+
+15. Repaso acumulativo: L11–12 acusativo, L17–18 patrones de flexión.
+
+16. Cobertura del test de lección: 12 formas, 5 frases con doble complemento, diálogo de llamada.
+
+17. Justificación de ubicación: Aprovecha la experiencia con casos y evita confundir destinatario con objeto.
+
+18. Referencias académicas pertinentes: S2,S3 §2.2.2–5,S5
+
+Nota editorial: las referencias sustentan la planificación; S8 es referencia léxica identificada, pendiente de cotejo de entradas. Verificar las formas, ejemplos y soluciones concretos en el encargo de redacción. No evaluar anticipos.
+
+------------------------------------------------------------------------------
+
+L22 — Dativo II, edad y modalidad
+
+01. Identificación y título ES: L22 — Dativo II, edad y modalidad
+
+02. Título RU: Дательный падеж, возраст и модальность
+
+03. Módulo: M06 — Personas, necesidades y relaciones
+
+04. Objetivos académicos: Utilizar dativo experiencial, edad, к, predicativos y verbos modales; formas cortas frecuentes.
+
+05. Objetivos comunicativos medibles: Decir edad, gustos, capacidades, obligaciones y pedir permiso en 6 turnos.
+
+06. Prerrequisitos: L16–18,L21,L09–10
+
+07. Índice teórico (apartados y subapartados): 1. Edad: 1.1 год/года/лет; 1.2 кому сколько лет; 1.3 números compuestos.
+      2. Нравиться: 2.1 experimentante dativo y sujeto nominativo; 2.2 singular/plural.
+      3. Нужно, можно, нельзя + infinitivo y dativo cuando procede.
+      4. Хотеть/мочь/уметь y conjugaciones; должен + infinitivo; 4.1 рад/занят/болен, concordancia y usos.
+      5. К + dativo, pronombres con н-.
+      6. Sensaciones (мне холодно), concordancia negativa básica никто не/ничего не en contextos enseñados.
+
+08. Fundamentales evaluables (F): Edad, gustos, necesidad, permiso, capacidad y obligación; к + dativo; formas cortas рад/занят/должен/болен seleccionadas; concordancia negativa sin extrapolar regímenes.
+
+09. Complementarios (C): Diferencia должен/надо/нужно; adjetivos cortos fuera del repertorio solo reconocimiento.
+
+10. Anticipos no exigibles (A): Sistema completo de adjetivos cortos A2+; aspecto de infinitivos modales L25.
+
+11. Objetivos fonéticos: Acento нра́вится/нра́вятся, entonación de permiso y cortesía.
+
+12. Vocabulario previsto: Edad, necesidades, capacidades, gustos, salud elemental; 25 unidades.
+
+13. Competencias trabajadas: CO/CE: edad/gustos; EE/EO: necesidades; IO: pedir permiso.
+
+14. Modalidades de ejercicios: Tarjetas de edad, concordancia, modal+infinitivo, audio y diálogo.
+
+15. Repaso acumulativo: L16/L18 cantidades; L21 dativo; L20 cortos.
+
+16. Cobertura del test de lección: 6 edades, 6 modales, нравится/нравятся, diálogo de permiso.
+
+17. Justificación de ubicación: La edad se aprende tras cantidad y dativo; se evita introducir fórmulas como reglas falsas.
+
+18. Referencias académicas pertinentes: S1,S3 §2.2.2–7,2.3,S5
+
+Nota editorial: las referencias sustentan la planificación; S8 es referencia léxica identificada, pendiente de cotejo de entradas. Verificar las formas, ejemplos y soluciones concretos en el encargo de redacción. No evaluar anticipos.
+
+------------------------------------------------------------------------------
+
+L23 — Instrumental I: compañía y actividades
+
+01. Identificación y título ES: L23 — Instrumental I: compañía y actividades
+
+02. Título RU: Творительный падеж: совместность и занятия
+
+03. Módulo: M06 — Personas, necesidades y relaciones
+
+04. Objetivos académicos: Formar instrumental nominal/adjetival/pronominal singular/plural; usar с + instrumental.
+
+05. Objetivos comunicativos medibles: Explicar con quién se encuentra y qué actividades practica en 5 frases.
+
+06. Prerrequisitos: L07–08,L12,L17–22
+
+07. Índice teórico (apartados y subapartados): 1. Función compañía: с кем? с чем?
+      2. Singular: 2.1 masculino/neutro -ом/-ем; 2.2 femenino -ой/-ей y -ью; 2.3 excepciones frecuentes.
+      3. Plural -ами/-ями.
+      4. Adjetivos, determinantes, pronombres (со мной, с ним); 4.1 variantes с/со.
+      5. Заниматься, интересоваться y conjugaciones.
+      6. Contraste с + genitivo de origen.
+      7. Complemento atributivo de compañía/contenido: чай с сахаром y grupos equivalentes.
+
+08. Fundamentales evaluables (F): Instrumental singular/plural y pronombres, compañía, actividad/interés; с/со según uso; concordancia. Grupos nominales con с + instrumental en descripciones de contenido/accesorios.
+
+09. Complementarios (C): Variantes -ою/-ею en reconocimiento; sustantivos irregulares frecuentes.
+
+10. Anticipos no exigibles (A): Profesiones e instrumento L24; usos espaciales complejos A2+.
+
+11. Objetivos fonéticos: Acento en terminaciones -ой/-ей y -ами; enlace с/со.
+
+12. Vocabulario previsto: Deportes, música, ocio, amigos, actividades; 25 unidades.
+
+13. Competencias trabajadas: CE/CO: aficiones; EE/EO: descripción; IO: conversación.
+
+14. Modalidades de ejercicios: Declinar, contrastar с + casos, audio, entrevista y traducción.
+
+15. Repaso acumulativo: L19 origen, L22 gustos, L10 reflexivos.
+
+16. Cobertura del test de lección: 10 grupos instrumental, 4 pronombres, entrevista de aficiones.
+
+17. Justificación de ubicación: Completa un caso necesario para hablar de relaciones y actividades.
+
+18. Referencias académicas pertinentes: S2,S3 §2.2.2–5,S5
+
+Nota editorial: las referencias sustentan la planificación; S8 es referencia léxica identificada, pendiente de cotejo de entradas. Verificar las formas, ejemplos y soluciones concretos en el encargo de redacción. No evaluar anticipos.
+
+------------------------------------------------------------------------------
+
+L24 — Instrumental II y síntesis de casos
+
+01. Identificación y título ES: L24 — Instrumental II y síntesis de casos
+
+02. Título RU: Творительный падеж и система падежей
+
+03. Módulo: M06 — Personas, necesidades y relaciones
+
+04. Objetivos académicos: Usar instrumental de instrumento y predicado profesional; seleccionar los seis casos por función y régimen.
+
+05. Objetivos comunicativos medibles: Describir una ocupación actual/pasada y explicar cómo y con quién realiza una actividad.
+
+06. Prerrequisitos: L05–23
+
+07. Índice teórico (apartados y subapartados): 1. Instrumento sin preposición: чем?
+      2. Predicado: работать кем, быть кем en contextos frecuentes; 2.1 contraste nominativo de identificación presente; 2.2 no regla universal para todo predicado pasado.
+      3. Стать como reconocimiento limitado.
+      4. Свой y concordancia en casos estudiados.
+      5. Atlas de seis casos: 5.1 sustantivos; 5.2 adjetivos/posesivos/demostrativos/каждый/какой/чей; 5.3 pronombres y кто/что; 5.4 régimen y preposiciones.
+      6. Negación y caso; contraste de funciones.
+
+08. Fundamentales evaluables (F): Instrumental de medio/instrumento y profesión en estructuras enseñadas; selección funcional de los seis casos; paradigmas frecuentes y свой limitado; forma кто/что por caso pertinente.
+
+09. Complementarios (C): Variantes de predicado nominal e instrumental, regímenes adicionales.
+
+10. Anticipos no exigibles (A): Predicativos avanzados, voz pasiva y instrumental agente A2+.
+
+11. Objetivos fonéticos: Ritmo de frases con varios complementos; terminaciones similares entre casos.
+
+12. Vocabulario previsto: Profesiones, herramientas, actividades, ocupaciones; 25 unidades.
+
+13. Competencias trabajadas: CE/CO: descripción de trabajo; EE/EO: síntesis; IO: entrevista.
+
+14. Modalidades de ejercicios: Tabla de contraste, casos mixtos, corrección, producción, audio.
+
+15. Repaso acumulativo: Todos los casos enseñados; L20 pasado, L23 compañía.
+
+16. Cobertura del test de lección: 18 contextos de seis casos y descripción de trabajo; no exigir paradigmas raros.
+
+17. Justificación de ubicación: Consolida casos antes de centrarse en aspecto y futuro.
+
+18. Referencias académicas pertinentes: S2,S3 §2.2.2–5,2.3,S5
+
+Nota editorial: las referencias sustentan la planificación; S8 es referencia léxica identificada, pendiente de cotejo de entradas. Verificar las formas, ejemplos y soluciones concretos en el encargo de redacción. No evaluar anticipos.
+
+------------------------------------------------------------------------------
+
+L25 — Aspecto verbal
+
+01. Identificación y título ES: L25 — Aspecto verbal
+
+02. Título RU: Вид глагола
+
+03. Módulo: M07 — Acciones, resultados y planes
+
+04. Objetivos académicos: Distinguir imperfectivo/perfectivo con parejas frecuentes; seleccionar aspecto en contextos simples.
+
+05. Objetivos comunicativos medibles: Contar qué hacía y qué hizo en 6 frases con claves contextuales.
+
+06. Prerrequisitos: L09–10,L20,L24
+
+07. Índice teórico (apartados y subapartados): 1. Categoría aspectual: 1.1 tiempo vs aspecto; 1.2 proceso/hábito y evento delimitado/resultado según contexto.
+      2. Parejas: 2.1 prefijos; 2.2 sufijos y alternancias; 2.3 no todo prefijo crea pareja equivalente.
+      3. Presente real imperfectivo; 3.1 formas perfectivas no pasadas con valor futuro.
+      4. Pasado contrastivo; 4.1 marcadores y significado; 4.2 no elegir mecánicamente por ayer o ya.
+      5. Conectores когда, потому что, поэтому en secuencias simples.
+      6. Infinitivo en contextos modales seleccionados.
+      7. Presentar встретить/встречу, отдохнуть/отдохну, дать/дам cuando estén en el repertorio, con etiqueta perfectiva y significado futuro de sus formas no pasadas; consolidar L26.
+
+08. Fundamentales evaluables (F): Repertorio de parejas verificadas; contraste básico de tiempos/aspecto, selección guiada; causa y tiempo simples.
+
+09. Complementarios (C): General factual imperfectivo y matices de resultado solo introducción contrastiva.
+
+10. Anticipos no exigibles (A): Aspecto en imperativo/negación y narrativas avanzadas A2+; futuro L26.
+
+11. Objetivos fonéticos: Acento y alternancias de parejas; grupos de prefijos.
+
+12. Vocabulario previsto: Acciones, resultados, tiempo, conectores; 25 unidades.
+
+13. Competencias trabajadas: CE/CO: relatos; EE/EO: contraste; IO: pregunta por resultado.
+
+14. Modalidades de ejercicios: Clasificar parejas, elegir en contextos unívocos, transformar, audio, narración.
+
+15. Repaso acumulativo: L09 presente real, L20 pasado, L22 modal.
+
+16. Cobertura del test de lección: 12 decisiones aspectuales contextualizadas, 4 contrastes y relato breve.
+
+17. Justificación de ubicación: Sistematiza el aspecto tras aprender formas y tiempo, no como apéndice tardío sin preparación.
+
+18. Referencias académicas pertinentes: S2,S3 §2.2.1,2.2.5,2.3,S5,S7
+
+Nota editorial: las referencias sustentan la planificación; S8 es referencia léxica identificada, pendiente de cotejo de entradas. Verificar las formas, ejemplos y soluciones concretos en el encargo de redacción. No evaluar anticipos.
+
+------------------------------------------------------------------------------
+
+L26 — Tiempo futuro
+
+01. Identificación y título ES: L26 — Tiempo futuro
+
+02. Título RU: Будущее время
+
+03. Módulo: M07 — Acciones, resultados y planes
+
+04. Objetivos académicos: Conjugar буду y futuro simple perfectivo; elegir entre planes/actividad y evento delimitado en contextos básicos.
+
+05. Objetivos comunicativos medibles: Explicar 6 planes próximos y acordar una actividad.
+
+06. Prerrequisitos: L09–10,L20,L25
+
+07. Índice teórico (apartados y subapartados): 1. Быть futuro: seis personas.
+      2. Futuro compuesto: буду + infinitivo imperfectivo; 2.1 negación/preguntas.
+      3. Futuro simple: formas personales perfectivas; 3.1 alternancias.
+      4. Comparación con presente y pasado; 4.1 contexto temporal.
+      5. Intenciones хотеть/собираться en repertorio; 5.1 когда y если como anticipación seleccionada.
+      6. Diálogo de planes.
+
+08. Fundamentales evaluables (F): Dos futuros, futuro de быть, preguntas y negación; planes y eventos; reutilizar casos estudiados.
+
+09. Complementarios (C): Construcciones de intención alternativas; если con frases sencillas en reconocimiento.
+
+10. Anticipos no exigibles (A): Condicional complejo y aspecto avanzado A2+; prefijos movimiento L27.
+
+11. Objetivos fonéticos: Acentos буду/будешь/будут y verbos perfectivos; entonación de propuestas.
+
+12. Vocabulario previsto: Planes, ocio, estudio, próximos días y actividades; 25 unidades.
+
+13. Competencias trabajadas: CO/CE: planes; EE/IE: agenda; EO/IO: acordar actividad.
+
+14. Modalidades de ejercicios: Conjugación, transformar tiempos, elegir aspecto, escuchar planes, mensajes.
+
+15. Repaso acumulativo: L25 aspecto, L09–10 conjugación, L20 pasado.
+
+16. Cobertura del test de lección: 8 futuros, 4 contrastes, diálogo de planes y agenda.
+
+17. Justificación de ubicación: El futuro simple se presenta después de distinguir el aspecto.
+
+18. Referencias académicas pertinentes: S1,S3 §2.2.5,2.3,S5
+
+Nota editorial: las referencias sustentan la planificación; S8 es referencia léxica identificada, pendiente de cotejo de entradas. Verificar las formas, ejemplos y soluciones concretos en el encargo de redacción. No evaluar anticipos.
+
+------------------------------------------------------------------------------
+
+L27 — Verbos de movimiento II
+
+01. Identificación y título ES: L27 — Verbos de movimiento II
+
+02. Título RU: Глаголы движения с приставками
+
+03. Módulo: M07 — Acciones, resultados y planes
+
+04. Objetivos académicos: Aplicar по-/при- a formas seleccionadas; narrar salida/inicio y llegada sin equiparar prefijo a significado único.
+
+05. Objetivos comunicativos medibles: Contar de dónde salió, adónde llegó y adónde irá una persona.
+
+06. Prerrequisitos: L15,L19,L20,L25–26
+
+07. Índice teórico (apartados y subapartados): 1. Repaso cuatro verbos sin prefijo.
+      2. По-: пойти/поехать en inicio o desplazamiento futuro; 2.1 formas frecuentes.
+      3. При-: прийти/приехать y llegada; 3.1 pasado/futuro e irregularidades.
+      4. Origen/destino/ubicación: в/на, из/с/от, к.
+      5. Itinerario y secuencia; finalidad + infinitivo.
+      6. Diferencia entre pareja aspectual y par de movimiento.
+
+08. Fundamentales evaluables (F): Cuatro formas prefijadas y tiempos seleccionados, origen/destino y narrativa de viaje; no afirmar equivalencia simple de prefijos en todos los verbos.
+
+09. Complementarios (C): Приходить/приезжать como reconocimiento o uso guiado; otros prefijos solo léxico.
+
+10. Anticipos no exigibles (A): Sistema amplio у-/вы-/в-/пере-/про-/за- y usos figurados A2+.
+
+11. Objetivos fonéticos: Acento пришёл/пришла, пойдёт, приехал; enlaces preposicionales.
+
+12. Vocabulario previsto: Viajes, billetes, llegada, trayecto y transporte; 25 unidades.
+
+13. Competencias trabajadas: CE: itinerario; CO: relato; EE/EO: viaje; IO: preguntar ruta.
+
+14. Modalidades de ejercicios: Elegir verbo, transformar tiempo, mapa, audio, narrar.
+
+15. Repaso acumulativo: L15 movimiento, L19 origen, L25–26 aspecto/futuro.
+
+16. Cobertura del test de lección: 8 formas, 6 contrastes espaciales y relato de viaje.
+
+17. Justificación de ubicación: Integra aspecto y espacio con alcance limitado adecuado a A1.
+
+18. Referencias académicas pertinentes: S2,S3 §2.2.5,2.3.3,S5,S7
+
+Nota editorial: las referencias sustentan la planificación; S8 es referencia léxica identificada, pendiente de cotejo de entradas. Verificar las formas, ejemplos y soluciones concretos en el encargo de redacción. No evaluar anticipos.
+
+------------------------------------------------------------------------------
+
+L28 — Imperativo, peticiones e instrucciones
+
+01. Identificación y título ES: L28 — Imperativo, peticiones e instrucciones
+
+02. Título RU: Повелительное наклонение, просьбы и инструкции
+
+03. Módulo: M07 — Acciones, resultados y planes
+
+04. Objetivos académicos: Reconocer y producir imperativos frecuentes; distinguir tú/usted y modalidad de petición.
+
+05. Objetivos comunicativos medibles: Solicitar ayuda y seguir 5 instrucciones; iniciar una invitación y responder.
+
+06. Prerrequisitos: L04,L09–10,L22,L25–27
+
+07. Índice teórico (apartados y subapartados): 1. Imperativo: 1.1 formas frecuentes -й/-и/-ь; 1.2 plural/cortesía -те; 1.3 irregulares enseñados.
+      2. Negación y prohibiciones frecuentes; 2.1 no extrapolar elección de aspecto.
+      3. Peticiones con пожалуйста, можно y скажите.
+      4. Reparación: repetir/ir más despacio/explicar, recuperar L01–04.
+      5. Invitaciones, aceptación y rechazo; 5.1 finalidad con infinitivo.
+      6. Instrucciones y registro.
+
+08. Fundamentales evaluables (F): Imperativos frecuentes de verbos conocidos, cortesía y prohibiciones en contextos dados; iniciar/responder, pedir aclaración.
+
+09. Complementarios (C): Matices de давайте y formas alternativas de petición.
+
+10. Anticipos no exigibles (A): Imperativo aspectual complejo, exhortativos y prohibiciones matizadas A2+.
+
+11. Objetivos fonéticos: Entonación de ruego, orden, invitación; acento en imperativos.
+
+12. Vocabulario previsto: Indicaciones, ayuda, aula, invitaciones, servicios; 25 unidades.
+
+13. Competencias trabajadas: CO: instrucciones; CE: aviso; EO/IO: petición; EE/IE: invitación.
+
+14. Modalidades de ejercicios: Audio y acción, transformar registro, roleplay, corregir, escribir invitación.
+
+15. Repaso acumulativo: L04 fórmulas, L22 modales, L25 aspecto.
+
+16. Cobertura del test de lección: 6 imperativos, 5 instrucciones auditivas, diálogo de ayuda e invitación.
+
+17. Justificación de ubicación: Analiza fórmulas aprendidas desde L01 y prepara servicios reales.
+
+18. Referencias académicas pertinentes: S1,S3 §1.1,2.2.5,2.3,S7
+
+Nota editorial: las referencias sustentan la planificación; S8 es referencia léxica identificada, pendiente de cotejo de entradas. Verificar las formas, ejemplos y soluciones concretos en el encargo de redacción. No evaluar anticipos.
+
+------------------------------------------------------------------------------
+
+L29 — Calendario, fechas y clima
+
+01. Identificación y título ES: L29 — Calendario, fechas y clima
+
+02. Título RU: Календарь, даты и погода
+
+03. Módulo: M08 — Comunicarse en ruso
+
+04. Objetivos académicos: Formar fechas básicas con ordinal y genitivo del mes; distinguir cuándo/qué fecha; expresar clima.
+
+05. Objetivos comunicativos medibles: Concertar cita con fecha/hora y describir el clima en 4 frases.
+
+06. Prerrequisitos: L16,L18–19,L22,L26
+
+07. Índice teórico (apartados y subapartados): 1. Meses/estaciones y adverbios temporales.
+      2. Ordinales: 2.1 repaso nominativo L18; 2.2 neutro para fecha nominal; 2.3 genitivo en respuesta a когда/fecha de evento.
+      3. Mes en genitivo y año en expresiones frecuentes; 3.1 formas dadas para años; 3.2 no declinar libremente todo numeral.
+      4. В + preposicional con meses; 4.1 зимой/летом.
+      5. Clima: холодно/тепло, идёт дождь/снег, temperatura con cantidades enseñadas.
+      6. Horarios y citas.
+
+08. Fundamentales evaluables (F): Fecha de hoy vs fecha de evento, meses en genitivo, horas, estaciones, clima y temperatura básica; ordinales con formas enseñadas.
+
+09. Complementarios (C): Años completos y fechas históricas en reconocimiento, expresiones coloquiales de tiempo.
+
+10. Anticipos no exigibles (A): Declinación general de cardinales/ordinales complejos A2+.
+
+11. Objetivos fonéticos: Acento de meses, ordinales y adverbios; ritmo de cifras.
+
+12. Vocabulario previsto: Meses, estaciones, clima, citas y calendario; 25 unidades.
+
+13. Competencias trabajadas: CE/CO: calendario/pronóstico; EE/IE: cita; EO/IO: acordar.
+
+14. Modalidades de ejercicios: Dictado de fecha/hora, calendario, completar ordinal, diálogo, audio.
+
+15. Repaso acumulativo: L16 hora, L18 ordinal nominativo, L17 genitivo singular, L22 predicativos.
+
+16. Cobertura del test de lección: 8 fechas contextualizadas, horario, audio de clima y diálogo.
+
+17. Justificación de ubicación: Enseña flexión ordinal local antes de exigir fechas; aprovecha toda la gramática anterior.
+
+18. Referencias académicas pertinentes: S1,S3 §2.2.2,2.2.6–7,S7
+
+Nota editorial: las referencias sustentan la planificación; S8 es referencia léxica identificada, pendiente de cotejo de entradas. Verificar las formas, ejemplos y soluciones concretos en el encargo de redacción. No evaluar anticipos.
+
+------------------------------------------------------------------------------
+
+L30 — Compras, restaurantes y alimentación
+
+01. Identificación y título ES: L30 — Compras, restaurantes y alimentación
+
+02. Título RU: Магазин, ресторан и питание
+
+03. Módulo: M08 — Comunicarse en ruso
+
+04. Objetivos académicos: Integrar cantidad, régimen y peticiones; expresar comparación elemental lexicalizada.
+
+05. Objetivos comunicativos medibles: Comprar 3 productos y pedir comida, preguntar precio y responder a una aclaración.
+
+06. Prerrequisitos: L11–12,L18,L22–24,L28–29
+
+07. Índice teórico (apartados y subapartados): 1. Interacción comercial: 1.1 precio/moneda; 1.2 cantidad/peso/recipientes.
+      2. Menú: 2.1 pedir con хотеть/можно/дайте; 2.2 preferencias y restricciones.
+      3. Caso y régimen en compras.
+      4. Comparación frecuente дороже/дешевле, лучше/хуже con contexto; 4.1 чем como modelo guiado; 4.2 evaluación.
+      5. Pago y cierre; 5.1 mensajes y recibos.
+      6. Fórmulas de reparación.
+
+08. Fundamentales evaluables (F): Precios, cantidades, petición, comprensión de menú/etiqueta, aceptar/rechazar; comparación frecuente en contextos delimitados.
+
+09. Complementarios (C): Comparativos adicionales, expresiones culturales y convenciones de pago.
+
+10. Anticipos no exigibles (A): Formación sistemática de grados y sintaxis comparativa A2+.
+
+11. Objetivos fonéticos: Ritmo de precios, petición cortés, contraste de opciones.
+
+12. Vocabulario previsto: Alimentación, comercio, restaurante, ropa básica, dinero; 25 unidades.
+
+13. Competencias trabajadas: CE: menú; CO: pedido; EE: lista; EO/IO: compra; IE: encargo.
+
+14. Modalidades de ejercicios: Roleplay, menú, audio, completar precio, producción y corrección.
+
+15. Repaso acumulativo: L18 cantidades, L22 modales, L28 peticiones.
+
+16. Cobertura del test de lección: Diálogo de 6–8 turnos, menú/recibo, 6 preguntas de cantidades y preferencias.
+
+17. Justificación de ubicación: Aplica gramática a tareas concretas, no añade un bloque avanzado de comparación.
+
+18. Referencias académicas pertinentes: S1,S2,S3 §1.1,2.2.6,S7
+
+Nota editorial: las referencias sustentan la planificación; S8 es referencia léxica identificada, pendiente de cotejo de entradas. Verificar las formas, ejemplos y soluciones concretos en el encargo de redacción. No evaluar anticipos.
+
+------------------------------------------------------------------------------
+
+L31 — Salud, alojamiento y servicios
+
+01. Identificación y título ES: L31 — Salud, alojamiento y servicios
+
+02. Título RU: Здоровье, гостиница и услуги
+
+03. Módulo: M08 — Comunicarse en ruso
+
+04. Objetivos académicos: Formular necesidades, síntomas y solicitudes en situaciones típicas; comprender información básica.
+
+05. Objetivos comunicativos medibles: Pedir alojamiento, explicar una necesidad médica elemental y obtener información en un servicio.
+
+06. Prerrequisitos: L13–19,L21–24,L26–30
+
+07. Índice teórico (apartados y subapartados): 1. Salud: 1.1 болит/болят y у меня; 1.2 болен/больна, мне плохо, нужно.
+      2. Farmacia y médico: pedir ayuda y comprender instrucciones simples.
+      3. Alojamiento: 3.1 reserva, habitación, fechas, precio; 3.2 localizar servicios.
+      4. Correo, banco, biblioteca, transporte y aula: 4.1 fórmulas y horarios.
+      5. Causa y finalidad: потому что, чтобы en construcciones acotadas (sujeto común + infinitivo); 5.1 просьба.
+      6. Mensajes breves y datos.
+
+08. Fundamentales evaluables (F): Solicitudes, síntomas sin diagnóstico, horario, instrucciones y datos; causa y finalidad elemental; selección de caso y registro.
+
+09. Complementarios (C): Vocabulario adicional por necesidades personales y aclaraciones en servicios.
+
+10. Anticipos no exigibles (A): Subordinada final con sujeto distinto, terminología médica especializada y trámites complejos A2+.
+
+11. Objetivos fonéticos: Entonación de necesidades, petición y aclaración; números en datos.
+
+12. Vocabulario previsto: Salud, alojamiento, servicios, señales, ayuda y biblioteca; 25 unidades.
+
+13. Competencias trabajadas: CE: avisos/formulario; CO: indicación; EE/IE: reserva; EO/IO: solicitar.
+
+14. Modalidades de ejercicios: Roleplay médico/hotel, completar formulario, interpretar horario, audio, mensaje.
+
+15. Repaso acumulativo: L22 modalidad, L28 peticiones, L29 fechas, L30 precios.
+
+16. Cobertura del test de lección: Dos situaciones distintas, 5 datos de aviso/audio, mensaje de solicitud.
+
+17. Justificación de ubicación: Reúne ámbitos cotidianos de referencia sin exigir vocabulario especializado.
+
+18. Referencias académicas pertinentes: S1,S2,S3 §1.1,2.3.3–4,S7
+
+Nota editorial: las referencias sustentan la planificación; S8 es referencia léxica identificada, pendiente de cotejo de entradas. Verificar las formas, ejemplos y soluciones concretos en el encargo de redacción. No evaluar anticipos.
+
+------------------------------------------------------------------------------
+
+L32 — Mi vida en ruso: integración
+
+01. Identificación y título ES: L32 — Mi vida en ruso: integración
+
+02. Título RU: Моя жизнь по-русски
+
+03. Módulo: M08 — Comunicarse en ruso
+
+04. Objetivos académicos: Integrar morfología, tiempos y sintaxis elemental; usar conectores y discurso referido limitado.
+
+05. Objetivos comunicativos medibles: Producir relato de 7–10 frases, resumir un texto breve y mantener una conversación de 8–10 turnos.
+
+06. Prerrequisitos: L01–31
+
+07. Índice teórico (apartados y subapartados): 1. Síntesis nominal y verbal.
+      2. Coordinación и/а/но/или y не только... но и... (modelo simple).
+      3. Subordinación: 3.1 что y preguntas indirectas con где/когда/сколько; 3.2 когда, потому что, поэтому; 3.3 чтобы + infinitivo ya aprendido; 3.4 который en nominativo y acusativo inanimado en contextos guiados, concordancia y función.
+      4. Discurso directo e indirecto básico con сказал/спросил, puntuación de coma.
+      5. Orden neutro y foco, variantes aceptables.
+      6. Concordancia negativa: никто не, ничто не en contextos enseñados y ничего не con régimen validado.
+      7. Biografía, relato de texto y planes; simulación integral.
+      8. Preguntas indirectas con кто, как, какой, чей, куда, откуда, почему en modelos guiados; чтобы de petición con sujeto distinto solo reconocimiento, salvo fórmulas enseñadas; partículas даже y не только... но и... en contextos sencillos.
+
+08. Fundamentales evaluables (F): Conectores y subordinación seleccionada, relativas limitadas y discurso referido básico; relato con pasado/presente/futuro; negación y seis casos aplicados a repertorio conocido. Reconocimiento de чтобы en peticiones indirectas, partículas incluso y también; no exigir toda la flexión relativa.
+
+09. Complementarios (C): Relativas en otros casos solo reconocimiento guiado; orden marcado de palabras y más conectores.
+
+10. Anticipos no exigibles (A): Paradigma completo de который, discurso referido complejo, participios/gerundios y sintaxis avanzada A2+.
+
+11. Objetivos fonéticos: Inteligibilidad global, pausas, acento y entonación en relato/interacción.
+
+12. Vocabulario previsto: Biografía, ocio, aprendizaje, conectores y repertorio de consolidación; 25 unidades.
+
+13. Competencias trabajadas: CE/CO: texto/relato; EE/IE: mensaje y narración; EO/IO: interacción; mediación elemental.
+
+14. Modalidades de ejercicios: Tareas integradas, resumir, reformular, corregir, roleplay, simulacro.
+
+15. Repaso acumulativo: Todos los módulos; repaso focalizado según fallos.
+
+16. Cobertura del test de lección: Relato 7–10 frases, comprensión de texto/audio, diálogo 8–10 turnos y contraste de conectores.
+
+17. Justificación de ubicación: Cierra A1 con transferencia real y prepara evaluación sin introducir un nivel nuevo.
+
+18. Referencias académicas pertinentes: S1,S2,S3 §1.2,2.3,S7,S8
+
+Nota editorial: las referencias sustentan la planificación; S8 es referencia léxica identificada, pendiente de cotejo de entradas. Verificar las formas, ejemplos y soluciones concretos en el encargo de redacción. No evaluar anticipos.
+
+==============================================================================
+E. MAPA COMPLETO DE PRERREQUISITOS Y SOLUCIÓN DE DEPENDENCIAS
+==============================================================================
+
+E1. La siguiente relación contiene las dependencias inmediatas o transversales
+más importantes, no exige aprobar mecánicamente todos los tests anteriores para
+consultar una lección. El itinerario recomendado es secuencial L01→L32. Las
+fórmulas autorizadas se presentan con significado, contexto, audio y límites;
+no se convierten en reglas productivas antes de enseñarse. Las dependencias son
+lógicas y académicas; los identificadores Lxx son rótulos del currículo, no IDs
+técnicos que se impongan a Diseño. Las microexplicaciones son parte de la teoría
+de la lección de uso, con referencias a la posterior consolidación.
+
+L01 ← Ninguno | aplica: Identificar las 33 letras, distinguir grafía de sonido y copiar palabras sin mezclar alfabetos. | repasa: Sin prerrequisitos; diagnóstico de alfabetización inicial.
+
+L02 ← L01 | aplica: Reconocer diez letras vocálicas, localizar acento y distinguir vocales tónicas y átonas. | repasa: L01 letras, fórmulas de saludo y teclado.
+
+L03 ← L01–02 | aplica: Distinguir dureza/blandura, sonoridad y signos separadores; aplicar ortografía elemental. | repasa: L01–02 acento, vocales y grafías.
+
+L04 ← L01–03 | aplica: Usar pronombres nominativos y estructuras nominales elementales; distinguir tú/usted y negación básica. | repasa: L01–03 lectura, acento y peticiones.
+
+L05 ← L01–04 | aplica: Identificar género, animacidad, raíz/base y terminación; utilizar nominativo singular en sujeto e identificación. | repasa: L04 pronombres y cópula cero; L03 ortografía.
+
+L06 ← L05 | aplica: Formar y reconocer plural de sustantivos frecuentes; distinguir cambio de terminación, raíz y acento. | repasa: L05 género, base y animacidad; L03 ortografía.
+
+L07 ← L05–06 | aplica: Seleccionar terminaciones nominativas de adjetivos completos y distinguir adjetivo de adverbio. | repasa: L05–06 género/número; L03 ortografía.
+
+L08 ← L04–07 | aplica: Usar posesivos, demostrativos, чей, каждый en nominativo y preguntas de identificación. | repasa: L04–07 oración nominal y concordancia.
+
+L09 ← L04–08 | aplica: Identificar infinitivo y base verbal; conjugar presente imperfectivo de primera conjugación en seis personas. | repasa: L04 pronombres; L07 adjetivo/adverbio; L08 cada y posesivos.
+
+L10 ← L09, L04–08 | aplica: Conjugar segunda conjugación y repertorio irregular; reconocer reflexivos y alternancias. | repasa: L09 primera conjugación y presente imperfectivo.
+
+L11 ← L05–10 | aplica: Identificar complemento directo y transitividad; declinar grupo nominal inanimado singular/plural. | repasa: L05–08 concordancia; L09–10 presente.
+
+L12 ← L05–11; microprerrequisito local de genitivo nominal | aplica: Aplicar animacidad en singular/plural y pronombres de objeto; manejar microparadigmas necesarios. | repasa: L06 plurales; L11 caso; L04 Меня зовут; L08 posesivos.
+
+L13 ← L05–11 | aplica: Distinguir localización de destino; formar preposicional nominal y concordancia singular. | repasa: L11 acusativo de objeto; L09–10 verbos y L07 concordancia.
+
+L14 ← L13,L08–10 | aplica: Formar preposicional plural y pronominal; seleccionar о/об/обо y distinguir función temática de local. | repasa: L13 singular, L12 pronombres; L08 concordancia.
+
+L15 ← L09–14 | aplica: Conjugar идти/ходить y ехать/ездить; distinguir movimiento unidireccional frente a multidireccional/habitual y expresar destino. | repasa: L13–14 lugar, L11 acusativo, L09–10 verbo.
+
+L16 ← L02,L09–15; puente cuantitativo local | aplica: Leer cardinales hasta 59 y estructuras de hora/duración; aplicar microparadigmas час/минута. | repasa: L02 números; L12 puente genitivo; L11 caso; L15 trayecto.
+
+L17 ← L05–12,L14 | aplica: Formar genitivo singular de grupos nominales y pronombres; construir posesión/existencia/ausencia. | repasa: L08 posesivos; L12 microgenitivo; L14 pronombres con preposición.
+
+L18 ← L06,L12,L16–17 | aplica: Formar genitivo plural frecuente; manejar cardinales, ordinales nominativos y cantidades. | repasa: L16 microformas; L17 genitivo; L06 plural.
+
+L19 ← L13–18 | aplica: Seleccionar preposiciones de origen y relación espacial; usar pronombres con н- cuando proceda. | repasa: L15 movimiento, L17–18 genitivo, L14 pronombres.
+
+L20 ← L09–10,L15–19 | aplica: Formar pasado de ambos aspectos en verbos conocidos; concordar género/número y manejar было/были. | repasa: L09 aspecto inicial, L17 posesión, L15 movimiento.
+
+L21 ← L08–12,L17–18 | aplica: Formar dativo de sustantivos, adjetivos y pronombres; reconocer régimen verbal. | repasa: L11–12 acusativo, L17–18 patrones de flexión.
+
+L22 ← L16–18,L21,L09–10 | aplica: Utilizar dativo experiencial, edad, к, predicativos y verbos modales; formas cortas frecuentes. | repasa: L16/L18 cantidades; L21 dativo; L20 cortos.
+
+L23 ← L07–08,L12,L17–22 | aplica: Formar instrumental nominal/adjetival/pronominal singular/plural; usar с + instrumental. | repasa: L19 origen, L22 gustos, L10 reflexivos.
+
+L24 ← L05–23 | aplica: Usar instrumental de instrumento y predicado profesional; seleccionar los seis casos por función y régimen. | repasa: Todos los casos enseñados; L20 pasado, L23 compañía.
+
+L25 ← L09–10,L20,L24 | aplica: Distinguir imperfectivo/perfectivo con parejas frecuentes; seleccionar aspecto en contextos simples. | repasa: L09 presente real, L20 pasado, L22 modal.
+
+L26 ← L09–10,L20,L25 | aplica: Conjugar буду y futuro simple perfectivo; elegir entre planes/actividad y evento delimitado en contextos básicos. | repasa: L25 aspecto, L09–10 conjugación, L20 pasado.
+
+L27 ← L15,L19,L20,L25–26 | aplica: Aplicar по-/при- a formas seleccionadas; narrar salida/inicio y llegada sin equiparar prefijo a significado único. | repasa: L15 movimiento, L19 origen, L25–26 aspecto/futuro.
+
+L28 ← L04,L09–10,L22,L25–27 | aplica: Reconocer y producir imperativos frecuentes; distinguir tú/usted y modalidad de petición. | repasa: L04 fórmulas, L22 modales, L25 aspecto.
+
+L29 ← L16,L18–19,L22,L26 | aplica: Formar fechas básicas con ordinal y genitivo del mes; distinguir cuándo/qué fecha; expresar clima. | repasa: L16 hora, L18 ordinal nominativo, L17 genitivo singular, L22 predicativos.
+
+L30 ← L11–12,L18,L22–24,L28–29 | aplica: Integrar cantidad, régimen y peticiones; expresar comparación elemental lexicalizada. | repasa: L18 cantidades, L22 modales, L28 peticiones.
+
+L31 ← L13–19,L21–24,L26–30 | aplica: Formular necesidades, síntomas y solicitudes en situaciones típicas; comprender información básica. | repasa: L22 modalidad, L28 peticiones, L29 fechas, L30 precios.
+
+L32 ← L01–31 | aplica: Integrar morfología, tiempos y sintaxis elemental; usar conectores y discurso referido limitado. | repasa: Todos los módulos; repaso focalizado según fallos.
+
+E2. Auditoría específica de dependencias del encargo:
+A) L12, acusativo plural animado.
+   PREVIO: L05 animacidad; L06 plural nominativo; L07–08 grupo nominal; L11 caso.
+   FÓRMULA: las formas de presentación de L04 (Меня зовут...) se recuperan como
+   bloques; no se exige su análisis antes de L12.
+   LOCAL: enseñar primero genitivo singular masculino y plural de los lemas
+   animados que se utilizarán: terminaciones típicas, cero y excepciones elegidas,
+   y formas de adjetivos/determinantes. Entonces aplicar la coincidencia del
+   acusativo con el genitivo en masculino singular animado y plural animado.
+   No inferir el genitivo a partir del nominativo mediante una sola terminación.
+   POSTERIOR: L17–18 completan genitivo y su función semántica. L12 no evalúa
+   posesión, cantidades ni genitivo de cualquier sustantivo no enseñado.
+B) L16, hora y cantidades temporales.
+   PREVIO: cardinales 0–10 L02; nominativo, acusativo y microformas L12.
+   FÓRMULA: expresiones de agenda ya conocidas, sin exigir flexión libre.
+   LOCAL: 11–59; час/часа/часов, минута/минуты/минут; uno/dos por género;
+   finales del numeral y excepción 11–14; hora directa y día de semana con в;
+   distinguir hora del reloj y duración. Enseñar antes del primer ejercicio.
+   POSTERIOR: L18 generaliza cantidades y precios; L29 completa fechas.
+C) L20, pasado antes del estudio sistemático de aspecto.
+   PREVIO: L09 define aspecto y presente imperfectivo; L10 repertorio verbal;
+   L15 pares de movimiento; L17 ausencia/posesión.
+   FÓRMULA: parejas aspectuales aprendidas con significado y etiqueta, no como
+   equivalencias absolutas de tiempos españoles.
+   LOCAL: formar pasado de verbos de ambos aspectos con infinitivo dado; explicar
+   contraste elemental en pares escogidos, género/número, irregularidad, был/была
+   y existencia/ausencia. No exigir inferir libremente el aspecto de toda oración.
+   POSTERIOR: L25 selección contrastiva de aspecto; L26 futuro; L27 prefijados.
+D) L29, fechas.
+   PREVIO: cardinales L02/L16/L18, genitivo singular L17 y ordinales nominativos
+   L18 (incluidos compuestos, sin declinar todos los cardinales).
+   FÓRMULA: formas de años completas suministradas cuando aún no se dominan.
+   LOCAL: ordinal neutro nominal para fecha de hoy, ordinal genitivo en fecha
+   de evento, mes en genitivo; enseñar terminaciones de ordinales antes de pedir
+   producción. Incluir fecha escrita y hablada; uso de в con mes o año cuando
+   proceda y formas léxicas de estaciones.
+   POSTERIOR: declinación general de numerales complejos y calendarios avanzados.
+E) L09–10, régimen verbal antes de casos.
+   PREVIO: nominativo y concordancia M02; pronombres sujeto L04.
+   FÓRMULA: complementos suministrados o aprendidos como bloque (p. ej. lugares
+   con в/на); no se puntúa su flexión no enseñada. Priorizar verbos sin complemento
+   obligatorio y formas de presente en actividades de conjugación aislada.
+   LOCAL: ficha de régimen con ejemplo y caso indicado, reconocer transitividad,
+   practicar sujeto y verbo; en los tests dar el grupo flexionado entero si no
+   se ha explicado su caso. No tratar los complementos dados como dominio probado.
+   POSTERIOR: acusativo L11–12, preposicional L13–14, genitivo L17–19,
+   dativo L21–22, instrumental L23–24. Reutilizar cada verbo en su lección de régimen.
+F) Flexión de determinantes y adjetivos.
+   PREVIO: L05–08 género/número, paradigmas nominativos y clases de pronombre.
+   FÓRMULA: grupos nominales completos en diálogos tempranos con traducción.
+   LOCAL: cada caso incorpora sustantivos, adjetivos de modelos duro/blando/mixto,
+   мой/твой/наш/ваш, этот, какой, чей y каждый pertinentes; его/её/их posesivos
+   invariables; pronombres personales y quién/qué en funciones enseñadas.
+   En L11–12 separar animacidad; en L13–14 distinguir singular/plural y régimen;
+   en L17–18 flexión cuantitativa limitada; L21/23 singular y plural.
+   POSTERIOR: L24 síntesis comparativa, no primera aparición de flexión adjetival;
+   свой comienza en L08 receptivo, L12 limitado y L24 consolidación. Formas raras
+   y paradigma íntegro de pronombres relativos quedan fuera del núcleo.
+G) Presente y aspecto.
+   PREVIO: L04 cópula cero habitual no implica ausencia total de быть en presente.
+   FÓRMULA: expresiones con есть o зовут se etiquetan, no se fuerzan a paradigmas.
+   LOCAL: L09–10 los modelos de presente son imperfectivos; reconocer que las
+   formas personales no pasadas de perfectivos expresan futuro, sin exigir su
+   conjugación completa todavía. Aprender cada verbo con aspecto y régimen.
+   POSTERIOR: L20 pasado de ambos, L25 contraste, L26 futuro; L28 peticiones.
+H) Edad, posesión, existencia, procedencia y necesidades.
+   PREVIO: L02/L16 cardinales; L08 pertenencia nominativa; L13 existencia local.
+   FÓRMULA: presentaciones con edad/procedencia pueden aparecer como unidades
+   fijas en L04–08, con traducción, sin exigir modificar el caso de la persona.
+   LOCAL: L17 у + genitivo y есть/нет (singular o plural según referente; plural
+   nuevo L18); L18 год/года/лет como cantidad o introducción; L19 origen y
+   preposiciones; L20 pasado de existencia; L21 pronombre dativo; L22 edad,
+   modalidad, gustos y sensaciones con los paradigmas ya disponibles.
+   POSTERIOR: L29 cita, L30 compra, L31 necesidades; estructuras impersonales
+   complejas fuera del núcleo.
+I) Sintaxis y fórmulas adicionales.
+   L04 pregunta y no; L08 orden de grupo; L09 coordinación y régimen; L15 finalidad
+   con infinitivo; L17 nadie + negación; L22 necesidades y concordancia negativa;
+   L25 causa/tiempo; L28 imperativo; L31 чтобы con sujeto común; L32 relativas y
+   discurso referido con conectores ya enseñados. No exigir nuevas flexiones
+   simultáneamente sin un microapartado previo. L32 solo incluye relativas simples
+   en funciones ya enseñadas y modelos de pregunta indirecta. Más tarde A2+.
+J) Ortografía y sonido.
+   L01 empieza por reconocimiento, L02 acento/reducción, L03 dureza/sonoridad y
+   reglas ortográficas, L06 terminaciones, L07 adjetivos, L10 -тся/-ться, cada caso
+   añade su ortografía específica; L32 puntuación de oración compuesta.
+   Una grafía aceptada por normalización en una actividad no se acepta si esa
+   grafía es el objetivo de otra. No usar transcripción latina como respuesta rusa.
+
+E3. Control de dependencias antes de redactar y publicar cada lección:
+   a) Enumerar objetivos y unidades léxicas de los estímulos.
+   b) Etiquetar cada estructura como previa, local, fórmula o anticipo.
+   c) Para fórmula, registrar significado, forma, restricciones y lección de análisis.
+   d) Comprobar el primer ejercicio que requiere cada forma: precedido de teoría
+      y ejemplo, y después de práctica guiada. Si no, mover el ejercicio o añadir
+      microexplicación explícita; no cambiar el nivel de manera silenciosa.
+   e) Auditar distractores y solucionario contra objetivos ya enseñados. Si requiere
+      una forma futura, suministrarla o no puntuarla. Documentar la decisión.
+   f) Prueba conceptual de ausencia de ciclos: toda referencia obligatoria apunta
+      a una lección anterior o a un subapartado de la misma; las menciones futuras
+      de esta sección son destinos de consolidación, no prerrequisitos.
+
+==============================================================================
+F. MATRIZ DE COBERTURA GRAMATICAL Y LINGÜÍSTICA
+==============================================================================
+
+Lectura: F = exigible tras enseñanza, C = ampliación, A = anticipo.
+Abreviaturas de caso: Ac = acusativo; Pr = preposicional; G = genitivo; D = dativo; I = instrumental. Las filas
+son objetivos curriculares, no contenido desarrollado. Base de contraste: S2–S3;
+fonética S4; ortografía S6 (consulta parcial); alcance preciso por ficha D.
+Área | Introducción | Consolidación/evaluación | Alcance y frontera
+33 letras, lectura, teclado, manuscrita | L01–03 | M01, transversal | F grafías y reconocimiento; C caligrafía activa
+Letras/sonidos, sílaba, acento, reducción | L01–02 | L03–32, M01, EF | F inteligibilidad y reconocimiento; C AFI profundo
+Dureza/blandura, sonoridad, grupos | L03 | L06–32 | F contrastes frecuentes; C variación
+Entonación y división en grupos | L04 | L09,16,22,28,32 | F afirmación, preguntas, peticiones, evaluación; C notación formal
+Raíz, base, terminación cero | L05 | L06–10, L18 | F identificar modelos frecuentes
+Prefijo, sufijo y derivación | L05,07,09 | L25,27 | F reconocer modelos; C productividad no regular; A sistema exhaustivo
+Ortografía fundamental | L01–03 | L06–10, casos, L32 | F cirílico, е/ё, signos, vocales tras sibilantes, flexión, -тся/-ться, mayúsculas y puntuación básica
+Género, número, animacidad | L05–06 | L11–12, L24 | F regulares y excepciones frecuentes; C raras
+Nominativo | L04–08 | L13,17,24 | F sujeto, identificación, predicado, nominativo de existencia, apelación mediante nombre en nominativo en fórmulas frecuentes
+Acusativo | L11–12 | L15–16,24 | F objeto animado/inanimado, звать, destino, duración/hora; puente L12
+Preposicional | L13–14 | L15,24,29 | F lugar/tema/transporte, singular/plural; C locativo especial fuera de palabras frecuentes
+Genitivo | L12 micro/L16 micro/L17–19 | L20,22,24,29–30 | F pertenencia, ausencia, cantidad, origen, mes; C usos adicionales; A genitivo de negación verbal general
+Dativo | L21–22 | L24,31 | F destinatario, edad, necesidad, gusto, к
+Instrumental | L23–24 | L30–32 | F compañía, contenido/atributo, actividad, profesión y medio básico; C variantes
+Declinación nominal | L05–06,11–24 | L24,EF | F paradigmas regulares y frecuentes, no formas raras
+Declinación adjetival completa seleccionada | L07 y cada caso | L24 | F concordancia por género/número/caso en grupos enseñados
+Pronombres personales | L04,12–24 | L24 | F formas por caso y formas tras preposición frecuentes
+Posesivos/demostrativos/interrogativos | L08 y cada caso | L24,32 | F concordancia, quién/qué, qué tipo, de quién, cuántos; invariables его/её/их
+Каждый | L08 | L11–24 | F nominativo y formas en grupos estudiados
+Свой, тот, все | L08 | L12,24 | F свой en contextos explícitos; C otros usos
+Никто, ничто, ничего | L17,22 | L32 | F concordancia negativa seleccionada; A paradigma general y preposicionales complejos
+Cópula cero, existencia/posesión | L04/13/17 | L20,26 | F presente nominal, есть/нет y tiempos frecuentes
+Adjetivos cortos | L20,22 | L31–32 | F рад, занят, должен, болен y formas pertinentes; C otros; A sistema completo
+Cardinales | L02,16,18 | L22,29–30 | F cantidades, precios, hora/edad; C grandes números, A declinación general
+Ordinales | L18 | L29 | F nominativo y formas locales de fecha; A flexión general compleja
+Adverbios | L09–10 | L15–16,22,29 | F lugar, tiempo, modo, grado, interrogativos y predicativos básicos
+Conjugaciones | L09–10 | L15,21–28 | F modelos I/II y alternancias de repertorio; no regla universal por -ить
+Verbos irregulares frecuentes | L10 | L15,20–22,25–28 | F formas enseñadas de писать, ждать, жить, брать, хотеть, мочь, давать/дать, идти, ехать; otros modelos según léxico
+Reflexivos | L10 | L22–23 | F -ся/-сь, учиться, нравиться, заниматься; A valores avanzados
+Régimen y transitividad | L09 etiqueta/L11–12 | L13–24 | F régimen léxico de verbos enseñados; no extrapolar equivalentes españoles
+Aspecto | L09 etiqueta/L20 puente/L25 | L26–28,32 | F parejas frecuentes en contextos claros; A selección avanzada
+Pasado, presente, futuro | L09–10,20,26 | L25–32 | F formas frecuentes, tiempo y aspecto sin equipararlos
+Movimiento | L15 | L19,27 | F cuatro verbos sin prefijo y по-/при- seleccionados; A sistema amplio
+Imperativo | Fórmulas L01–04 / L28 | L30–31 | F peticiones, instrucciones, formas frecuentes de ты/вы; A aspecto de prohibición complejo
+Modalidad | L10 etiquetas/L22 | L28,31 | F хотеть, мочь, уметь, должен, нужно, можно, нельзя
+Preposiciones y régimen | L13–24 | L27–31 | F в/на (Ac/Pr), о (Pr), из/с/от/у/до/без (G), к (D), с (I) y formas alomorfas; no equivalencia 1:1 con español
+Conjunciones/partículas | L04,09 | L25,28,31–32 | F и, а, но, или, не, даже, не только... но и... en modelos
+Causa, finalidad, tiempo, contraste | L15,25 | L28,31–32 | F потому что, поэтому, когда, infinitivo de finalidad, чтобы acotado, а/но
+Subordinación elemental | L25,31 | L32 | F что, interrogativas indirectas simples, cuando/causa; C otros usos de чтобы
+Relativas | L32 | EF acotado | F который en nominativo/acusativo inanimado guiado, reconocer otros; A paradigma completo
+Discurso referido | L32 | EF acotado | F dijo que/preguntó dónde/cuándo y variantes enseñadas; A estilo complejo
+Orden de palabras | L04,08,09 | L13,17,32 | F orden neutro, foco básico y existencia local; aceptar variantes naturales
+Interacción escrita y oral | L01 | L04, todos los módulos | F fórmulas de reparación, mensajes, diálogos, iniciativa y respuesta; A contextos no familiares
+
+Función de las matrices: comprobar que cada contenido solicitado tiene ubicación,
+objetivo y posible evidencia; no afirmar que todos los fenómenos del ruso están
+cubiertos exhaustivamente por A1. Cuando un contenido se amplíe, actualizar la
+matriz y su referencia canónica, no duplicar explicaciones incompatibles.
+
+==============================================================================
+G. MATRIZ DE COMPETENCIAS COMUNICATIVAS POR LECCIÓN
+==============================================================================
+
+Todas las filas corresponden a objetivos de la ficha y las destrezas que se
+trabajan. Una destreza trabajada en práctica guiada no implica dominio autónomo.
+CE/CO/EE/EO/IE/IO: véase A. La mediación es elemental y no una prueba adicional
+obligatoria: transmitir un dato de un cartel, horario o texto breve en español
+si se solicita, sin convertir toda la enseñanza en traducción.
+Lección | Evidencia comunicativa | Destrezas
+
+L01 | Reconocer un saludo y responder; leer 5 palabras útiles con apoyo sonoro; pedir repetición mediante una fórmula. | CE: carteles; CO: saludo; EE: copiar; EO/IO: respuesta breve; IE: nombre.
+
+L02 | Comprender y decir un número del 0 al 10; pedir una repetición más lenta; identificar 4 palabras oídas. | CO: discriminación; CE: lectura acentuada; EE: dictado; EO: numerar; IO: pedir ayuda.
+
+L03 | Pedir cómo se escribe o pronuncia una palabra y reconocer pares sencillos en un dictado. | CO/EO: contrastes; CE/EE: lectura y dictado; IO: aclaración.
+
+L04 | Sostener un diálogo de 6 turnos con saludo, nombre, pregunta, aclaración y despedida. | CO/CE: diálogo; EO/IO: presentación; EE/IE: mensaje de 2–3 frases.
+
+L05 | Identificar 6 personas/objetos y decir qué profesión tiene alguien. | CE/CO: identificación; EE/EO: descripción; IO: pregunta-respuesta.
+
+L06 | Identificar varios objetos y personas en una escena y responder quiénes son. | CE/CO: grupos; EE/EO: plural; IO: identificación.
+
+L07 | Describir una persona y un objeto con 5 atributos y comprender una descripción breve. | CE/CO: descripción; EE/EO: producción; IO: pregunta con какой.
+
+L08 | Preguntar y responder de quién son 4 objetos y describir una familia. | CE/CO: relaciones; EE/IE: descripción; EO/IO: intercambio.
+
+L09 | Describir 5 actividades habituales y preguntar qué hace otra persona. | CO/CE: rutina; EE/EO: describir; IO: preguntar.
+
+L10 | Entrevistar a alguien sobre estudios y hábitos con 5 preguntas y respuestas. | CO/CE: entrevista; EE/EO: rutina; IO/IE: preguntas.
+
+L11 | Expresar qué compra, lee, escucha y utiliza una persona en 5 frases. | CE/CO: objetos de acciones; EE/EO: frases; IO: intercambio de gustos simples.
+
+L12 | Decir a quién ve, conoce o espera y comprender un intercambio sobre personas. | CO/CE: identificar persona; EE/EO: objetos animados; IO: encuentro.
+
+L13 | Indicar dónde vive, trabaja o estudia una persona y ubicar 5 lugares. | CE: plano; CO: localización; EE/EO: dirección estática; IO: preguntar.
+
+L14 | Decir de qué habla, piensa o lee alguien y describir 4 lugares. | CE/CO: temas; EE/EO: descripción; IO: conversación breve.
+
+L15 | Decir cómo va al trabajo habitualmente y adónde va ahora; preguntar por destino. | CE: trayecto; CO: viaje; EE/EO: desplazamiento; IO: preguntar adónde.
+
+L16 | Interpretar 5 horarios y concertar una hora en 4 turnos. | CE/CO: horarios; EE: agenda; EO/IO: cita; IE: mensaje.
+
+L17 | Explicar qué tiene, qué no tiene y de quién es un objeto en 6 frases. | CE/CO: disponibilidad; EE/EO: posesión; IO: consultar.
+
+L18 | Leer precios, pedir cantidades y preparar una lista con 6 productos. | CE: lista/precio; CO: números; EE: lista; EO/IO: compra.
+
+L19 | Explicar de dónde viene alguien, de dónde es y hasta dónde va en 5 intercambios. | CE: plano; CO: procedencia; EE/EO: ruta; IO: preguntas.
+
+L20 | Contar en 7 frases qué hizo ayer y comprender un relato breve. | CE/CO: relato; EE/EO: narración; IO: entrevista.
+
+L21 | Indicar a quién llama, escribe, da o ayuda una persona y formular 5 preguntas. | CE/CO: destinatario; EE/EO: acción; IO: mensaje o llamada.
+
+L22 | Decir edad, gustos, capacidades, obligaciones y pedir permiso en 6 turnos. | CO/CE: edad/gustos; EE/EO: necesidades; IO: pedir permiso.
+
+L23 | Explicar con quién se encuentra y qué actividades practica en 5 frases. | CE/CO: aficiones; EE/EO: descripción; IO: conversación.
+
+L24 | Describir una ocupación actual/pasada y explicar cómo y con quién realiza una actividad. | CE/CO: descripción de trabajo; EE/EO: síntesis; IO: entrevista.
+
+L25 | Contar qué hacía y qué hizo en 6 frases con claves contextuales. | CE/CO: relatos; EE/EO: contraste; IO: pregunta por resultado.
+
+L26 | Explicar 6 planes próximos y acordar una actividad. | CO/CE: planes; EE/IE: agenda; EO/IO: acordar actividad.
+
+L27 | Contar de dónde salió, adónde llegó y adónde irá una persona. | CE: itinerario; CO: relato; EE/EO: viaje; IO: preguntar ruta.
+
+L28 | Solicitar ayuda y seguir 5 instrucciones; iniciar una invitación y responder. | CO: instrucciones; CE: aviso; EO/IO: petición; EE/IE: invitación.
+
+L29 | Concertar cita con fecha/hora y describir el clima en 4 frases. | CE/CO: calendario/pronóstico; EE/IE: cita; EO/IO: acordar.
+
+L30 | Comprar 3 productos y pedir comida, preguntar precio y responder a una aclaración. | CE: menú; CO: pedido; EE: lista; EO/IO: compra; IE: encargo.
+
+L31 | Pedir alojamiento, explicar una necesidad médica elemental y obtener información en un servicio. | CE: avisos/formulario; CO: indicación; EE/IE: reserva; EO/IO: solicitar.
+
+L32 | Producir relato de 7–10 frases, resumir un texto breve y mantener una conversación de 8–10 turnos. | CE/CO: texto/relato; EE/IE: mensaje y narración; EO/IO: interacción; mediación elemental.
+
+Mapa de ámbitos y tareas de transferencia:
+Aula y aprendizaje L01–04,28,31; datos personales y amigos L04–08,22,32;
+familia L05–08,17,21; trabajo/estudios L09–10,13,16,24; rutina y ocio L09–12,16,23;
+ciudad/transporte L13–15,19,27; cantidades y comercio L18,30; biografía y pasado
+L20,25,32; necesidades/gustos L22–23; planes L26–29; restaurantes L30; salud,
+alojamiento, correo, banco, biblioteca y otros servicios L31; mensajes y citas
+L04,08,16,26,28–32. Saludos, despedidas, disculpas, agradecimientos, permiso,
+solicitud, invitación, acuerdo/desacuerdo, rechazo y aclaración aparecen con
+contextos sociales apropiados. La competencia sociolingüística se evalúa dentro
+de tareas, sin generalizaciones culturales rígidas.
+
+==============================================================================
+H. PLAN LÉXICO ACUMULATIVO Y DICCIONARIO MAESTRO
+==============================================================================
+
+H1. Objetivo aproximado: 780 unidades fundamentales de referencia, no 780
+cadenas ni formas flexionadas, ni un mínimo obligatorio universal. La orden de
+2014 dice hasta 780 [S2]; el portal RUDN usa 760 [S9]. El libro de Andryushina y
+Kozlova identificado en el catálogo editorial [S8] es referencia de selección;
+se ha consultado su ficha bibliográfica, no su inventario completo. Pendiente:
+contrastar una edición autorizada, entrada por entrada, antes de cerrar el léxico.
+Los números de este documento son planificación de nuevas unidades, no un listado
+verificado. No forzar el número si las fuentes y necesidades lo desaconsejan.
+H2. Reparto inicial: 600 productivas y 180 receptivas como objetivo interno
+orientativo (no oficial); complementarias y anticipos fuera de ese total. Una
+unidad puede pasar de receptiva a productiva sin volver a contar como nueva.
+No se exige memorizar en bloque todo el diccionario. Las formas flexionadas,
+variantes ortográficas admitidas, acentos auxiliares y transliteraciones no cuentan
+como nuevas unidades. Las expresiones fijas cuentan como unidad si su uso es
+propio y se decide expresamente; evitar duplicarlas como lemas separados. Una
+pareja aspectual consta de dos lemas vinculados, salvo convención del mínimo de
+referencia: conservar ambos recuentos si hay discrepancia. Polisemia: un lema
+con sentidos diferenciados; homónimos con identidades distintas cuando proceda.
+Nombres personales/propios meramente ilustrativos, letras aisladas y números
+como grafías no consumen cuota de léxico salvo decisión justificada; las palabras
+numerales y fórmulas realmente enseñadas sí pueden computarse.
+
+Lección | nuevas | acumuladas | dominio temático (provisional)
+
+L01 |  20 |  20 | Alfabeto, nombres, objetos transparentes, saludos, sí/no
+
+L02 |  20 |  40 | Números 0–10, bebidas, palabras de aula y objetos
+
+L03 |  20 |  60 | Objetos, alimentos y pares fonéticos
+
+L04 |  20 |  80 | Presentación, países muy frecuentes como nombres, cortesía y aula
+
+   Subtotal M01: 80; total acumulado: 80
+
+L05 |  23 | 103 | Familia, profesiones, objetos, categorías
+
+L06 |  22 | 125 | Familia ampliada, objetos de casa y aula
+
+L07 |  23 | 148 | Colores, tamaño, cualidades, descripción física y vivienda
+
+L08 |  22 | 170 | Pertenencias, familia, idiomas, nacionalidades
+
+   Subtotal M02: 90; total acumulado: 170
+
+L09 |  25 | 195 | Actividades, trabajo, idiomas, frecuencia
+
+L10 |  25 | 220 | Estudios, ocio, hábitos, frecuencia, comunicación
+
+L11 |  25 | 245 | Comida, lectura, música, compras, objetos
+
+L12 |  25 | 270 | Personas, animales, relaciones, verbos de percepción y espera
+
+   Subtotal M03: 100; total acumulado: 270
+
+L13 |  25 | 295 | Vivienda, ciudad, lugares de estudio y trabajo
+
+L14 |  25 | 320 | Medios, idiomas, ciudad, familia y temas de conversación
+
+L15 |  25 | 345 | Transporte, edificios, orientación, actividades de desplazamiento
+
+L16 |  25 | 370 | Hora, minuto, semana, días, agenda y adverbios
+
+   Subtotal M04: 100; total acumulado: 370
+
+L17 |  27 | 397 | Pertenencias, familia, objetos, disponibilidad
+
+L18 |  28 | 425 | Alimentos, recipientes, cantidades, precios, números y ordinales
+
+L19 |  27 | 452 | Países, ciudades, viajes, servicios, origen
+
+L20 |  28 | 480 | Actividades pasadas, biografía inicial, ayer, semana pasada
+
+   Subtotal M05: 110; total acumulado: 480
+
+L21 |  25 | 505 | Regalos, comunicación, personas, ayuda
+
+L22 |  25 | 530 | Edad, necesidades, capacidades, gustos, salud elemental
+
+L23 |  25 | 555 | Deportes, música, ocio, amigos, actividades
+
+L24 |  25 | 580 | Profesiones, herramientas, actividades, ocupaciones
+
+   Subtotal M06: 100; total acumulado: 580
+
+L25 |  25 | 605 | Acciones, resultados, tiempo, conectores
+
+L26 |  25 | 630 | Planes, ocio, estudio, próximos días y actividades
+
+L27 |  25 | 655 | Viajes, billetes, llegada, trayecto y transporte
+
+L28 |  25 | 680 | Indicaciones, ayuda, aula, invitaciones, servicios
+
+   Subtotal M07: 100; total acumulado: 680
+
+L29 |  25 | 705 | Meses, estaciones, clima, citas y calendario
+
+L30 |  25 | 730 | Alimentación, comercio, restaurante, ropa básica, dinero
+
+L31 |  25 | 755 | Salud, alojamiento, servicios, señales, ayuda y biblioteca
+
+L32 |  25 | 780 | Biografía, ocio, aprendizaje, conectores y repertorio de consolidación
+
+   Subtotal M08: 100; total acumulado: 780
+
+H3. Campos académicos mínimos por entrada (propuesta conceptual, NO campos JSON):
+- Identidad léxica estable, lema ruso, grafía normativa, grafía acentuada, ё cuando
+  corresponda; variantes normativas explícitas, no normalización indiscriminada.
+- Categoría, sentido(s), traducción contextual española, registro, frecuencia o
+  pertenencia a mínimo si verificable; relación con homónimos y palabras afines.
+- Género, número inherente, animacidad, indeclinabilidad, clase de flexión;
+  formas pertinentes con acento, excepciones y referencias a paradigmas.
+- Verbo: aspecto, pareja(s) si pertinente, conjugación y formas irregulares,
+  reflexividad, transitividad, régimen, restricciones y ejemplos de uso.
+- Expresión: componentes, significado funcional, contexto, registro, forma fija
+  o variable, ejemplos, eventual desglose y lección de análisis.
+- Pronunciación: audio y procedencia/licencia cuando exista; AFI o explicación
+  articulatoria según pertinencia, sin afirmar validación nativa inexistente.
+- Ejemplos originales contrastados; traducciones naturales y variantes aceptadas.
+- Primera lección de exposición, primera de exigencia, categoría productiva/
+  receptiva/complementaria/anticipo, objetivos, repaso, estado editorial.
+- Fuente/edición/entrada/página/fecha/afirmación respaldada; discrepancias y revisión.
+H4. Procedimiento de incorporación y control:
+1. Obtener la edición elegida del mínimo de referencia; registrar edición exacta,
+   condiciones de acceso y procedencia. No copiar un diccionario completo protegido.
+2. Inventariar candidatos por situaciones y objetivos del módulo. Comprobar cada
+   lema/expresión en diccionarios adecuados y régimen en gramática/uso contrastado.
+3. Buscar coincidencia por lema normalizado, categoría y sentido; revisar manualmente
+   homónimos, ё/е y parejas aspectuales. No unir por mera semejanza textual.
+4. Asignar primera aparición y exigencia según conocimientos previos; cruzar con
+   lista de fórmulas. Las palabras de textos no enseñadas pueden ir glosadas si
+   no son el objetivo; no exigirlas sin apoyo. Controlar asimismo distractores.
+5. Registrar revisión y fuente; publicar solo tras validar forma, traducción,
+   acento y uso. Exportar lista acumulativa por lección/módulo y registro de cambios.
+6. Auditar recuentos de unidades nuevas, promociones de receptivo a productivo,
+   repetidas, complementarias y no verificadas; revisar cobertura temática real.
+7. Para tests: únicamente léxico fundamental de lecciones previas/locales,
+   excepto material glosado para tareas de comprensión o preguntas de inferencia
+   expresamente diseñadas; ningún distractor exige conocer una palabra inédita.
+8. Reconciliar con el mínimo de referencia, justificar inclusiones/omisiones y
+   conservar lista de pendientes. No declarar el inventario cerrado por el mero
+   hecho de alcanzar la cifra 780. El control de frecuencia/corpus se utilizará
+   solo si se consultó efectivamente la fuente y se documentó su alcance.
+
+H5. Inventario de fórmulas tempranas (ejemplos de alcance, pendientes de auditoría
+lexicográfica de las lecciones): Привет; Здравствуйте; Спасибо; Пожалуйста;
+До свидания; Я не понимаю; Повторите, пожалуйста; Медленнее, пожалуйста;
+Что это значит?; Как сказать по-русски?; Как это пишется?; Меня зовут...;
+Как вас зовут? Se distribuyen L01–04 y se reanalizan en L12/L28 cuando corresponda.
+No todas se exigen espontáneamente en L01; se enseñan progresivamente en contexto.
+
+==============================================================================
+I. PLAN DE FONÉTICA, PRONUNCIACIÓN Y ESCRITURA
+==============================================================================
+
+Base: descripción fonética S4 (no prescribe una única realización exacta de
+cada fonema) y alcance РКИ S3 §2.1. La pronunciación se integra transversalmente.
+M01: reconocimiento de 33 letras impresas y variantes manuscritas; escritura
+legible, sílaba, acento, vocales reducidas, dureza/blandura, sonoridad, Й, Ь/Ъ,
+vocales iotadas, grupos consonánticos, entonación inicial.
+M02: acento en lemas y plurales, diferencias entre terminación escrita y sonora,
+formas de grupos nominales, ritmo de descripción e interrogación.
+M03: acento verbal, alternancia de raíz, terminaciones y -тся/-ться, grupos
+verbo+complemento; preguntas/respuestas breves.
+M04: preposiciones unidas prosódicamente, ritmo de topónimos y números, horarios,
+contraste de preguntas где/куда; instrucciones de ruta.
+M05: movilidad del acento, genitivos y cantidades, enlaces из/с/от, narración;
+reconocer que no toda vocal gráfica se pronuncia como en español.
+M06: acento y concordancia de formas, entonación de necesidad/gusto y contraste;
+pronunciación de frases con varios complementos.
+M07: acento de pares aspectuales, prefijos, futuro, imperativo, ruego y orden;
+pausas, tono y cortesía sin convertir una pauta en universal.
+M08: fechas, precios, información de servicios, diálogo y monólogo; evaluación de
+inteligibilidad, no imitación obligatoria del hablante nativo.
+
+I2. Contenidos fonéticos de referencia: vocales (incluido contraste [i]/[ɨ]),
+consonantes palatalizadas/no palatalizadas, В/Б, Ш/Щ, Ж/З, Ч/Ц, /x/, vibrantes,
+ensordecimiento y asimilación, reducción átona y acento móvil. Separar sonidos,
+letras y transliteración. Introducir IK-1 (enunciado completo), IK-2 (pregunta
+parcial y algunos ruegos), IK-3 (pregunta general), IK-4 (contraste interrogativo)
+e IK-5 (valoración) como modelos pedagógicos, no única melodía válida; practicar
+L04, L08, L16, L22, L28, L32. La terminología y ejemplos deberán contrastarse
+con recursos fonéticos específicos antes de redactar cada capítulo.
+I3. Ortografía: escritura cirílica, mayúsculas de nombres/inicio de frase, е/ё,
+Ь/Ъ, vocales tras sibilantes, siete letras en terminaciones pertinentes, excepciones
+con ц y préstamos, ortografía de formas verbales, palabras separadas y signos de
+puntuación. S6 respalda parcialmente reglas de vocales tras sibilantes; otras
+reglas y excepciones deben consultarse en fuentes normativas al generar teoría.
+No enseñar como regla fonética una restricción puramente gráfica.
+I4. Progresión de audio: L01 palabras y saludos; L02–03 pares contrastivos y
+palabras; L04 intercambios; M02 frases; M03–04 diálogos de 4–6 turnos; M05–06
+textos de 60–100 palabras y diálogos de 6–10 turnos; M07–08 mensajes y monólogos
+hasta 120–150 palabras, diálogos de hasta 12 turnos si la dificultad es adecuada.
+Son longitudes propuestas de entrenamiento inspiradas en S3, no exigencias MCER.
+En práctica: velocidad natural clara y reducida opcional, repetición ilimitada,
+transcripción oculta hasta responder. En evaluación: estímulo fijado por versión,
+2 escuchas donde se indique; sin solución visible. Evitar ruido artificial o
+velocidad que mida otra competencia. Si falta audio, marcar CO no evaluada.
+I5. Evaluación de pronunciación: discriminación auditiva, lectura y producción
+con rúbrica de inteligibilidad, acento y contraste objetivo. No inferir calidad
+oral solo a partir de una transcripción ni de reconocimiento de voz. Grabación
+opcional, consentimiento, archivo local por defecto, revisión según M. No afirmar
+que un TTS es un hablante nativo validado. La revisión de audio del banco es un
+requisito académico previo a su publicación.
+
+==============================================================================
+J. PLAN DE EJERCICIOS Y REPASO ACUMULATIVO
+==============================================================================
+
+J1. Se mantienen tres pestañas académicas: TEORÍA / EJERCICIOS / TEST. Cada
+capítulo incluye objetivos, índice, explicaciones desde cero, tablas editables,
+ejemplos, contrastes con español, excepciones, vocabulario, situaciones, errores
+frecuentes, resumen y fuentes. La extensión responde a la necesidad del tema.
+J2. Banco ampliable, no carga obligatoria: como referencia 80–150 actividades en
+fonética; 60–120 en comunicación inicial; 100–180 nominales; 100–200 casos;
+120–200 sistema verbal; 80–150 integración. Una actividad puede tener varios
+ítems o una tarea larga; contar actividad e ítem por separado. Estas cifras no
+son mínimos ni máximos, ni suponen que ya se han generado miles de ejercicios.
+J3. Sesión ordinaria sugerida: 15–25 ítems breves equivalentes o 1–3 tareas
+comunicativas, 20–35 minutos; adaptar si dictado, texto largo o producción oral.
+Distribución orientativa por tiempo/ítems según modalidad: 60% actual, 30% repaso,
+10% errores. En L01 o sin errores previos, redistribuir explícitamente al contenido
+actual/repaso; no inventar historial. La práctica voluntaria puede ampliarse.
+J4. Progresión: reconocer → recuperar → transformar → aplicar en contexto → producir.
+No repetir idénticas frases cambiando solo una palabra. Intercalar dificultad y
+modalidad: selección, relación, clasificación, hueco, orden de tokens, dictado,
+transformación, conjugación/declinación, traducción ES↔RU, corrección, lectura,
+escucha, mensajes, diálogos, monólogos y producción abierta. Separar práctica y
+banco de test, evitar pistas involuntarias y respuestas visibles antes de entrega.
+J5. Repaso: recuperación al final de sesión, a 1, 3, 7, 14 y 30 días como punto de
+partida adaptable; no calendario obligatorio, ni algoritmo técnico impuesto.
+Cada unidad identifica objetivo, error real, última recuperación y necesidad de
+repaso. Repetir de otra forma tras un error, volver a contexto, no castigar por
+falta de historial. M01 repasa grafías y fórmulas; M02 nominales; M03 verbos y
+acusativo; M04 lugares/movimiento/hora; M05 posesión/cantidad/pasado; M06 casos;
+M07 tiempo/aspecto; M08 integración. Ejercicios mixtos combinan solo objetivos ya
+enseñados y contemplan la competencia y dificultad.
+J6. Criterios de calidad de cada ítem: objetivo, tipo, enunciado, contexto,
+prerrequisito, dificultad, competencia, estímulo, respuesta, variantes válidas,
+explicación, fuente teórica, puntuación y normalización por objetivo. Si existen
+varias soluciones válidas, aceptar o acotar. No confundir error de ortografía con
+gramática, ni penalizar orden natural distinto. Texto libre desconocido pendiente
+de revisión; no aprobar por distancia de edición. Separar preguntas, opciones,
+respuestas, pistas y soluciones. No presentar tareas complejas como soportadas
+si el motor aún no las implementa.
+J7. Criterio de avance orientativo: terminar núcleo de teoría, realizar al menos
+una práctica por objetivo y una sesión de transferencia, test de lección, revisar
+fallos relevantes. No exigir completar banco entero. Una nota alta no certifica
+dominio oral sin evidencia. Se puede consultar otra lección; el estado de dominio
+es distinto del acceso. Umbrales de test/módulo propuestos en L.
+
+==============================================================================
+K. PLAN DE ANEXOS ACADÉMICOS TRANSVERSALES
+==============================================================================
+
+Ocho anexos conceptuales, construidos incrementalmente. Cada entrada enlaza a
+su fuente canónica (lección, apartado, revisión y estado), permite búsqueda y
+exportación independiente; no crear una segunda versión contradictoria. Distinguir
+contenido ya enseñado, ampliación y anticipo. No se redactan aquí íntegramente.
+K01 Alfabeto, fonética y pronunciación: 33 letras, variantes manuscritas, sonido,
+    acento/reducción, dureza/blandura, sonoridad, grupos, ortografía, entonación,
+    ejemplos y audio. Inicia L01, se amplía L02–04 y cada lección.
+K02 Atlas de seis casos: funciones, preguntas orientativas no diagnósticas únicas,
+    preposiciones, paradigmas nominales y adjetivales, pronombres, animacidad,
+    excepciones frecuentes, tablas comparativas, ejemplos y errores. L05–24;
+    reutilizar microformas L12/L16 sin duplicar; síntesis L24.
+K03 Gramática verbal y tablas: infinitivo, aspecto, conjugación, irregularidad,
+    presente/pasado/futuro, imperativo, reflexivos y movimiento; régimen y pareja
+    aspectual validada, acentos y notas. L09–10,15,20–28,32.
+K04 Preposiciones y régimen: significado, casos, verbos, restricciones, pares
+    espaciales, ejemplos por contexto y contrastes con español. L11–24,27–31.
+K05 Diccionario acumulativo A1: esquema conceptual H, búsqueda ES/RU, formas,
+    acentos, registros, variantes, etiquetas por lección, fuentes, estado.
+K06 Errores de hispanohablantes: hipótesis de dificultad vs error observado,
+    contraejemplos, explicación y enlace al objetivo, refuerzo; no atribuir
+    fallos al alumno sin evidencia. L01–32; historial personal separado.
+K07 Numerales, cantidades, horas y fechas: cardinales, ordinales, números
+    compuestos, unidades, precios, edad, calendario; uso contextual y excepción
+    11–14, límites de reglas. L02/16/18/22/29/30.
+K08 Expresiones y fórmulas: registro, traducción, contexto, audio, función,
+    variantes y lección de análisis; saludos, aprendizaje, petición, interacción,
+    compras, transporte y servicios. L01–04/28–32 y transversal.
+Exportación: título, jerarquía, tablas y Unicode/cirílico editables en Word,
+PDF legible, versiones y referencias; no ocultar recursos no soportados; separar
+soluciones de enunciados cuando corresponda. Diseño concretará mecanismos.
+
+==============================================================================
+L. TESTS DE LECCIÓN Y EXÁMENES DE MÓDULO
+==============================================================================
+
+L1. Test de lección: un modelo principal por cada ficha D y modelos alternativos
+posteriores. Orientación 20–35 ítems objetivos equivalentes (no necesariamente
+un número fijo de preguntas), con 1–2 tareas abiertas según los objetivos y
+modalidades pertinentes. En alfabeto el muestreo debe cubrir las 33 grafías en
+conjunto, aunque haya varios ítems por pregunta. Duración orientativa 25–45 min,
+ajustar según tarea. La matriz por ficha es obligatoria; si hay objetivo oral,
+incluir evidencia real oral/escucha o declararlo pendiente. Banco de práctica y
+examen independiente; versiones paralelas con misma cobertura y dificultad.
+Distribución orientativa: 70% objetivos de lección y 30% prerrequisitos aplicados;
+L01 100% actual. Calificación normalizada 0–100, propuesto 80% como criterio de
+recomendación de consolidación y refuerzo de objetivos no superados; no bloqueo
+forzoso de consulta. No se evalúan complementos no aprobados ni anticipos.
+L2. Examen acumulativo de módulo: 60% módulo actual y 40% anteriores (M01 100%
+actual), adaptado a la competencia, no cantidad de preguntas. Referencia inicial aprobada de 80% global
+con mínimo 65% en destrezas realmente evaluadas cuando sean separables. Resultado
+parcial si falta competencia prevista. No implica certificación final A1.
+Matriz de evidencias propuesta (cada examen se desarrolla y valida posteriormente):
+EM01: grafías 25, ortografía/lectura 20, comprensión oral 20, escritura 15,
+      presentación oral e interacción 20; 35–45 min. 33 letras en muestreo global,
+      dictado, saludos, diálogo de 4–6 turnos. No exigir declinación.
+EM02: gramática 30, vocabulario 15, CE 15, EE 15, CO 10, EO/IO 15; 45–60 min.
+      Texto de 40–70 palabras, descripción familiar y nominativo; pregunta-respuesta.
+EM03: gramática 25, vocabulario 15, CE 15, EE 15, CO 15, EO/IO 15; 50–65 min.
+      Rutina, conjugación, acusativo, entrevista; solo genitivos puente enseñados.
+EM04: gramática 20, vocabulario 15, CE 15, EE 15, CO 20, EO/IO 15; 55–70 min.
+      Horario, ubicación, transporte, plan de ruta y microcantidades de L16.
+EM05: gramática 20, vocabulario 15, CE 15, EE 15, CO 15, EO/IO 20; 60–75 min.
+      Posesión, cantidades, procedencia, relato 7 frases; pasado sin selección
+      aspectual compleja. Textos adaptados de 70–120 palabras, dos escuchas.
+EM06: gramática 20, vocabulario 15, CE 15, EE 15, CO 15, EO/IO 20; 60–80 min.
+      Seis casos y necesidades; lectura breve, intercambio sobre gustos/edad.
+EM07: gramática 15, vocabulario 15, CE 15, EE 15, CO 20, EO/IO 20; 75–90 min.
+      Planes, narración contrastiva, peticiones y viaje; dos escuchas y diálogo.
+EM08: gramática 15, vocabulario 15, CE 15, EE 15, CO 20, EO/IO 20; 90–110 min.
+      Simulacro reducido con 2 ámbitos cotidianos, lectura 150–220 palabras,
+      producción 7–10 frases y conversación; no reutilizar examen final.
+Los tiempos incluyen las partes previstas, son orientativos y requieren piloto.
+Todas las puntuaciones suman 100. Las partes orales pueden realizarse aparte;
+mostrar claramente progreso y estado provisional. Las respuestas abiertas siguen
+la revisión M, con rúbrica adaptada a cada módulo. Ofrecer planes de refuerzo y
+nuevas versiones, no repetir indefinidamente el mismo test memorizado.
+L3. Matriz de test formal: para cada objetivo fundamental asignar al menos una
+evidencia representativa (o un grupo de ítems para objetivos amplios), tipo,
+puntos, nivel de exigencia y referencias; separar objetivos de formación de los
+que se muestrean en el examen final. No es necesario preguntar cada una de las
+780 unidades en una convocatoria; controlar cobertura acumulativa y variantes.
+Tiempo configurable en práctica; en modelo formal conservar tiempo y reglas
+publicadas, con adaptaciones documentadas y sin cambiar soluciones durante intento.
+
+==============================================================================
+M. EVALUACIÓN INTERNA A1 (REFERENCIA INICIAL APROBADA; PILOTOS PENDIENTES)
+==============================================================================
+
+M1. Ponderaciones ratificadas (v1.0 → v1.1): gramática 25→15; vocabulario 15→15;
+comprensión escrita 20→15; expresión escrita 15→15; comprensión oral 15→20;
+expresión/interacción oral 10→20. Total 100 en ambos casos. Se aprueba como referencia inicial la
+alternativa de dirección: 30% conocimiento lingüístico aislado y 70% destrezas,
+40% orales frente al 25% anterior. Motivo: las competencias de uso son el fin del
+A1; la gramática y léxico siguen presentes como criterios de producción. Evitar
+contar dos veces el mismo error en pruebas independientes de manera arbitraria.
+No se impone la distribución de ТЭУ, que agrupa gramática y léxico en una prueba.
+Los centros publican diseños distintos; Sputnik es evaluación interna, no título
+oficial ni certificación de equivalencia. Umbrales iniciales aprobados: global >=80/100
+Y cada competencia >=65% de su propio máximo. No redondear para decidir aprobado;
+mostrar hasta dos decimales si necesario. Sin competencia realmente evaluada o
+respuesta pendiente de revisión: resultado PROVISIONAL, nunca aprobado automático.
+M2. Contraste de modelos: S2 exige producción personal guiada de al menos siete
+frases. S3 especifica orientaciones de textos, dos escuchas, ritmo y producción;
+S7 muestra un modelo típico histórico con pruebas de respuesta objetiva,
+redacción y participación oral; S9 muestra otra distribución institucional;
+S10 informa estructura y tiempos de examen. Estas referencias no son uniformes.
+Se adopta un examen de 195 min de trabajo (con descansos fuera de cómputo y partes
+separables), en lugar de trasladar literalmente un formato. A1: temas conocidos,
+expresiones simples, habla clara y pausas, ayuda permitida solo según tarea.
+
+M3. Tabla de especificaciones del examen final:
+Competencia | Puntos | Tiempo | Tareas y evidencias
+Gramática | 15 | 40 min | 40 ítems objetivos contextualizados, 1 punto bruto cada uno; formas nominales, verbales y sintaxis.
+Vocabulario | 15 | 20 min | 25 ítems objetivos en contexto, 1 bruto cada uno; significados, combinaciones y función comunicativa.
+Comprensión escrita | 15 | 45 min | 25 ítems, 1 bruto cada uno; 5 de avisos/mensajes (3–5 estímulos de 5–35 palabras), 8 de texto adaptado 100–150 palabras, 12 de texto narrativo adaptado 250–300 palabras. Tema, detalles y propósito; léxico no fundamental mínimo y glosado cuando no sea objeto de prueba.
+Expresión escrita | 15 | 40 min | 2 tareas: A mensaje/formulario con 4–5 datos concretos; B texto personal guiado de 7–10 frases (orientación 50–90 palabras), o versión paralela de texto fuente con preguntas de apoyo; cada modelo debe incluir producción personal de 7 frases. Sin exigir redacciones largas de A2.
+Comprensión oral | 20 | 30 min | 20 ítems de 1 bruto; 6 miniintercambios o avisos, 8 de diálogos (4–6 turnos y alguno hasta 12) y 6 de monólogo adaptado 120–150 palabras; dos escuchas de cada audio, ritmo orientativo 120–150 sílabas/min según tipo y claridad; preguntas de tema, intención y detalles. Sin transcripción visible, sin pausas adicionales fuera del procedimiento.
+Expresión e interacción oral | 20 | 20 min | A responder a 4 estímulos breves (4 min); B iniciar 2 situaciones y mantener intercambio con interlocutor (6 min); C monólogo guiado de 7–10 frases con preguntas de seguimiento (10 min, incluye preparación de 3 min). Modelos de práctica incluyen resumir texto breve; una versión final equivalente puede presentar texto como estímulo sin leer en voz alta como sustituto de interacción.
+Total | 100 | 195 min | seis indicadores; no compensar una competencia bajo umbral.
+El tiempo se calcula 40+20+45+40+30+20 = 195. La producción personal escrita y
+monólogo son extensiones objetivo, no motivo automático de cero si el alumno
+cumple parcialmente la función. Cada tarea tiene rúbrica. La evaluación formal
+no permite traductor, solucionario ni diccionario externo como regla interna;
+los datos glosados en la prueba se facilitan a todos. Adaptaciones de accesibilidad
+se documentan sin hacer pasar una competencia por otra. Los modelos reales se
+pilotan antes de fijar duración, cortes y equivalencia; no se han generado aún.
+
+M4. Distribución interna gramática (40 ítems): nominativo/género/número y
+concordancia básica 5; acusativo/animacidad 5; preposicional y dirección 4;
+genitivo/cantidad 6; dativo/instrumental 6; conjugación/reflexivos/régimen 5;
+pasado/aspecto/futuro/movimiento/imperativo 6; negación y sintaxis elemental 3.
+Se permite que un ítem integre dos objetivos, pero se asigna a un objetivo primario
+para no inflar cobertura. Reparto léxico (25): personas y vida cotidiana 6; ciudad,
+transporte y tiempo 5; alimentación/precios/servicios 6; verbos y combinaciones 5;
+fórmulas/registro/conectores 3. Comprensión escrita: de 25 ítems, 5 tema global,
+15 detalles y 5 propósito/inferencia elemental. Comprensión oral: de 20, 5 tema,
+10 detalles y 5 intención. En los ítems objetivos, respuesta correcta 1, incorrecta
+0, blanco 0; sin penalización negativa propuesta. Multiapartados requieren clave
+independiente o rúbrica explícita; no usar parcialidad implícita.
+Fórmula: puntos ponderados = puntos brutos obtenidos / máximo bruto × peso.
+Ejemplo: 32/40 en gramática = 12/15 (80% de la competencia). Umbral bruto de
+gramática 26/40, vocabulario 17/25, CE 17/25, CO 13/20; los mínimos de 17/25 son
+el siguiente entero que alcanza 65%, no redondeo del porcentaje.
+
+M5. Rúbrica escrita cuantificada: 30 puntos brutos → 15 ponderados (divide por 2).
+Tarea A, 10 brutos: contenido/datos requeridos 4, claridad y adecuación 2,
+formas gramaticales 2, léxico/ortografía 2. Cada dato de los cuatro criterios
+explícitos (agrupar 4 datos en enunciado) vale 1; si hay quinto dato, asignar
+criterios de forma inequívoca antes de publicar. Para criterios de 2 puntos:
+2 cumple y es comprensible; 1 parcial o errores que no bloquean; 0 no evidencia.
+Tarea B, 20 brutos: cumplimiento y desarrollo 0–6, gramática 0–4, vocabulario
+0–4, coherencia/conectores 0–3, ortografía/puntuación 0–3. Para 6: 6 responde a
+los seis aspectos del enunciado (1 cada uno), 3–5 parcial, 1–2 mínimo, 0 ausente.
+El texto personal se propone de 7–10 frases, no se resta automáticamente por
+cada frase de menos; evaluar desarrollo y evitar puntuar longitud dos veces.
+Para 4: 4 repertorio y estructuras suficientes, errores menores; 3 mensaje claro
+con algunos errores; 2 limitaciones frecuentes pero comprensible; 1 comprensión
+muy difícil, fragmentos; 0 sin evidencia. Para 3: 3 organización/ortografía
+adecuada al A1; 2 errores o enlaces simples que no bloquean; 1 numerosos errores
+que dificultan; 0 no evaluable por ausencia de evidencia de ese criterio.
+No valorar ortografía dos veces si ya fue atribuida al mismo criterio; aceptar
+variantes válidas y puntuación razonada. Mínimo 20/30 (66,67%; 19/30 no alcanza 65).
+
+M6. Rúbrica oral cuantificada: 40 puntos brutos → 20 ponderados (divide por 2).
+A respuestas a 4 estímulos: 8 brutos, 0–2 cada una: 2 responde a la intención con
+mensaje inteligible; 1 parcialmente pertinente/inteligible; 0 sin respuesta
+pertinente. B interacción: 16 brutos (4 criterios × 4): iniciativa y función;
+respuesta/turnos y reparación; adecuación de formas/léxico; inteligibilidad y
+registro. C monólogo: 16 brutos (4 criterios × 4): cumplimiento y contenido;
+coherencia temporal y continuidad; gramática y léxico; inteligibilidad, ritmo y
+acento. En criterios 0–4: 4 logra función A1 con errores menores; 3 logra en lo
+principal, con pausas/ayuda prevista; 2 logro parcial y esfuerzo del interlocutor;
+1 fragmentos aislados con bloqueo frecuente; 0 no aporta evidencia del criterio.
+No exigir acento nativo; evaluar que se comprende el mensaje y las diferencias
+fonéticas enseñadas cuando sean pertinentes. El interlocutor puede repetir una
+vez a petición y hablar claro; registrar ayudas y evitar completar la respuesta.
+No confundir lectura en voz alta, respuesta pregrabada o transcripción con
+interacción real. Umbral oral 26/40. Si falta grabación/interlocución, NO asignar
+0 automático por falta técnica: estado pendiente/no evaluado. Si el alumno omite
+una tarea en una prueba efectivamente administrada, se aplica rúbrica de ausencia
+de respuesta (distinto de fallo técnico). Casos de interrupción documentados.
+M7. Revisión externa: exportar solo ID de intento, versión de preguntas, consigna,
+respuesta literal y contexto, rúbrica, audio con permiso, ayudas y estado; no
+incluir información personal innecesaria. Revisor competente en РКИ verifica
+contenido y justifica puntos por criterio; evaluación oral por interlocutor
+capaz de ruso y rúbrica común, con grabación opcional. Si solo se dispone de IA,
+puede ofrecer revisión formativa o lingüística provisional basada en evidencias
+reales, no simular competencia oral ni certificación externa. Audio original
+necesario para pronunciación/ritmo; transcripción solo para aspectos textuales.
+Propuesta de resolución: segunda revisión en casos fronterizos o discrepancia
+>=10 puntos porcentuales en una competencia; registrar ambas y resolución
+razonada. Importar o registrar revisión solo asociada al intento/revisión exacta;
+previsualizar, confirmar, conservar trazabilidad y no sustituir notas históricas
+sin registro. Una variante propuesta no modifica automáticamente el banco.
+M8. Decisiones de progreso: aprobar si global y mínimos cumplidos, sin pendientes;
+si suspenso, generar refuerzo por objetivo y nueva versión equivalente. Encargo
+004 ratifica contemplar recuperación de competencias deficitarias conservando
+las notas restantes si siguen siendo válidas y comparables; examen completo
+si se pierde comparabilidad. Política definitiva pendiente de Planteamiento
+antes de publicar los exámenes de nivel. No declarar nivel superado por completar un cuestionario escrito.
+No hay acreditación oficial. Guardar evidencia, fecha, revisión y resultado
+provisional/final. Validar dificultad y comparabilidad mediante pilotos; los
+umbrales 80/65 y pesos iniciales aprobados no son normas oficiales ni datos empíricos.
+
+==============================================================================
+N. DELIMITACIÓN A1/A2 Y NIVELES POSTERIORES
+==============================================================================
+
+A1 Sputnik: repertorio frecuente, situaciones concretas, mensajes y textos
+adaptados, interacciones breves y predecibles, posibilidad de repetición y ayuda.
+Fonética inteligible, gramática y léxico suficientes para estas funciones.
+No confundir un curso profundo con un curso que exige competencia superior.
+Área | Núcleo A1 | A2+ (ubicación exacta posterior pendiente)
+Casos | seis casos, funciones frecuentes, paradigmas enseñados | regímenes secundarios, excepciones raras, negación del objeto más general
+Adjetivos | concordancia, flexión y cortos frecuentes | comparación sistemática, cortos amplios, predicación matizada
+Pronombres | personales, posesivos, demostrativos, interrogativos y negativos seleccionados | indefinidos, negativos con preposición y usos avanzados
+Numerales | cardinales y ordinales funcionales, cantidad/hora/fecha | declinaciones complejas, colectivos y cuantificación avanzada
+Verbos | modelos frecuentes, tiempos, aspecto básico, régimen | selección aspectual fina y amplia, construcciones verbales más complejas
+Movimiento | 4 verbos sin prefijos y по-/при- seleccionados | sistema amplio de prefijos y usos figurados
+Imperativo/modalidad | peticiones e instrucciones frecuentes | matices aspectuales y pragmáticos avanzados
+Sintaxis | coordinación, causa/finalidad/tiempo, relativa y discurso referido limitados | subordinación compleja, relativas en todos los casos, estilo indirecto amplio
+Participios/деепричастия | no exigibles, reconocimiento incidental explicado | desarrollo sistemático según nivel posterior
+Léxico/comunicación | ~780 referencia, temas cotidianos, mensajes y conversación elemental | ampliación de ámbitos y autonomía; lectura/producción más extensa
+La orden S2 diferencia A2 con objetivos ampliados y referencia hasta 1300 unidades
+(no se adopta aún como cuota Sputnik). Los rasgos marcados A2+ pueden pertenecer
+a A2, B1 o niveles posteriores: se decidirán en su propio currículo. Se permiten
+anticipos, pero no se incluirán como condición de aprobado A1. Cualquier incremento
+relevante del núcleo debe justificarse y aprobarse, no introducirse por conveniencia.
+
+==============================================================================
+O. FUENTES CONSULTADAS, TRAZABILIDAD Y LIMITACIONES
+==============================================================================
+
+Fecha de consulta efectiva de las referencias siguientes: 15/12/2026.
+Los códigos S se utilizan en las fichas y matrices. No representan certificación
+académica, ni acceso a materiales internos no disponibles. Las formulaciones,
+secuencias, horas, objetivos medibles y rúbricas Sputnik son originales.
+S1. Consejo de Europa, CEFR Descriptors Search y CEFR Companion Volume (2020),
+    páginas públicas del portal consultadas; escalas A1 de comprensión del
+    interlocutor, interacción y descriptores de producción/mediación disponibles.
+    https://www.coe.int/en/web/common-european-framework-reference-languages/cefr-descriptors-search
+    https://www.coe.int/en/web/common-european-framework-reference-languages/cefr-descriptors
+    Respalda el enfoque comunicativo, la adaptación al A1 y las destrezas.
+    No se ha revisado íntegramente todo el volumen de 2020 en esta consulta.
+S2. Ministerio de Educación y Ciencia de la Federación de Rusia, orden №255,
+    01/04/2014, registrada 17/06/2014 nº32701, anexo §2 (ТЭУ/A1), §4 (ТБУ/A2).
+    https://minjust.consultant.ru/documents/10308
+    https://minjust.consultant.ru/files/10308
+    Consulta de la copia de publicación oficial, páginas PDF 1–3: identificación,
+    apartados 2.1–2.5 y 780 unidades. Contraste del texto y §4 en copia de Garant:
+    https://www.garant.ru/products/ipo/prime/doc/70579090/
+    Respalda alcance general de A1, producción escrita de siete frases y referencia
+    léxica, contraste A2. Se ha resuelto la falta anterior de acceso a la copia
+    primaria de 2014. No constituye informe jurídico de vigencia de toda normativa.
+S3. УРЯ!, Уровень А1. Элементарный уровень РКИ, apartados 1.1 (situaciones),
+    1.2 (destrezas), 2.1 (fonética), 2.2 (morfología), 2.3 (sintaxis), 2.4 (léxico).
+    https://www.urya.ru/docs/52-urovni_rki_elementarnyi_uroven_a1.html
+    Consultada la especificación pública; respaldo del inventario gramatical,
+    formas cortas, pronombres, relativas, aspecto, movimientos y modalidades.
+    Es recurso especializado secundario: no convertir todos sus parámetros en
+    requisitos universales ni afirmar que es la norma ministerial primaria.
+S4. I. Yanushevskaya y D. Bunčić, Russian, Journal of the International Phonetic
+    Association 45(2), 2015, 221–228, DOI 10.1017/S0025100314000395.
+    https://doi.org/10.1017/S0025100314000395
+    https://www.academia.edu/111380582/Russian
+    Consultada descripción textual reproducida del artículo (inventario,
+    oposición palatalizada/no palatalizada y convenciones de transcripción).
+    La página editorial directa falló; no se han escuchado las grabaciones.
+    Respalda objetivos fonéticos; no todas las realizaciones de cada palabra.
+S5. Universidad Nacional de Investigación Nuclear MEPhI, Русский язык как
+    иностранный (элементарный уровень, часть 1), OpenEdu, programa público.
+    https://openedu.ru/course/mephi/mephi_rki_el/?session=2026_2
+    Consulta de ficha y descripción pública del curso; referencia metodológica
+    complementaria para iniciación, secuencia y repertorio elemental. No se han
+    inspeccionado las clases ni los recursos de acceso restringido.
+S6. Грамота.ру, Правила русской орфографии и пунктуации, Гласные после шипящих и ц.
+    https://gramota.ru/biblioteka/spravochniki/pravila-russkoy-orfografii-i-punktuatsii/glasnye-posle-shipyashchikh-i-ts
+    Consulta parcial mediante extracto indexado de reglas ortográficas; apertura
+    íntegra fallida. Apoya alcance de las reglas iniciales, no validación completa
+    de todas las excepciones. Consultar texto normativo/diccionario al redactar.
+S7. Instituto Estatal de Lengua Rusa A. S. Pushkin, Типовые тесты по русскому
+    языку как иностранному • ТЭУ, modelo público de examen.
+    https://www.pushkin.institute/certificates/trki/
+    https://www.pushkin.institute/wp-content/uploads/2022/11/ТЭУ.pdf
+    Consultadas instrucciones de subpruebas de léxico/gramática, escucha, escritura
+    y habla, matrices de lectura y ejemplo visual del PDF. El modelo incluye dos
+    escuchas y tareas orales reactivas, de iniciativa y monólogo. Es un modelo
+    publicado, no afirmación de que todas sus condiciones sean las vigentes.
+S8. Н. П. Андрюшина y Т. В. Козлова, Лексический минимум по русскому языку как
+    иностранному. Элементарный уровень. Общее владение, Златоуст,
+    ISBN 978-5-86547-858-4. Catálogo editorial: sexta edición; año 2020 en ficha.
+    https://zlatoust.store/product/34-leksicheskiy-minimum-elementarnyy-uroven-6-ye-izd
+    https://www.ros-edu.ru/book?id=81262
+    Consultadas fichas, no listado interno. El catálogo de ros-edu muestra
+    metadatos de edición/año distintos; verificar ejemplar antes de inventariar.
+    Identifica una obra de referencia de léxico y expresiones, no valida el plan
+    de 780 entradas una a una. En fichas D, S8 indica referencia pendiente para
+    selección léxica, no prueba de validación individual.
+S9. RUDN, Государственное тестирование по русскому языку как иностранному,
+    apartado Элементарный уровень (ТЭУ/А1), ficha pública de subtests.
+    https://ru.rudn.ru/testing/testirovanie-na-znanie-russkogo-yazyka/default.htm
+    Consultados tipos de tareas, lectura, escucha, escritura y habla, número de
+    posiciones y referencia de 760 unidades (discrepa de 780 de S2/S3). Se mantiene
+    780 como planificación, no se presenta la diferencia como errata confirmada.
+S10. Universidad Estatal de Moscú, centro de pruebas del Instituto de Lengua y
+    Cultura Rusas, Тестирование по русскому языку как иностранному (ТРКИ).
+    https://test.irlc.msu.ru/trki/
+    Consulta de cinco componentes y tabla de duración A1 (210 minutos en total).
+    Respalda la decisión de separar pruebas y considerar tiempos realistas; el
+    examen interno de 195 minutos no reproduce sus tiempos ni certificación.
+
+O2. Referencias identificadas para siguientes encargos, no declaradas revisadas
+íntegramente: diccionarios ortográficos académicos dirigidos por Lopatin/Ivanova,
+Большой орфоэпический словарь de Kalenchuk/Kasatkin/Kasatkina, Большой толковый
+словарь dirigido por Kuznetsov, gramáticas académicas, corpus y mínimos autorizados.
+Consultar cada entrada/edición necesaria al elaborar lecciones; verificar acceso
+y registrar URL exacta en ese momento. No utilizar respuestas de otras IA como
+fuentes. No atribuir una revisión nativa o de especialista no realizada.
+O3. Registro futuro por afirmación: ID de contenido (conceptual), lección/objetivo,
+fuente y autor/institución, edición/enlace, apartado/página/entrada, fecha,
+qué respalda, estado (confirmada, discrepante, pendiente), decisión pedagógica,
+revisión y limitaciones. Cuando exista duda relevante, contrastar fuente
+independiente o especialista; no publicar regla/solución dudosa. Las fuentes
+curriculares no bastan para verificar cada ejemplo, acento, traducción o ítem.
+O4. Auditoría de publicación: lingüística (forma, acento, gramática, significado,
+registro), pedagógica (prerrequisito, adecuación, secuencia), cobertura (objetivos
+vs evidencias), ejercicios (variantes, distractores, solución, puntuación),
+editorial (coherencia, referencias, Unicode), técnica (esquema, recursos e
+importación real cuando exista). Estados: prueba técnica, borrador, pendiente de
+revisión, revisado, publicado. No confundir revisión del profesor IA con una
+certificación externa. Si no se puede validar, consignar el alcance y bloquear
+publicación del elemento dudoso, no el aprendizaje de toda la academia.
+O5. Límites de esta entrega: fuentes de currículo y examen contrastadas, no
+inventario léxico cerrado; no auditoría individual de textos/ejercicios porque
+no se han redactado; acceso parcial a ortografía y a material universitario;
+no revisión especializada independiente; rúbricas y tiempos no pilotados; sin
+contrato técnico definitivo, ni validador/importador ejecutado. Cualquier error
+detectado en fichas durante redacción deberá documentarse y corregirse mediante
+revisión curricular, no de forma silenciosa.
+
+==============================================================================
+P. REQUISITOS ACADÉMICOS PARA DISEÑO SPUTNIK
+==============================================================================
+
+Requisitos conceptuales derivados del currículo, no cambios de contrato ni
+adelanto de bloques. Diseño los evaluará progresivamente conforme a su hoja de
+ruta y Planteamiento aprobará cualquier modificación de alcance. Profesor no
+programa la aplicación ni define nombres de campos JSON.
+P01 Currículo genérico, 8 módulos/32 lecciones como datos, no pantallas fijas;
+    orden independiente de identificadores internos y nuevas lecciones ampliables.
+P02 Objetivos, subobjetivos, prerrequisitos, fórmulas y etiquetas F/C/A, estado
+    editorial y diferencia entre contenido visto, practicado, evaluado y dominado.
+P03 Tres pestañas TEORÍA/EJERCICIOS/TEST, tablas, Unicode con acentos combinantes,
+    negrita/listas, ejemplos bilingües, referencias cruzadas y búsqueda.
+P04 Diccionario acumulativo con lemas/sentidos, formas, registro, primera aparición
+    y exigencia, aspectos y parejas, fuentes, duplicados y revisiones. Vincular
+    formas a lema sin fusionar homónimos. No inventar 780 entradas para pruebas.
+P05 Visor/teclado cirílico con ё, й, ь, ъ, signos y cursor; ortografía manuscrita
+    como recurso visual y reconocimiento, no OCR obligatorio en versiones iniciales.
+P06 Motor genérico de actividades objetivas, transformaciones, múltiples huecos,
+    orden de tokens repetidos, audio/dictado, lectura, diálogos y respuestas
+    abiertas. Soporte limitado inicial: indicar no disponible, conservar plan;
+    no reducir currículo ni falsear resultados por capacidades no implementadas.
+P07 Corrección por pregunta: normalización configurable (NFC, mayúscula,
+    puntuación, acento y е/ё cuando se autorice), respuesta literal conservada,
+    variantes explícitas; no transliterar automáticamente caracteres confundibles.
+P08 Registro de errores y sesiones, repaso intercalado/espaciado y recomendaciones;
+    separar datos personales y contenido, no importar progreso histórico como real.
+P09 Tests de lección/módulo/nivel y versiones, matrices de objetivos y dificultad,
+    pesos/rúbricas, puntuaciones brutas/ponderadas y estados provisionales; no
+    cambiar pregunta o solución de intento histórico cuando se actualiza banco.
+P10 Audio con velocidad, transcripción oculta, conteo de escuchas en test, fuente,
+    licencia, integridad; voz sintética señalizada, grabación local con permiso.
+    Evaluación oral real y revisión externa, no puntuar solo por texto reconocido.
+P11 Exportar/importar revisiones de respuestas abiertas vinculadas al intento;
+    justificar puntuación y conservar historial. Nuevas variantes se revisan aparte.
+P12 Anexos K01–K08, exportación separada Word/PDF editable/imprimible, fuentes,
+    paginación y tablas; mantener separación teoría/preguntas/soluciones.
+P13 Trazabilidad de contenido: fuente, edición, consulta, objetivo, estado de
+    revisión lingüística/pedagógica/editorial y versión; fixture técnico no puede
+    figurar como material publicado. Validación técnica distinta de la lingüística.
+P14 Operaciones de ampliación y actualización idempotentes, preservación de IDs,
+    dependencias y recursos, validación, previsualización, backups y errores;
+    no reemplazar capítulos no solicitados ni borrar progreso automáticamente.
+P15 Contrato futuro SPUTNIK_FORMAT_SPEC: documentación vigente, esquemas, ejemplos
+    válidos/inválidos, reglas de ID/revisión, capacidades, validador, empaquetado,
+    formato de revisión y matriz de compatibilidad. Profesor esperará aprobación
+    y contrato suficientemente validado antes de producir paquetes definitivos.
+P16 No exigir a Javier instalación de Python, cuentas externas ni API de pago;
+    mantener principios offline y privacidad. Las funciones futuras (audio,
+    móvil, exportación avanzada) se desarrollan en sus bloques, no en BLOCK 01.
+P17 Identidad aprobada de Sputnik en materiales; preservar logo/colores según
+    dirección visual. No rediseño ni cambio técnico unilateral.
+P18 Accesibilidad: escalado, legibilidad de cirílico, navegación por teclado,
+    ayudas de estudio y modo formal diferenciado; adaptaciones registradas cuando
+    afecten medición. No fingir que una modalidad alternativa mide la misma
+    destreza si sustituye escucha o producción real.
+
+==============================================================================
+Q. AUDITORÍA FINAL DE COBERTURA Y DECISIONES
+==============================================================================
+
+Comprobación de entregables del Encargo 003:
+A informe de revisión — incluido; B cambios justificados — incluido;
+C índice consolidado — incluido; D fichas — 32, 18 campos por ficha;
+E mapa y dependencias — incluido, soluciones A–H y controles adicionales;
+F cobertura gramatical — incluida; G competencias por lección — 32 filas;
+H plan léxico — 32 objetivos, 8 subtotales, inventario individual pendiente;
+I fonética — incluida; J práctica y repaso — incluido;
+K ocho anexos conceptuales — incluidos; L evaluación de lección/módulo — incluida;
+M evaluación final — referencia inicial aprobada, tareas, tiempos, rúbricas y revisión;
+N límite A1/A2 — incluido; O fuentes y limitaciones — incluidas;
+P requisitos Diseño — incluidos; Q auditoría — presente.
+
+Auditoría de cobertura temática (ubicaciones verificadas en la planificación):
+01 33 letras y manuscrita L01–03; 02 fonética/entonación L01–32; 03 morfología
+L05–10/L25/L27; 04 ortografía L01–03/L06–10/casos/L32; 05 seis casos L05–24;
+06 flexión nominal/adjetival L05–24; 07 pronombres L04/L08/casos; 08 каждый,
+никто, ничто L08/L17/L22/L32; 09 negación L04/L17/L22/L32; 10 рад, занят,
+должен, болен L20/L22/L31; 11 números y tiempo L02/L16/L18/L22/L29–30;
+12 adverbios L09–10/L15–16/L22/L29; 13 conjugaciones e irregularidades L09–10
+transversal; 14 régimen/transitividad/reflexivos L09–12/L13–24; 15 aspecto
+L09/L20/L25; 16 tres tiempos L09–10/L20/L26; 17 movimiento L15/L27;
+18 imperativo L28; 19 modalidad L22; 20 preposiciones L13–24;
+21 conectores L04/L09/L25/L32; 22 causa/finalidad/tiempo/contraste L15/L25/L31–32;
+23 subordinación L25/L31–32; 24 relativas limitadas L32; 25 discurso referido L32;
+26 orden de palabras L04/L08/L13/L17/L32; 27 interacción escrita/oral desde L01.
+No se detectan lagunas sin ubicación en las áreas expresamente solicitadas; esto
+no certifica exhaustividad de cada futura lección. La validación lingüística
+individual depende de su redacción y fuentes. La simetría 8×4 no obliga a dividir
+o combinar capítulos si posteriormente se justifica un cambio.
+
+Control numérico: 8 módulos, 32 lecciones, 32 tests previstos, 8 exámenes de módulo,
+1 examen final ampliable; 780 unidades planificadas; pesos de examen 100 puntos;
+195 minutos de diseño interno; cada rúbrica abierta tiene máximos compatibles.
+No se han modificado los cuatro Word históricos, ni producido lecciones completas,
+ni generado .sputnik. El currículo queda aprobado por Javier mediante Encargo
+004, no por decisión del Profesor. No se declara STABLE ninguna versión de software.
+
+Pendientes antes de producción masiva:
+1. Aprobación curricular: RESUELTA por Encargo 004, incluidos pesos y criterios
+   iniciales. Se mantiene el alcance de las fichas para relativas, comparación y
+   complementos. Verificar realizaciones concretas cuando se redacten.
+2. Obtener y auditar inventario léxico de referencia, asignar unidades reales y
+   ajustar objetivos si la selección justificada difiere del reparto preliminar.
+3. Revisar fuentes normativas/gramaticales y diccionarios por lección; contar con
+   revisión externa competente si existen dudas relevantes; piloto de audio.
+4. Diseño: contrato operativo y matriz de capacidades; paquete piloto posterior
+   autorizado, validación técnica y comprobación real de importación.
+5. Pilotar rúbricas/tiempos y versiones de examen; definir definitivamente política
+   de progreso y recuperación por competencia.
+6. Antes de redactar L01: encargo específico expreso y comprobación de condiciones
+   por Planteamiento, investigación específica, registro léxico operativo y
+   contrato de intercambio suficientemente validado para producción masiva y
+   paquetes. Hasta entonces solo planificación y preparación conceptual.
+7. Adoptar el protocolo académico v1.0 como documento complementario de método;
+   establecer registro léxico incremental, validar recursos sonoros y visuales,
+   y acordar procedimiento de revisión de respuestas abiertas. No inventar
+   recursos ni resultados de importación.
+8. Conservar MASTER v1.0, Adenda 01, Adenda 02 y este currículo como documentación
+   de referencia. Los cuatro Word permanecen históricos y no obligatorios.
+
+ESTADO FINAL: SPUTNIK — CURRÍCULO OFICIAL A1 v1.1 (OFICIAL).
+Aprobado por Javier mediante Encargo Académico 004, 15/12/2026.
+Planificación cerrada; producción y publicación de lecciones aún no autorizadas.
+Добро пожаловать в СПУТНИК!
+FIN DEL DOCUMENTO.

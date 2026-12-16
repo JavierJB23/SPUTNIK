@@ -1,33 +1,38 @@
-# SPUTNIK v0.1 — BLOCK 01 — FIX02 · aceptación Windows
-Marcar OK / FALLO / NO PROBADO. No manipular la DB real para pruebas. Antes de probar actualización, cerrar EXE y copiar ambas carpetas de datos si existen.
+# Checklist manual — BLOCK 02 BUILD01 (A–AF)
 
-1. GitHub Actions reconoce workflow SPUTNIK Windows — BLOCK 01 FIX02.
-2. Tests no gráficos y Qt obligatorios pasan; conservar log.
-3. PyInstaller crea SPUTNIK.exe y smoke test en verde.
-4. Artefacto SPUTNIK-v0.1-BLOCK01-FIX02-Windows descargable; EXE abre sin Python.
-5. Identidad СПУТНИК, icono cohete, nombre Windows, paleta y título correctos.
-6. Logo editorial oficial igual a la referencia, no variante FIX01; verificar icono y transparencia en tamaños pequeños.
-7. Inicio de instalación nueva: 0 lecciones, 0 consultas, 0 completadas, 0 sesiones.
-8. Mi curso muestra niveles A1–C2 pendientes, sin módulos nuevos inventados.
-9. Seleccionar nivel vacío muestra mensaje útil, sin crash ni consulta ficticia.
-10. Exactamente TEORÍA / EJERCICIOS / TEST, en orden; sin soluciones o notas ficticias.
-11. Navegación Inicio, Mi curso, Área técnica y Configuración; redimensionado 900x600 y escala Windows habitual/125/150%.
-12. Área técnica muestra Ё/ё, Москва́ y tabla legible; no altera progreso.
-13. Validar valid-demo.sputnik: válido estructuralmente, fixture, no importado.
-14. Validar invalid-editorial.sputnik: rechazado. Otros negativos del ZIP fuente también rechazados.
-15. Validar valid-demo.most de BUILD01: válido legado técnico, no importado.
-16. Cancelar selección de archivo deja estado y datos intactos.
-17. Configuración abre `%LOCALAPPDATA%\SPUTNIK` y muestra versión FIX02.
-18. Reinicio y cambio de ubicación del EXE conservan datos; funciona sin red.
-19. Si existe un perfil MOST de BUILD01, cerrar todo y respaldar; comprobar copia a SPUTNIK, origen intacto, consultas históricas conservadas y aviso de legado. Si no existe, marcar NO PROBADO.
-20. Si hay perfil migrado, reiniciar y comprobar que no se repite copia ni sobrescribe cambios nuevos. No volver a ejecutar MOST para trabajar.
-21. Caso coexistencia independiente: solo en entorno de prueba o respaldo controlado, verificar mensaje de conflicto y ausencia de cambios; no crear conflicto en datos reales solo para este test. Si no se prueba manualmente, indicar NO PROBADO (hay pruebas automatizadas).
-22. Sin falsas funciones académicas activas ni importador de BLOCK 02. Si hay perfil histórico, 17 entradas son índice provisional, no currículo definitivo.
+No marcar como OK sin comprobar en Windows. Usar perfil de prueba o copia previa; no ejecutar si antivirus detecta una amenaza.
 
-23. Comparar Inicio y barra lateral con la referencia y la representación: no duplicar marca, no cortar subtítulo, conservar órbita y estela.
-24. Verificar icono del EXE en Explorador, ventana y barra de tareas; comparar con icon-inspection.png del artefacto.
-25. Confirmar texto «Pendiente de incorporar el currículo académico de Sputnik» en instalación nueva y ausencia de 32 lecciones codificadas.
-26. Si existe perfil FIX01, respaldar y actualizar solo EXE: comprobar configuración, últimas consultas y revisiones. Si no existe, marcar NO PROBADO.
-27. Comprobar Inicio y las otras tres secciones a 780×520 y escalas 100%, 125%, 150%; si hay desbordamientos o recortes, adjuntar captura.
+A. GitHub Actions compila sin errores, incluidas todas las pruebas Qt.
+B. SPUTNIK.exe arranca sin Python ni dependencias locales.
+C. Subir archivos/commits NO inicia compilación; Run workflow sí.
+D. Artefacto Windows solo contiene SPUTNIK.exe en la raíz; Validacion separado.
+E. Logo/icono oficial en Inicio, barra lateral, ventana y Explorador.
+F. Diseño cómodo, sin recortes; comparar con referencia y previsualización conceptual.
+G. Navegación Inicio, Mi curso, Biblioteca, Configuración; herramientas técnicas dentro de Configuración.
+H. Importar paquete oficial desde Biblioteca, previsualizar y confirmar.
+I. A1 muestra 8 módulos/32 lecciones, títulos ES/RU y orden; niveles/módulos muestran resumen y lecciones tres pestañas.
+J. Inicio 32 planificadas, 0 disponibles y 0 completadas; consulta no es estudio.
+K. Importar 01-leccion-tecnica en demo; verificar en Biblioteca.
+L. Importar 02 y 03; conservar contenido previo.
+M. Importar 04, 05 y 07; IDs estables y revisión 2.
+N. Revisiones conserva anteriores; test referencia pregunta r1.
+O. Reimportar currículo y 09; sin duplicados.
+P. Importar 10: conflicto, no sobrescritura; 08 obsoleto tras 04.
+Q. Probar 11–16: rechazos sin cambios académicos.
+R. Cancelar un lote antes de confirmar: no modificar datos académicos.
+S. 06 recurso PNG persistente, metadata/hash; no visor de recursos todavía.
+T. Fixtures no aparecen en Mi curso ni alteran sus contadores.
+U. No autorizar un fixture; las etiquetas no certifican calidad; 14 se rechaza.
+V. Biblioteca filtra, busca, muestra datos, objetivos, revisiones, examen/anexo previsto; Word borrador si se prueba.
+W. Historial con altas, revisiones, cancelaciones, rechazos, copia asociada; exportar informe.
+X. Crear copia manual y verificarla; ver copia automática.
+Y. Importar/ampliar y restaurar la copia: estado anterior; copia de seguridad previa a restauración.
+Z. Actualización desde FIX02 conserva ajustes/consulta histórica y crea copia esquema 1 (si procede).
+AA. Cerrar/reabrir, persistencia, funcionamiento offline.
+AB. Ejecutar a 100/125/150 %, redimensionar 780×520, 900×600, maximizado; revisar legibilidad, foco y scroll.
+AC. Sin funciones de estudio/evaluación falsas; secciones futuras ocultas.
+AD. Auditoría del contrato RC1 y validador independiente por Planteamiento; Profesor en STAND BY.
+AE. Limitaciones aceptadas o incidencias reportadas (incluye ausencia de firma/escaneo según CI).
+AF. Javier valida expresamente. No STABLE hasta auditoría y aceptación.
 
-Resultado: __/27 OK, __ fallos, __ no probados. Adjuntar capturas y log de CI si procede. Solo Javier declara STABLE.
+Extra: revisar SHA-256 y el resultado real de antivirus en artefacto de validación; probar paquetes DRAFT1/DRAFT2 en herramienta técnica; probar editor alta borrador, revisión y archivo (no se publican automáticamente); verificar que no se borran elementos con dependencias; probar cancelación de Word, copias, selectores y errores. Conservar FIX02 STABLE y backup antes de actualizar.

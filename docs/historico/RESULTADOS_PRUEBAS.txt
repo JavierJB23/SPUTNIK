@@ -1,0 +1,18 @@
+SPUTNIK v0.1 — BLOCK 01 — FIX02
+Pruebas reales locales — 15/12/2026
+Entorno: Linux-6.18.64-x86_64-with-glibc2.41 / Python 3.13.5
+pytest 9.0.2, Pillow 12.3.0, jsonschema 4.26.0, CairoSVG 2.8.2
+
+Pytest: 97 passed, 1 skipped (módulo Qt completo). 80 regresiones anteriores + 17 nuevas no gráficas. 0 fallos.
+El módulo Qt contiene 18 casos individuales (11 previos + 7 nuevos); no se ejecutaron. No sumar el skip de módulo como un caso individual adicional.
+Comprobaciones independientes locales (no sumadas al total pytest):
+- compilación sintáctica Python compileall: OK.
+- render real de ambos SVG raster con CairoSVG, dimensiones y alfa central: OK.
+- 19 archivos del contrato y persistencia idénticos al ZIP FIX01: OK.
+- perfil generado por código original FIX01 y reabierto en FIX02: OK; consulta, ajuste y DB byte a byte idéntica.
+- inspección visual de los recortes y representación del campus: realizada (no ejecución Qt).
+- ICO: 7 tamaños decodificados por prueba independiente, transparencia y resampling comprobados en pytest.
+- intento instalación PySide6==6.8.3: falló, índice no ofrece versión; no se ha ejecutado Qt.
+
+Pendiente: 18 casos Qt y las repeticiones de escala 125/150%, CI Windows, PyInstaller, smoke test real, extracción de icono del EXE, inspección manual. No se ha compilado SPUTNIK.exe ni se ha probado su barra de tareas. Las dependencias locales no son necesariamente las versiones fijadas para CI. No STABLE. No BLOCK 02.
+Ver LOG_PYTEST.txt y COMPATIBILIDAD_FIX01.txt.
