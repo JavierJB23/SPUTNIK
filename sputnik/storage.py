@@ -1,11 +1,15 @@
-"""SQLite: schema version 2; v1 tables preserved and academic repository additive."""
+"""SQLite: schema version 3; v1 tables preserved and academic repository additive."""
 import json
 import sqlite3
 from contextlib import contextmanager
 from pathlib import Path
 from .paths import BASE, data_dir
 
-SCHEMA_VERSION = 2
+SCHEMA_VERSION = 3
+DDL3 = [
+    "CREATE TABLE study_records(id INTEGER PRIMARY KEY, scope TEXT NOT NULL, lesson TEXT NOT NULL, target TEXT NOT NULL, revision INTEGER NOT NULL, title TEXT NOT NULL, note TEXT, created TEXT DEFAULT CURRENT_TIMESTAMP, modified TEXT DEFAULT CURRENT_TIMESTAMP, FOREIGN KEY(scope,target,revision) REFERENCES academic_revisions(scope,id,revision))",
+    "CREATE UNIQUE INDEX one_marker ON study_records(scope,lesson,target,revision) WHERE note IS NULL"
+]
 DDL = [
 """CREATE TABLE nodes(id TEXT PRIMARY KEY, parent_id TEXT REFERENCES nodes(id), kind TEXT NOT NULL CHECK(kind IN ('level','module','lesson')), sort_order INTEGER NOT NULL, current_revision INTEGER NOT NULL CHECK(current_revision>=1), CHECK((kind='level' AND parent_id IS NULL) OR (kind!='level' AND parent_id IS NOT NULL)), FOREIGN KEY(id,current_revision) REFERENCES node_revisions(node_id,revision) DEFERRABLE INITIALLY DEFERRED)""",
 """CREATE TABLE node_revisions(node_id TEXT NOT NULL REFERENCES nodes(id), revision INTEGER NOT NULL CHECK(revision>=1), title TEXT NOT NULL, title_ru TEXT NOT NULL DEFAULT '', status TEXT NOT NULL CHECK(status IN ('available','partial','planned','pending')), provenance TEXT NOT NULL DEFAULT '', created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP, PRIMARY KEY(node_id,revision))""",
@@ -44,6 +48,7 @@ class Store:
     def migrate(self):
         from .academic import DDL2, backup
         current=self.db.execute('PRAGMA user_version').fetchone()[0]
+        if current==2: backup(self.db,self.path.parent/'backups','before-schema3')
         if current==1: backup(self.db,self.path.parent/'backups','before-schema2')
         with self.transaction() as db:
             v = db.execute('PRAGMA user_version').fetchone()[0]
@@ -55,6 +60,9 @@ class Store:
             if v in (0,1):
                 for sql in DDL2: db.execute(sql)
                 db.execute('PRAGMA user_version=2')
+            if v < 3:
+                for sql in DDL3: db.execute(sql)
+                db.execute('PRAGMA user_version=3')
 
     def seed(self, seed_file=None):
         rows = json.loads((Path(seed_file) if seed_file else BASE / 'assets' / 'curriculum.json').read_text(encoding='utf-8'))

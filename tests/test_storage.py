@@ -58,7 +58,7 @@ def test_revision_history(store):
     assert store.db.execute("SELECT count(*) FROM node_revisions WHERE node_id='a1-l03'").fetchone()[0]==2
 
 def test_migration_schema(store):
-    assert store.db.execute('PRAGMA user_version').fetchone()[0]==2
+    assert store.db.execute('PRAGMA user_version').fetchone()[0]==3
     assert store.db.execute('PRAGMA foreign_keys').fetchone()[0]==1
     assert not store.db.execute('PRAGMA foreign_key_check').fetchall()
 

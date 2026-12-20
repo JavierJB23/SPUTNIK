@@ -47,6 +47,7 @@ def make_old(base):
         db.execute("INSERT INTO content_revisions(content_id,revision,lesson_id,section,payload_json) VALUES('test-content',1,'a1-l03','theory','{}')")
     s.close();
     with sqlite3.connect(old/'most.sqlite3') as db:
+        db.execute('DROP TABLE study_records')
         db.execute('DROP VIEW academic_current')
         for table in ('academic_revisions','academic_entities','academic_packages','academic_blobs','academic_import_log','academic_visits'): db.execute('DROP TABLE '+table)
         db.execute('PRAGMA user_version=1')
@@ -168,7 +169,7 @@ def test_review_metadata_required():
 
 
 def test_brand_resources():
-    assert VERSION=='СПУТНИК v0.1 — BLOCK 02 — FIX02'
+    assert VERSION=='СПУТНИК v0.1 — BLOCK 03 — BUILD01'
     for name in ['sputnik-icon.png','sputnik-logo.png','identity-preview.png']:
         assert (BASE/'assets'/name).read_bytes().startswith(b'\x89PNG\r\n\x1a\n')
     for name in ['sputnik-icon.svg','sputnik-logo.svg']:

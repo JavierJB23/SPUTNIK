@@ -13,21 +13,21 @@ DDL2=[
 "CREATE VIEW academic_current AS SELECT e.scope,e.id,e.kind,e.current_revision,r.payload,r.approved_for_student,r.created_at FROM academic_entities e JOIN academic_revisions r ON r.scope=e.scope AND r.id=e.id AND r.revision=e.current_revision"
 ]
 
-def check_db(db, versions=(1,2)):
+def check_db(db, versions=(1,2,3)):
     db.execute('PRAGMA trusted_schema=OFF')
     require([r[0] for r in db.execute('PRAGMA integrity_check')]==['ok'],'SQLite no íntegro'); require(not db.execute('PRAGMA foreign_key_check').fetchall(),'Referencias SQLite dañadas')
     v=db.execute('PRAGMA user_version').fetchone()[0]; require(v in versions,'Versión SQLite incompatible')
     expected={'nodes','node_revisions','settings','progress','sessions','responses','content_revisions'}
-    if v==2: expected|={'academic_entities','academic_revisions','academic_packages','academic_blobs','academic_import_log','academic_visits'}
+    if v>=2: expected|={'academic_entities','academic_revisions','academic_packages','academic_blobs','academic_import_log','academic_visits'}
     require(expected<={r[0] for r in db.execute("SELECT name FROM sqlite_master WHERE type='table'")},'Tablas requeridas ausentes')
     # Accept only known table/view definitions, not an arbitrary executable SQLite schema.
-    from .storage import DDL
-    known=DDL+(DDL2 if v==2 else [])
-    actual={r[0]:r[1] for r in db.execute("SELECT name,sql FROM sqlite_master WHERE type IN ('table','view','trigger') AND name NOT LIKE 'sqlite_%'")}
+    from .storage import DDL, DDL3
+    known=DDL+(DDL2 if v>=2 else [])+(DDL3 if v==3 else [])
+    actual={r[0]:r[1] for r in db.execute("SELECT name,sql FROM sqlite_master WHERE type IN ('table','view','trigger','index') AND name NOT LIKE 'sqlite_%'")}
     def norm(x):return ' '.join(x.split())
-    expected_sql={sql.split()[2].split('(')[0]:norm(sql) for sql in known}
+    expected_sql={sql.replace('UNIQUE INDEX','INDEX').split()[2].split('(')[0]:norm(sql) for sql in known}
     require({k:norm(x) for k,x in actual.items()}==expected_sql,'Esquema de copia no reconocido')
-    if v==2:
+    if v>=2:
         blobs=set()
         for h,b in db.execute('SELECT hash,bytes FROM academic_blobs'):
             require(sha(b)==h,'Recurso almacenado dañado');blobs.add(h)
@@ -60,13 +60,13 @@ def restore(store,path):
         stage=Path(d)/'snapshot.sqlite3'
         with closing(sqlite3.connect(path.as_uri()+'?mode=ro',uri=True)) as src, closing(sqlite3.connect(stage)) as staged:
             check_db(src);src.backup(staged);v=check_db(staged)
-        if v==1:
+        if v<3:
             from .storage import Store
             upgraded=Store(stage);upgraded.close()
         before=backup(store.db,store.path.parent/'backups','before-restore')
         with closing(sqlite3.connect(stage)) as src:
-            check_db(src,(2,))
-            try:src.backup(store.db);check_db(store.db,(2,))
+            check_db(src,(3,))
+            try:src.backup(store.db);check_db(store.db,(3,))
             except BaseException:
                 with closing(sqlite3.connect(before)) as recovery:recovery.backup(store.db)
                 raise
@@ -208,12 +208,15 @@ class Academy:
             db.execute('UPDATE academic_revisions SET approved_for_student=1 WHERE scope=? AND id=? AND revision=?',(scope,id,revision))
             db.execute('INSERT INTO academic_import_log(result,details) VALUES(?,?)',('authorized',canonical({'id':id,'revision':revision}).decode()))
     def approved(self,e):return e and e['_scope']=='course' and not e['archived'] and e['editorial']=='published' and e['_approved']
-    def materials(self,id):
-        es=self.entries('course'); sections=[e for e in es if e['kind']=='section' and e['parent']==id and self.approved(e)]
-        byid={e['id']:e for e in es}
+    def materials(self,id,es=None):
+        es=self.entries('course') if es is None else es; sections=[e for e in es if e['kind']=='section' and e['parent']==id and self.approved(e)]
+        # The reader now resolves each reference independently; never reveal an unauthorized target.
         def ready(b):
-            return self.approved(b) and all(byid[r]['editorial']=='planned' or (self.approved(byid[r]) and byid[r]['kind']!='resource') for r in b['refs'] if r in byid) and not b['data'].get('resource_ids')
-        return [(s,[b for b in es if b['parent']==s['id'] and b['kind']=='block' and ready(b)]) for s in sections]
+            return self.approved(b)
+        by_section={}
+        for b in es:
+            if b['kind']=='block' and ready(b):by_section.setdefault(b['parent'],[]).append(b)
+        return [(s,by_section.get(s['id'],[])) for s in sections]
     def historical_index(self):
         return bool(self.store.db.execute("SELECT 1 FROM curriculum WHERE kind='module' AND (provenance='Índice del manual original' OR id='a1-m01') LIMIT 1").fetchone())
     def old_children(self,parent=None):
@@ -224,10 +227,10 @@ class Academy:
             for r in rows:
                 if r['title']=='A1':r.update(status='pending',provenance='Pendiente de incorporar el currículo académico de Sputnik.')
         return rows
-    def course_children(self,parent=None):
-        es=self.entries('course'); roots={e['id'] for e in es if e['kind']=='curriculum' and (e['editorial']=='planned' or self.approved(e))}; levels=[e for e in es if e['kind']=='level' and e['parent'] in roots and (e['editorial']=='planned' or self.approved(e))]
+    def course_children(self,parent=None,es=None):
+        es=self.entries('course') if es is None else es; roots={e['id'] for e in es if e['kind']=='curriculum' and (e['editorial']=='planned' or self.approved(e))}; levels=[e for e in es if e['kind']=='level' and e['parent'] in roots and (e['editorial']=='planned' or self.approved(e))]
         if not levels:return self.old_children(parent)
-        def adapt(e):return dict(id=e['id'],kind=e['kind'],title=e['title'],title_ru=e['title_ru'],sort_order=e['order'],status='partial' if e['kind']=='lesson' and any(bs for _,bs in self.materials(e['id'])) else 'planned',provenance='Currículo incorporado',official=True)
+        def adapt(e):return dict(id=e['id'],kind=e['kind'],title=e['title'],title_ru=e['title_ru'],sort_order=e['order'],status='partial' if e['kind']=='lesson' and any(bs for _,bs in self.materials(e['id'],es)) else 'planned',provenance='Currículo incorporado',official=True)
         if parent is None:
             names={e['title'] for e in levels}; return sorted([adapt(e) for e in levels]+[r for r in self.old_children() if r['title'] not in names],key=lambda r:(r['sort_order'],r['id']))
         if any(e['id']==parent for e in es):return [adapt(e) for e in es if e['parent']==parent and e['kind'] in ('module','lesson') and (e['editorial']=='planned' or self.approved(e))]
@@ -252,8 +255,9 @@ class Academy:
             s=self.store.stats();s.update(imported=0,completed=0,sessions=0)
             if self.historical_index():s.update(planned=0,visited=0)
             return s
-        lessons=[l for level in self.course_children() for m in self.course_children(level['id']) for l in self.course_children(m['id']) if l.get('official')]
-        visits={r[0] for r in self.db.execute('SELECT id FROM academic_visits')};return dict(planned=len(lessons),visited=sum(l['id'] in visits for l in lessons),completed=0,sessions=0,imported=sum(any(bs for _,bs in self.materials(l['id'])) for l in lessons))
+        es=self.entries('course')
+        lessons=[l for level in self.course_children(es=es) for m in self.course_children(level['id'],es) for l in self.course_children(m['id'],es) if l.get('official')]
+        visits={r[0] for r in self.db.execute('SELECT id FROM academic_visits')};return dict(planned=len(lessons),visited=sum(l['id'] in visits for l in lessons),completed=0,sessions=0,imported=sum(l['status']=='partial' for l in lessons))
     def last(self):
         if not any(e.get('official') for e in self.course_children()):return None if self.historical_index() else self.store.last_lesson()
         for row in self.db.execute('SELECT id FROM academic_visits ORDER BY last_opened DESC,rowid DESC'):

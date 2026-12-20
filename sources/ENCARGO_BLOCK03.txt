@@ -1,0 +1,1217 @@
+# СПУТНИК — ACADEMIA DE LENGUA RUSA
+## v0.1 — BLOCK 03 — BUILD01
+## VISOR ACADÉMICO, APUNTES PERSONALES Y EXPORTACIÓN BÁSICA A WORD
+
+---
+
+### 00. AUTORIZACIÓN Y ESTADO DEL PROYECTO
+
+Planteamiento Sputnik ha revisado satisfactoriamente BLOCK 02 FIX02.
+
+La ejecución número 6 de GitHub Actions ha terminado correctamente:
+
+https://github.com/JavierJB23/SPUTNIK/actions/runs/49842448388
+
+Resultados reales:
+
+- 240 pruebas principales superadas.
+- 0 pruebas fallidas.
+- 10 comprobaciones adicionales de escalado al 125 %.
+- 10 comprobaciones adicionales de escalado al 150 %.
+- Compilación correcta.
+- Smoke test correcto.
+- Publicación correcta de artefactos.
+
+Javier ha ejecutado el EXE y ha proporcionado capturas reales de Inicio, selección de niveles, nivel A1, módulo 01 y lección 01.
+
+El currículo A1 anteriormente importado se conserva.
+
+Javier ha aprobado la evolución visual general de FIX02 y ha solicitado incorporar pequeños ajustes adicionales directamente en BLOCK 03, sin realizar un FIX03 exclusivamente estético.
+
+El siguiente encargo será:
+
+**SPUTNIK v0.1 — BLOCK 03 — BUILD01**
+
+La ejecución queda condicionada al cierre satisfactorio de las comprobaciones funcionales pendientes de BLOCK 02.
+
+No declarar superadas las pruebas manuales que todavía no hayan sido confirmadas.
+
+Una vez ratificado el checkpoint STABLE, partir íntegramente de BLOCK 02 FIX02.
+
+---
+
+### 01. DOCUMENTACIÓN MAESTRA
+
+Consultar obligatoriamente:
+
+- MOST_MASTER_v1.0.txt.
+- MOST_MASTER_ADENDA_01.txt.
+- SPUTNIK_MASTER_ADENDA_02.txt.
+- SPUTNIK_CURRICULO_A1_v1.1_OFICIAL.txt.
+- SPUTNIK_PROTOCOLO_ACADEMICO_v1.0.txt.
+- SPUTNIK_INVENTARIO_LEXICO_A1_REGISTRO.tsv.
+- Imagen oficial del logotipo.
+- Código completo de BLOCK 02 FIX02.
+- SPUTNIK_FORMAT_SPEC_v1.0_RC1.md.
+- Esquemas JSON y ejemplos reales de RC1.
+- Documentación de almacenamiento, importación, persistencia y seguridad.
+
+Mantener las decisiones posteriores aprobadas por Javier y Planteamiento.
+
+Los documentos Word antiguos continúan siendo exclusivamente referencias históricas y pedagógicas.
+
+No convertirlos automáticamente en el contenido definitivo del nuevo curso.
+
+---
+
+### 02. OBJETIVOS DEL BLOCK 03
+
+Implementar realmente:
+
+1. Visor académico completo de teoría estructurada.
+2. Índice interno de lecciones.
+3. Navegación entre apartados.
+4. Representación de tablas académicas.
+5. Presentación de ejemplos bilingües.
+6. Visualización configurable de traducciones y transcripciones.
+7. Búsqueda dentro de la teoría.
+8. Marcadores personales.
+9. Apuntes personales.
+10. Preferencias de lectura.
+11. Conservación de la posición de lectura.
+12. Visualización segura de imágenes compatibles.
+13. Enlaces internos entre conceptos.
+14. Exportación básica a Word editable.
+15. Ajustes visuales pendientes de BLOCK 02.
+
+No desarrollar todavía los motores interactivos de ejercicios ni tests, reservados para BLOCK 04.
+
+---
+
+### 03. CONSERVACIÓN DE LA BASE EXISTENTE
+
+Mantener íntegramente:
+
+- Identidad gráfica.
+- Logotipo.
+- Currículo dinámico.
+- Biblioteca jerárquica.
+- Inventario avanzado.
+- Importador.
+- Editor.
+- Historial.
+- Revisiones.
+- Archivo.
+- Seguridad.
+- Copias de seguridad.
+- Restauración.
+- Contrato RC1.
+- Identificadores estables.
+- Configuración.
+- Datos personales existentes.
+
+Javier dispone actualmente de una instalación con el currículo oficial A1 importado.
+
+La actualización no deberá requerir volver a importar el currículo.
+
+No reiniciar datos ni generar progreso ficticio.
+
+Mantener la ruta de almacenamiento:
+
+`%LOCALAPPDATA%\SPUTNIK`
+
+---
+
+### 04. IDENTIDAD VISUAL
+
+Conservar la identidad aprobada:
+
+- Azul tinta #142D40.
+- Rojo ruso #A33D32.
+- Papel crema #F5F2E9.
+- Oro antiguo #D5A35B.
+- Verde auxiliar #386D59.
+
+Mantener el logotipo oficial sin rediseñarlo.
+
+Mantener la estética editorial rusa y retroespacial contemporánea.
+
+El visor deberá resultar especialmente cómodo para leer durante sesiones largas.
+
+No utilizar controles anticuados ni volver al aspecto administrativo de FIX01.
+
+---
+
+### 05. BOTONES GLOBALES VOLVER E INICIO
+
+Javier solicita expresamente incorporar dos controles de navegación.
+
+**Volver**
+
+- Regresará a la pantalla anterior relevante.
+- Desde una lección permitirá regresar al módulo correspondiente.
+- Desde un módulo permitirá regresar al nivel.
+- Desde el nivel permitirá regresar a la selección de niveles.
+- Desde otras secciones respetará el historial de navegación coherente.
+- No volverá a ejecutar operaciones de escritura, importación o restauración.
+
+**Inicio**
+
+- Regresará directamente al panel principal de Sputnik.
+- No eliminará datos.
+- No reiniciará innecesariamente la posición de estudio.
+
+Ambos botones deberán:
+
+- Tener iconos modernos.
+- Disponer de texto o ayuda contextual inequívoca.
+- Mantener una posición coherente.
+- Estar accesibles sin desplazarse verticalmente.
+- Deshabilitarse cuando no exista una acción aplicable.
+
+Conservar las rutas de navegación existentes como accesos directos a niveles superiores.
+
+No sustituirlas por un sistema exclusivamente lineal.
+
+---
+
+### 06. ELIMINACIÓN DE RECUADROS BLANCOS SOBREDIMENSIONADOS
+
+Las capturas reales de FIX02 muestran contenedores blancos excesivamente altos en:
+
+- Selección de niveles.
+- Vista general del nivel.
+- Vista de módulo.
+
+En algunos casos ocupan una gran superficie para mostrar una única frase.
+
+Eliminar esos contenedores de altura innecesaria.
+
+Mostrar las descripciones breves directamente bajo los títulos o mediante componentes ajustados a su contenido.
+
+No eliminar las descripciones curriculares.
+
+Si existe una descripción extensa, permitir su lectura completa mediante ajuste natural o expansión.
+
+Evitar alturas mínimas fijas injustificadas.
+
+El espacio recuperado deberá utilizarse para mostrar más tarjetas académicas.
+
+---
+
+### 07. AJUSTE DE TARJETAS Y NAVEGACIÓN
+
+Revisar la distribución de niveles y módulos.
+
+Para los seis niveles, utilizar preferentemente una distribución de tres columnas y dos filas en pantalla amplia, siempre que resulte legible.
+
+Para los módulos del A1, procurar que los ocho módulos puedan visualizarse simultáneamente cuando exista espacio suficiente.
+
+No imponer una distribución fija a currículos de otros tamaños.
+
+Utilizar cuadrículas adaptables.
+
+Diferenciar visualmente:
+
+- Nivel.
+- Módulo.
+- Lección.
+- Examen de módulo.
+- Examen final.
+- Anexos.
+
+Los exámenes podrán utilizar una tarjeta horizontal destacada con iconografía propia.
+
+Evitar repetir innecesariamente textos como «0 consultadas», «0 autorizadas» y «Planificado» cuando puedan presentarse de forma más clara.
+
+Mantener la información real y distinguir disponibilidad de progreso.
+
+Conservar el índice rápido opcional.
+
+---
+
+### 08. ARQUITECTURA DEL VISOR ACADÉMICO
+
+Crear un módulo de renderizado académico independiente de:
+
+- Importación.
+- Almacenamiento.
+- Corrección.
+- Evaluación.
+- Edición administrativa.
+
+El visor deberá interpretar el contenido estructurado almacenado mediante el contrato RC1.
+
+No depender de los títulos, identificadores o número de apartados de una lección concreta.
+
+La fuente de verdad será el contenido canónico y sus revisiones.
+
+No generar una copia editorial independiente que pueda quedar desactualizada.
+
+Preparar componentes reutilizables para futuras secciones de gramática, diccionario y anexos.
+
+---
+
+### 09. ESTRUCTURA DE UNA LECCIÓN
+
+Conservar obligatoriamente:
+
+**TEORÍA — EJERCICIOS — TEST**
+
+En ese orden.
+
+La vista de lección deberá mostrar:
+
+- Ruta académica.
+- Título español.
+- Título ruso.
+- Objetivos.
+- Prerrequisitos.
+- Disponibilidad.
+- Controles de navegación.
+- Herramientas de lectura.
+
+La pestaña TEORÍA contendrá el visor completo.
+
+EJERCICIOS y TEST mostrarán su contenido o disponibilidad de acuerdo con las capacidades reales del bloque.
+
+No habilitar sesiones, correcciones ni calificaciones todavía.
+
+No revelar soluciones o respuestas correctas en el espacio del alumno.
+
+---
+
+### 10. ÍNDICE INTERACTIVO DE TEORÍA
+
+Incorporar un índice lateral de la lección.
+
+Generarlo dinámicamente a partir de las secciones y encabezados estructurados disponibles.
+
+Permitir:
+
+- Seleccionar apartados.
+- Expandir y contraer niveles cuando existan.
+- Identificar el apartado actual.
+- Volver a secciones anteriores.
+- Navegar al apartado siguiente.
+- Acceder a marcadores.
+- Consultar títulos completos.
+
+El índice deberá mantenerse visible mientras se estudia cuando exista anchura suficiente.
+
+En ventanas pequeñas deberá poder ocultarse o desplegarse.
+
+Permitir ajustar su anchura.
+
+No inventar apartados inexistentes.
+
+No codificar una estructura fija de lección.
+
+No cambiar arbitrariamente el orden académico.
+
+---
+
+### 11. REPRESENTACIÓN COMPLETA DE TEORÍA
+
+Interpretar todos los tipos de bloques teóricos básicos definidos en RC1:
+
+- heading.
+- paragraph.
+- rule.
+- exception.
+- note.
+- warning.
+- summary.
+- list.
+- table.
+- example.
+
+Mantener sus significados académicos.
+
+Representar visualmente:
+
+- Títulos y subtítulos.
+- Párrafos.
+- Enumeraciones.
+- Reglas.
+- Excepciones.
+- Advertencias.
+- Notas.
+- Resúmenes.
+- Ejemplos bilingües.
+- Referencias.
+- Clasificaciones académicas.
+
+No convertir todo el contenido en una cadena de texto plano.
+
+No interpretar campos desconocidos como instrucciones ejecutables.
+
+No aceptar HTML activo procedente de paquetes importados.
+
+Conservar y escapar correctamente cualquier texto recibido.
+
+---
+
+### 12. EXTENSIÓN Y PROFUNDIDAD ACADÉMICA
+
+Sputnik no debe imponer límites artificiales de páginas, palabras, apartados o ejemplos por lección.
+
+El contenido puede ser muy extenso.
+
+El visor deberá:
+
+- Mostrarlo íntegramente.
+- Permitir navegación por secciones.
+- Mantener un rendimiento adecuado.
+- Cargar contenido por apartados cuando resulte necesario.
+- Conservar la estructura.
+- Evitar bloqueos de interfaz.
+
+No resumir, truncar ni reformular automáticamente la teoría.
+
+Respetar los límites técnicos de seguridad documentados en el contrato.
+
+Probar lecciones extensas mediante fixtures sintéticos de tamaño representativo.
+
+No generar por iniciativa propia teoría académica definitiva para estas pruebas.
+
+---
+
+### 13. TABLAS ACADÉMICAS
+
+Las tablas serán un componente fundamental de Sputnik.
+
+Representarlas a partir de sus encabezados y celdas estructuradas.
+
+Admitir correctamente:
+
+- Tablas cortas.
+- Tablas extensas.
+- Múltiples columnas.
+- Texto multilineal.
+- Cirílico.
+- Acentos combinantes.
+- Comparaciones gramaticales.
+- Ejemplos bilingües.
+
+Diseño:
+
+- Encabezados diferenciados.
+- Espaciado cómodo.
+- Contraste.
+- Bordes suaves.
+- Ajuste del texto.
+- Alternancia visual de filas cuando aporte legibilidad.
+
+No convertir tablas en imágenes.
+
+Cuando una tabla sea demasiado ancha, permitir desplazamiento horizontal localizado sin inutilizar el resto de la página.
+
+Conservar todas las celdas sin pérdidas.
+
+Preparar su reproducción editable en Word.
+
+---
+
+### 14. EJEMPLOS Y PRESENTACIÓN BILINGÜE
+
+Representar de manera diferenciada:
+
+- Texto ruso.
+- Texto ruso acentuado.
+- Traducción española.
+- Transcripción.
+- Explicación.
+- Información contextual.
+
+Utilizar una jerarquía tipográfica coherente.
+
+El cirílico debe tener suficiente tamaño y legibilidad.
+
+No sustituir el texto ruso por su transliteración.
+
+No generar traducciones o transcripciones nuevas automáticamente.
+
+Mostrar exclusivamente las incorporadas y validadas por Profesor o las identificadas como fixtures técnicos.
+
+---
+
+### 15. MOSTRAR Y OCULTAR TRADUCCIONES
+
+Incorporar opciones de lectura para:
+
+- Mostrar traducciones.
+- Ocultar traducciones cuando sea pedagógicamente adecuado.
+- Mostrar transcripción.
+- Ocultar transcripción.
+
+Las opciones solamente afectarán a campos identificados semánticamente como tales.
+
+No ocultar arbitrariamente párrafos completos en español.
+
+No eliminar información necesaria para comprender una regla.
+
+Conservar las preferencias del usuario.
+
+Cuando un ejemplo no disponga de traducción o transcripción, no inventarla.
+
+Estas opciones no modificarán el contenido académico almacenado.
+
+---
+
+### 16. CLASIFICACIÓN F/C/A
+
+El currículo oficial distingue:
+
+- F: Fundamental.
+- C: Complementario.
+- A: Anticipo.
+
+Representar estas categorías cuando estén declaradas en los datos.
+
+Utilizar denominaciones comprensibles en español.
+
+Permitir diferenciar visualmente:
+
+- Contenido fundamental del nivel.
+- Ampliaciones complementarias.
+- Anticipos de contenidos posteriores.
+
+No deducir automáticamente la clasificación de un texto que no la incluya.
+
+No considerar evaluables los anticipos.
+
+No ocultar información sin que el usuario conozca el efecto de su selección.
+
+---
+
+### 17. BÚSQUEDA DENTRO DE UNA LECCIÓN
+
+Implementar búsqueda real sobre el contenido académico consultable.
+
+Permitir buscar:
+
+- Palabras españolas.
+- Palabras rusas.
+- Títulos.
+- Conceptos.
+- Ejemplos.
+- Contenido de tablas.
+- Apartados.
+
+Mostrar:
+
+- Número de coincidencias.
+- Apartado correspondiente.
+- Fragmento contextual.
+- Acceso directo al resultado.
+- Navegación entre coincidencias.
+
+Resaltar resultados de manera legible.
+
+Considerar opciones de búsqueda insensible a mayúsculas y a acentos tónicos, sin modificar los textos originales.
+
+No aplicar automáticamente equivalencia entre е y ё.
+
+Si se ofrece una búsqueda flexible adicional, documentarla y distinguirla de una coincidencia exacta.
+
+La búsqueda no deberá exponer materiales no autorizados ni respuestas de tests.
+
+---
+
+### 18. PREFERENCIAS DE LECTURA
+
+Incorporar controles para:
+
+- Aumentar tamaño de letra.
+- Disminuir tamaño de letra.
+- Restablecer tamaño predeterminado.
+- Mostrar u ocultar índice.
+- Mostrar u ocultar traducciones.
+- Mostrar u ocultar transcripciones.
+
+Valorar un modo de lectura ampliado que reduzca elementos administrativos.
+
+No modificar el tamaño del resto de la interfaz innecesariamente.
+
+Conservar las preferencias después de cerrar y volver a abrir Sputnik.
+
+Garantizar que las tablas y textos siguen siendo accesibles al aumentar el tamaño de lectura.
+
+---
+
+### 19. MARCADORES PERSONALES
+
+Implementar marcadores persistentes.
+
+El alumno podrá guardar un apartado importante y volver posteriormente a él.
+
+Cada marcador deberá asociarse a:
+
+- Identificador estable de lección.
+- Identificador del apartado o bloque.
+- Revisión correspondiente.
+- Fecha.
+- Título descriptivo.
+
+Permitir:
+
+- Añadir marcador.
+- Retirar marcador.
+- Consultar marcadores de la lección.
+- Navegar hasta el contenido marcado.
+
+No duplicar marcadores idénticos.
+
+Una actualización académica no deberá provocar su desaparición silenciosa.
+
+Cuando cambie o desaparezca un apartado, conservar la referencia histórica e informar de su situación.
+
+---
+
+### 20. APUNTES PERSONALES
+
+Implementar apuntes personales independientes del contenido académico.
+
+Permitir:
+
+- Crear una nota.
+- Editarla.
+- Guardarla.
+- Eliminarla mediante una acción consciente.
+- Asociarla a una lección, sección o bloque.
+- Consultar las notas de una lección.
+
+Los apuntes deberán ser persistentes.
+
+No modificar la teoría original cuando el alumno escriba una nota.
+
+No almacenar los apuntes dentro de los paquetes generados por Profesor.
+
+No enviarlos automáticamente fuera del equipo.
+
+Conservar texto español y cirílico correctamente.
+
+Mostrar claramente cuándo se está editando una nota personal.
+
+Si existen modificaciones sin guardar, utilizar una política segura y comprensible.
+
+---
+
+### 21. POSICIÓN DE LECTURA Y CONTINUACIÓN
+
+Registrar la última posición de consulta real.
+
+Al cerrar y reabrir Sputnik, permitir continuar en:
+
+- Nivel.
+- Módulo.
+- Lección.
+- Apartado.
+- Pestaña pertinente.
+
+Desde Inicio, el botón de continuación deberá abrir la posición correspondiente cuando siga siendo válida.
+
+No confundir:
+
+- Consulta de una ficha curricular.
+- Lectura de teoría.
+- Estudio completado.
+- Dominio académico.
+
+No marcar una lección como completada solamente porque el alumno ha llegado al último apartado.
+
+No generar porcentajes de aprendizaje sin una definición aprobada.
+
+---
+
+### 22. RECURSOS VISUALES
+
+Implementar visualización segura de los recursos PNG y JPEG admitidos por RC1.
+
+Mostrar imágenes relacionadas con su contenido mediante referencias reales.
+
+Permitir:
+
+- Visualización ajustada a la página.
+- Conservación de proporciones.
+- Ampliación cuando sea útil.
+- Texto alternativo o descripción cuando exista.
+
+No realizar descargas automáticas.
+
+No ejecutar archivos importados.
+
+No permitir rutas externas arbitrarias.
+
+No incorporar contenido activo.
+
+Los recursos sonoros WAV podrán mostrar su existencia y estado, pero su reproducción y los motores completos de audio se desarrollarán en BLOCK 08.
+
+No ocultar silenciosamente recursos que todavía no puedan representarse.
+
+---
+
+### 23. ENLACES ENTRE CONTENIDOS
+
+Permitir navegar entre referencias académicas compatibles.
+
+Por ejemplo:
+
+- De un ejemplo a una regla.
+- De una excepción a su explicación principal.
+- De una lección a un prerrequisito.
+- De una sección a otra relacionada.
+
+Utilizar identificadores reales.
+
+No crear enlaces rotos.
+
+Informar cuando el contenido de destino todavía no esté disponible.
+
+Conservar el historial de navegación para que Volver funcione correctamente.
+
+Las referencias bibliográficas externas no deberán abrirse o descargarse automáticamente.
+
+---
+
+### 24. FUENTES Y REFERENCIAS ACADÉMICAS
+
+Incorporar una presentación clara de las referencias asociadas a la teoría.
+
+Mostrar, cuando estén disponibles:
+
+- Autor o institución.
+- Título.
+- Edición.
+- URL.
+- Localizador.
+- Fecha de consulta.
+- Afirmación respaldada.
+
+No inventar ni completar automáticamente referencias ausentes.
+
+No afirmar que una fuente ha sido consultada por el programa.
+
+Conservar la trazabilidad académica establecida por Profesor Sputnik.
+
+---
+
+### 25. EXPORTACIÓN BÁSICA A WORD
+
+Implementar generación real de documentos DOCX editables.
+
+No depender de que Microsoft Word esté instalado.
+
+Utilizar una biblioteca adecuada y documentar sus dependencias.
+
+La exportación deberá reproducir el contenido canónico almacenado, sin generar nueva teoría ni modificar traducciones.
+
+Permitir seleccionar el alcance disponible:
+
+- Apartado.
+- Lección completa.
+- Selección de lecciones.
+- Módulo.
+- Nivel o currículo disponible.
+
+Permitir seleccionar las categorías compatibles:
+
+- Teoría.
+- Ejercicios.
+- Soluciones de ejercicios.
+- Tests.
+- Soluciones de tests.
+- Apuntes personales.
+
+No afirmar que existe un material cuando solamente está planificado.
+
+Identificar los tipos de contenido aún no exportables y explicar su limitación.
+
+La exportación de actividades no constituye un motor de evaluación.
+
+---
+
+### 26. DOCUMENTOS INDEPENDIENTES Y COMBINADOS
+
+Preparar la exportación para producir:
+
+- Un documento de teoría.
+- Un cuaderno de ejercicios.
+- Un documento de soluciones.
+- Un documento de tests.
+- Un documento de soluciones de tests.
+- Un documento integrado, cuando el usuario lo solicite.
+
+Las soluciones nunca deberán incluirse por defecto en documentos de práctica o evaluación.
+
+Su incorporación será una opción expresa y diferenciada.
+
+No exportar accidentalmente respuestas durante una futura sesión de test.
+
+Cuando se exporten apuntes, identificarlos como contenido personal del alumno.
+
+---
+
+### 27. DISEÑO EDITORIAL DEL WORD
+
+La exportación de BLOCK 03 será básica, pero deberá resultar limpia y utilizable.
+
+Incorporar:
+
+- Identidad Sputnik.
+- Título académico.
+- Nivel.
+- Módulo.
+- Lección.
+- Jerarquía de encabezados.
+- Párrafos editables.
+- Listas.
+- Tablas editables.
+- Ejemplos bilingües.
+- Referencias.
+- Imágenes compatibles.
+- Separación clara de apartados.
+
+Utilizar tipografías compatibles con cirílico.
+
+Preservar Ё/ё y los acentos combinantes.
+
+No convertir el documento completo en imágenes.
+
+No introducir saltos de página arbitrarios que perjudiquen la lectura.
+
+Incluir información de procedencia y revisión de los materiales exportados.
+
+La colección editorial definitiva, la exportación PDF completa y las opciones avanzadas de impresión pertenecen a BLOCK 12.
+
+---
+
+### 28. DIÁLOGO DE EXPORTACIÓN
+
+Crear una interfaz moderna de exportación.
+
+Permitir:
+
+- Elegir alcance.
+- Elegir categorías.
+- Elegir documentos separados o integrados.
+- Incluir expresamente soluciones.
+- Incluir expresamente apuntes.
+- Seleccionar destino.
+- Consultar un resumen previo.
+- Confirmar o cancelar.
+
+Mostrar avisos claros si faltan materiales.
+
+No sobrescribir archivos existentes sin confirmación.
+
+El usuario no deberá manipular JSON ni utilizar terminales.
+
+---
+
+### 29. CONTRATO ACADÉMICO Y COMPATIBILIDAD
+
+Mantener SPUTNIK_FORMAT v1.0 RC1 como punto de partida.
+
+No introducir cambios incompatibles únicamente para facilitar el renderizado.
+
+Distinguir:
+
+- Datos que pueden almacenarse.
+- Datos que pueden renderizarse.
+- Datos que pueden exportarse.
+- Actividades que pueden ejecutarse.
+- Actividades que pueden evaluarse.
+
+Si el desarrollo descubre una limitación real del contrato, documentarla.
+
+Cualquier modificación deberá:
+
+- Estar justificada.
+- Mantener compatibilidad cuando resulte posible.
+- Tener versionado explícito.
+- Incluir esquemas y documentación.
+- Incluir pruebas.
+- Ser comunicada a Planteamiento antes de comprometer una nueva versión definitiva.
+
+No reinterpretar silenciosamente campos académicos.
+
+---
+
+### 30. PERSISTENCIA Y MIGRACIONES
+
+Si resulta necesario ampliar SQLite para marcadores, notas, preferencias o posición de lectura, realizar una migración controlada.
+
+Conservar:
+
+- Currículo previamente importado.
+- Entidades.
+- Revisiones.
+- Configuración.
+- Historial.
+- Consultas anteriores.
+- Recursos.
+- Copias de seguridad.
+
+No reiniciar la base de datos.
+
+Asociar los datos personales a identificadores y revisiones estables.
+
+Actualizar las copias de seguridad y restauración para incluir las nuevas tablas.
+
+Comprobar instalación limpia y actualización desde FIX02 con datos existentes.
+
+---
+
+### 31. PAQUETES DE DEMOSTRACIÓN DEL VISOR
+
+Crear fixtures técnicos específicos para probar:
+
+- Lección extensa.
+- Múltiples secciones.
+- Encabezados.
+- Reglas.
+- Excepciones.
+- Listas.
+- Tablas anchas.
+- Tablas largas.
+- Ejemplos bilingües.
+- Acentos combinantes.
+- Clasificaciones F/C/A.
+- Imágenes compatibles.
+- Referencias.
+- Enlaces internos.
+- Actualizaciones de apartados.
+
+Los fixtures deberán permanecer aislados del currículo real.
+
+Crear una forma segura de probar su representación utilizando el mismo componente de renderizado que utilizará el alumno.
+
+No publicarlos como material académico real ni incorporarlos a los contadores de progreso.
+
+Entregar paquetes .sputnik reales y utilizables.
+
+---
+
+### 32. PILOTO DE INTEROPERABILIDAD CON PROFESOR
+
+Profesor Sputnik permanece suspendido para la producción académica masiva.
+
+Planteamiento podrá autorizar un encargo académico piloto limitado una vez cerrado BLOCK 02.
+
+Diseño deberá proporcionar los datos necesarios para dicho encargo:
+
+- Contrato vigente.
+- Esquemas.
+- Identificadores oficiales.
+- Matriz de capacidades.
+- Ejemplos.
+- Validador.
+- Instrucciones de importación.
+- Limitaciones conocidas.
+
+El visor deberá poder procesar un paquete producido independientemente por Profesor, sin adaptación manual del código a esa lección.
+
+El piloto no será la primera lección académica completa.
+
+No esperar a dicho piloto para desarrollar los componentes generales ni las pruebas sintéticas.
+
+No declarar verificada la interoperabilidad con Profesor hasta probar efectivamente su paquete.
+
+---
+
+### 33. LOCALIZACIÓN Y ACCESIBILIDAD
+
+Mantener la interfaz ordinaria en español.
+
+Conservar los títulos y ejemplos rusos procedentes de datos académicos.
+
+No mostrar enumeraciones internas innecesariamente.
+
+Mantener los desplegables modernos de FIX02.
+
+Comprobar:
+
+- Navegación por teclado.
+- Foco.
+- Contraste.
+- Tamaño de texto.
+- Desplazamiento.
+- Ventanas pequeñas.
+- Escalado.
+- Legibilidad de tablas.
+- Ausencia de recortes.
+
+Los nuevos componentes deberán seguir el sistema visual global de Sputnik.
+
+---
+
+### 34. PRUEBAS AUTOMATIZADAS
+
+Conservar las 240 pruebas principales de FIX02 y las comprobaciones de escalado.
+
+Añadir pruebas específicas para:
+
+- Navegación Inicio y Volver.
+- Conservación de rutas.
+- Nueva distribución de niveles y módulos.
+- Eliminación de espacios sobredimensionados.
+- Renderizado de todos los bloques teóricos.
+- Tablas.
+- Unicode.
+- Ejemplos bilingües.
+- Traducciones.
+- Transcripciones.
+- Búsqueda.
+- Clasificación F/C/A.
+- Recursos.
+- Enlaces.
+- Marcadores.
+- Apuntes.
+- Preferencias.
+- Posición de lectura.
+- Persistencia.
+- Migraciones.
+- Copias de seguridad.
+- Restauración.
+- Lecciones extensas.
+- Exportación Word.
+- Separación de soluciones.
+- Fidelidad al contenido canónico.
+- Prevención de exposición de materiales no autorizados.
+
+No eliminar pruebas funcionales anteriores.
+
+No utilizar skip o xfail para ocultar regresiones.
+
+Distinguir pruebas ejecutadas y pendientes.
+
+---
+
+### 35. VALIDACIÓN DE DOCUMENTOS WORD
+
+Generar documentos reales de demostración mediante el exportador implementado.
+
+Comprobar:
+
+- Integridad del DOCX.
+- Apertura correcta.
+- Contenido editable.
+- Preservación de texto español y ruso.
+- Acentos.
+- Listas.
+- Encabezados.
+- Tablas.
+- Imágenes.
+- Referencias.
+- Ausencia de contenido truncado.
+- Ausencia de soluciones cuando no se solicitan.
+
+Comparar los contenidos exportados con las entidades académicas originales.
+
+Entregar ejemplos generados realmente mediante el código.
+
+No confundir un documento maquetado manualmente con una prueba del exportador.
+
+---
+
+### 36. COMPILACIÓN Y PROTECCIÓN CURRICULAR
+
+Mantener:
+
+- Archivo .gitattributes.
+- Protección de las fuentes oficiales.
+- SHA-256 curricular aprobado.
+- Verificación posterior al checkout.
+- Pruebas obligatorias.
+- Pruebas Qt.
+- Escalado al 125 % y 150 %.
+- Smoke test.
+- Comprobación del icono.
+- Hash del EXE.
+- Informe real de comprobaciones antivirus.
+
+Workflow:
+
+**SPUTNIK Windows — BLOCK 03 BUILD01**
+
+Compilación exclusivamente manual mediante workflow_dispatch.
+
+El artefacto Windows contendrá únicamente SPUTNIK.exe directamente en su raíz.
+
+El artefacto de validación será independiente.
+
+Javier no tendrá que instalar Python ni utilizar terminales.
+
+---
+
+### 37. PROTOCOLO DE ENTREGA INCREMENTAL
+
+Entregar obligatoriamente:
+
+**SPUTNIK_v0.1_BLOCK03_BUILD01_SUBIR_A_GITHUB.zip**
+
+Solamente archivos nuevos y modificados respecto a BLOCK 02 FIX02 STABLE.
+
+**SPUTNIK_v0.1_BLOCK03_BUILD01_COMPLETO.zip**
+
+Proyecto completo y autosuficiente.
+
+Además:
+
+- Identificar versión de origen.
+- Relacionar archivos nuevos.
+- Relacionar archivos modificados.
+- Relacionar archivos retirados.
+- Comparar mediante SHA-256.
+- Reconstruir el proyecto aplicando la actualización incremental.
+- Comparar rutas y bytes con el proyecto completo.
+- Ejecutar pruebas sobre la reconstrucción.
+
+Prestar especial atención a .github y .gitattributes.
+
+No exigir volver a subir archivos idénticos.
+
+---
+
+### 38. ENTREGABLES ADICIONALES
+
+Entregar:
+
+- Informe de arquitectura del visor.
+- Documentación de cambios.
+- Documentación de migraciones.
+- Informe de compatibilidad RC1.
+- Paquetes de prueba.
+- Documentos Word generados mediante el exportador.
+- Informe de pruebas automatizadas.
+- Informe de regresión.
+- Manifiesto de archivos.
+- Instrucciones GitHub.
+- Checklist Windows.
+- Previsualizaciones del visor.
+- Previsualizaciones de índice y tablas.
+- Previsualizaciones de marcadores y apuntes.
+- Previsualización del diálogo de exportación.
+- Limitaciones pendientes.
+
+Diferenciar capturas reales de Qt y representaciones conceptuales.
+
+---
+
+### 39. CRITERIOS DE ACEPTACIÓN
+
+BLOCK 03 solamente podrá considerarse candidato a STABLE cuando:
+
+A. Compile correctamente en GitHub.
+
+B. El EXE abra sin instalar Python.
+
+C. Conserve todos los datos de FIX02.
+
+D. Inicio y Volver funcionen correctamente.
+
+E. Desaparezcan los contenedores blancos sobredimensionados.
+
+F. Las tarjetas aprovechen mejor el espacio disponible.
+
+G. El visor represente toda la teoría compatible.
+
+H. El índice sea dinámico y navegable.
+
+I. Las tablas sean legibles.
+
+J. Los ejemplos bilingües se representen correctamente.
+
+K. Funcionen las opciones de traducción y transcripción.
+
+L. La búsqueda encuentre resultados reales.
+
+M. Los marcadores sean persistentes.
+
+N. Los apuntes sean persistentes.
+
+O. Se conserve la posición de lectura.
+
+P. Las imágenes compatibles se visualicen.
+
+Q. Los enlaces internos funcionen.
+
+R. Se preserven las revisiones académicas.
+
+S. No se expongan materiales no autorizados.
+
+T. No se revelen soluciones de tests.
+
+U. La exportación Word genere documentos reales y editables.
+
+V. Las tablas exportadas conserven sus datos.
+
+W. Las soluciones se mantengan separadas por defecto.
+
+X. Funcionen copias de seguridad y restauración.
+
+Y. Las pruebas automatizadas sean satisfactorias.
+
+Z. Se conserve el funcionamiento offline.
+
+AA. Se verifique la actualización incremental.
+
+AB. Se pruebe la interoperabilidad académica cuando esté disponible el piloto autorizado.
+
+AC. Javier valide expresamente el funcionamiento real.
+
+No declarar STABLE unilateralmente.
+
+---
+
+### 40. LÍMITES DEL ENCARGO
+
+No comenzar BLOCK 04.
+
+No desarrollar todavía:
+
+- Motor completo de ejercicios.
+- Corrección automática.
+- Teclado cirílico especializado.
+- Tests interactivos.
+- Cronómetros de examen.
+- Diccionario completo.
+- Repetición espaciada.
+- Laboratorio gramatical.
+- Pronunciación.
+- Dictados.
+- Conversaciones.
+- Sincronización móvil.
+- Exportación editorial PDF completa.
+
+No solicitar ni fabricar masivamente contenidos académicos.
+
+El programa deberá quedar preparado para dichas funcionalidades, no simularlas.
+
+---
+
+### 41. INSTRUCCIÓN FINAL
+
+Desarrollar realmente:
+
+**SPUTNIK v0.1 — BLOCK 03 — BUILD01**
+
+El objetivo es construir el espacio académico donde Javier estudiará ruso, aprovechando toda la infraestructura desarrollada en los dos primeros bloques.
+
+Aplicar las pequeñas correcciones visuales aprobadas.
+
+Construir un visor moderno, flexible, cómodo, fiel al contenido académico y capaz de representar lecciones de gran extensión.
+
+Incorporar herramientas personales de estudio y una primera exportación funcional a Word.
+
+Conservar todas las funcionalidades existentes.
+
+No entregar solamente una maqueta.
+
+No declarar STABLE unilateralmente.
+
+No comenzar BLOCK 04.
+
+**СПУТНИК — Твой спутник в изучении русского языка.**

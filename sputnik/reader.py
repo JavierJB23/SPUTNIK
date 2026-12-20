@@ -1,0 +1,616 @@
+"""Section-oriented Qt reader for both authorized lessons and isolated demonstrations."""
+
+from html import escape
+from PySide6.QtCore import Qt, QTimer, QAbstractTableModel, QModelIndex
+from PySide6.QtGui import QPixmap, QTextCursor, QKeySequence, QShortcut
+from PySide6.QtWidgets import (
+    QWidget,
+    QVBoxLayout,
+    QHBoxLayout,
+    QTreeWidget,
+    QTreeWidgetItem,
+    QSplitter,
+    QScrollArea,
+    QPushButton,
+    QLineEdit,
+    QFrame,
+    QDialog,
+    QTableView,
+    QHeaderView,
+    QSizePolicy,
+    QMenu,
+    QMessageBox,
+    QTextEdit,
+)
+from .study_dialogs import btn, text, Note, Records, Export
+from .study import preference, remember
+from .theory import content, TYPES, search
+
+
+class Matrix(QAbstractTableModel):
+    def __init__(self, data, parent):
+        super().__init__(parent)
+        self.values = data
+
+    def rowCount(self, parent=QModelIndex()):
+        return len(self.values) - 1
+
+    def columnCount(self, parent=QModelIndex()):
+        return len(self.values[0])
+
+    def data(self, index, role):
+        if index.isValid() and role == Qt.ItemDataRole.DisplayRole:
+            return self.values[index.row() + 1][index.column()]
+
+    def headerData(self, i, axis, role):
+        if role == Qt.ItemDataRole.DisplayRole:
+            return (
+                self.values[0][i] if axis == Qt.Orientation.Horizontal else str(i + 1)
+            )
+
+
+class Grid(QTableView):
+    def __init__(self, data, size, match):
+        super().__init__()
+        self.setModel(Matrix(data, self))
+        self.setWordWrap(True)
+        self.setAlternatingRowColors(True)
+        self.setTextElideMode(Qt.TextElideMode.ElideNone)
+        self.setStyleSheet(
+            f"QTableView{{background:#fffefa;alternate-background-color:#F5F2E9;gridline-color:#dad7cb;font-size:{size}px;selection-background-color:#D5A35B;selection-color:#142D40}} QHeaderView::section{{background:#142D40;color:white;font-size:{size}px;padding:7px}}"
+        )
+        self.setHorizontalScrollMode(self.ScrollMode.ScrollPerPixel)
+        self.setVerticalScrollMode(self.ScrollMode.ScrollPerPixel)
+        self.verticalHeader().hide()
+        self.verticalHeader().setResizeContentsPrecision(-1)
+        self.ensurePolished()
+        h = self.horizontalHeader()
+        h.setMinimumSectionSize(115)
+        h.setStretchLastSection(True)
+        for i, val in enumerate(data[0]):
+            self.setColumnWidth(
+                i,
+                max(
+                    11 * size,
+                    self.fontMetrics()
+                    .boundingRect(0, 0, 100000, 100000, 0, val)
+                    .width()
+                    + 45,
+                ),
+            )
+        h.setMinimumHeight(
+            (max(x.count("\n") for x in data[0]) + 1) * self.fontMetrics().lineSpacing()
+            + 23
+        )
+        self.verticalHeader().setSectionResizeMode(
+            QHeaderView.ResizeMode.ResizeToContents
+        )
+        self.setFixedHeight(min(360, 75 + len(data) * (size * 2 + 8)))
+        self.setAccessibleName("Tabla académica")
+        if match:
+            r, c = match.cell
+            if r:
+                self.setCurrentIndex(self.model().index(r - 1, c))
+                QTimer.singleShot(0, self, lambda: self.scrollTo(self.currentIndex()))
+            else:
+                h.setStyleSheet(
+                    "QHeaderView::section{color:white;background:#386D59;padding:7px}"
+                )
+                QTimer.singleShot(
+                    0,
+                    self,
+                    lambda: self.horizontalScrollBar().setValue(
+                        self.horizontalHeader().sectionPosition(c)
+                    ),
+                )
+
+    def resizeEvent(self, event):
+        super().resizeEvent(event)
+        if self.model() and self.model().rowCount() < 20:
+            self.resizeRowsToContents()
+
+
+class Illustration(QPushButton):
+    def __init__(self, lib, e):
+        super().__init__()
+        self.pic = QPixmap()
+        if not self.pic.loadFromData(lib.blob(e)):
+            raise ValueError("Imagen no compatible")
+        self.setAccessibleName(e["data"].get("description", e["title"]))
+        self.setToolTip("Ampliar imagen")
+        self.setStyleSheet(
+            "QPushButton{background:#F5F2E9;border:0;padding:0} QPushButton:focus{border:2px solid #D5A35B}"
+        )
+        self.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Fixed)
+        self.setFixedHeight(min(290, self.pic.height() + 8))
+        self.clicked.connect(self.zoom)
+
+    def paintEvent(self, event):
+        super().paintEvent(event)
+        from PySide6.QtGui import QPainter
+
+        p = QPainter(self)
+        image = self.pic.scaled(
+            self.size(),
+            Qt.AspectRatioMode.KeepAspectRatio,
+            Qt.TransformationMode.SmoothTransformation,
+        )
+        p.drawPixmap(
+            (self.width() - image.width()) // 2,
+            (self.height() - image.height()) // 2,
+            image,
+        )
+        p.end()
+
+    def zoom(self):
+        d = QDialog(self)
+        d.setWindowTitle(self.accessibleName())
+        v = QVBoxLayout(d)
+        s = QScrollArea()
+        lab = text("")
+        lab.setPixmap(self.pic)
+        lab.adjustSize()
+        s.setWidget(lab)
+        v.addWidget(s)
+        d.resize(800, 550)
+        d.exec()
+
+
+class Reader(QWidget):
+    def __init__(self, lib, lesson, parent=None, go=None, position=None):
+        super().__init__(parent)
+        self.lib = lib
+        self.lesson = lesson
+        self.go = go
+        self.position = position
+        self.back = []
+        self.hits = []
+        self.active = None
+        self.target = lesson["id"]
+        self.section = None
+        self.sections = lib.sub(lesson, "section")
+        self.pref = preference(lib.db, "prefs." + lib.scope, {})
+        self.size = (
+            max(13, min(32, self.pref["size"]))
+            if type(self.pref.get("size")) is int
+            else 17
+        )
+        self.setObjectName("reader")
+        self.setStyleSheet(
+            """QWidget#reader{background:#FFFEFA} QWidget#reader QPushButton{padding:5px 8px;font-size:13px}
+    QWidget#reader QTreeWidget::item{padding:6px 1px} QWidget#reader QLineEdit{padding:5px}
+    QWidget#reader QScrollArea, QWidget#paper{background:#FFFEFA}"""
+        )
+        v = QVBoxLayout(self)
+        v.setContentsMargins(8, 7, 8, 6)
+        v.setSpacing(6)
+        bar = QHBoxLayout()
+        bar.setSpacing(5)
+        v.addLayout(bar)
+        self.toggle = btn("Índice", self.toggle_tree)
+        bar.addWidget(self.toggle)
+        self.prev = btn("‹", lambda: self.step(-1))
+        self.nxt = btn("›", lambda: self.step(1))
+        for b, label in [
+            (self.prev, "Apartado anterior"),
+            (self.nxt, "Apartado siguiente"),
+        ]:
+            b.setAccessibleName(label)
+            b.setToolTip(label)
+            bar.addWidget(b)
+        self.where = text("", "subtitle")
+        bar.addWidget(self.where, 1)
+        settings = btn("Aa", lambda: None)
+        settings.setAccessibleName("Preferencias de lectura")
+        bar.addWidget(settings)
+        menu = QMenu(settings)
+        settings.setMenu(menu)
+        for name, n in [
+            ("Aumentar texto", 2),
+            ("Reducir texto", -2),
+            ("Tamaño original", 0),
+        ]:
+            menu.addAction(name, lambda checked=False, n=n: self.font_change(n))
+        menu.addSeparator()
+        for title, key in [
+            ("Mostrar traducciones", "translations"),
+            ("Mostrar transcripciones", "transcription"),
+        ]:
+            a = menu.addAction(title)
+            a.setCheckable(True)
+            a.setChecked(self.pref.get(key, True))
+            a.toggled.connect(lambda on, k=key: self.setting(k, on))
+        self.star = btn("☆", self.mark)
+        self.star.setAccessibleName("Marcador del apartado")
+        bar.addWidget(self.star)
+        bar.addWidget(btn("Apuntes", self.records))
+        bar.addWidget(btn("Word", lambda: Export(self).exec(), True))
+        find = QHBoxLayout()
+        v.addLayout(find)
+        self.query = QLineEdit()
+        self.query.setAccessibleName("Buscar en la teoría")
+        self.query.setPlaceholderText("Buscar en la teoría…")
+        self.query.setClearButtonEnabled(True)
+        find.addWidget(self.query, 1)
+        self.exact = btn("Exacta", self.find)
+        self.exact.setCheckable(True)
+        self.exact.setToolTip(
+            "Desactivada: ignora mayúsculas y acento agudo. Е y Ё se distinguen."
+        )
+        find.addWidget(self.exact)
+        self.counter = text("")
+        self.counter.setWordWrap(False)
+        find.addWidget(self.counter)
+        for t, n in [("↑", -1), ("↓", 1)]:
+            b = btn(t, lambda checked=False, n=n: self.hit(n))
+            b.setAccessibleName(
+                "Coincidencia anterior" if n < 0 else "Coincidencia siguiente"
+            )
+            find.addWidget(b)
+        self.snippet = text("", "subtitle")
+        self.snippet.hide()
+        v.addWidget(self.snippet)
+        self.delay = QTimer(self)
+        self.delay.setSingleShot(True)
+        self.delay.timeout.connect(self.find)
+        self.query.textChanged.connect(self.schedule)
+        self.query.returnPressed.connect(self.enter)
+        QShortcut(QKeySequence.StandardKey.Find, self, activated=self.query.setFocus)
+        self.split = QSplitter()
+        v.addWidget(self.split, 1)
+        self.tree = QTreeWidget()
+        self.tree.setHeaderLabel("En esta lección")
+        self.tree.setMinimumWidth(118)
+        self.split.addWidget(self.tree)
+        self.items = {}
+
+        def item(e, parent):
+            title = e["data"]["text"] if e["kind"] == "block" else e["title"]
+            obj = QTreeWidgetItem(parent, [title])
+            obj.setToolTip(0, "<qt>" + escape(title) + "</qt>")
+            obj.setData(0, 256, e["id"])
+            self.items[e["id"]] = obj
+            return obj
+
+        top = item(lesson, self.tree)
+        top.setText(0, "Ficha y objetivos")
+        for s in self.sections:
+            branch = item(s, self.tree)
+            for b in lib.sub(s, "block"):
+                if b["data"]["type"] == "heading":
+                    item(b, branch)
+        self.tree.expandAll()
+        self.tree.currentItemChanged.connect(
+            lambda x, _: self.open(x.data(0, 256)) if x else None
+        )
+        self.area = QScrollArea()
+        self.area.setWidgetResizable(True)
+        self.area.setMinimumWidth(235)
+        self.split.addWidget(self.area)
+        self.split.setStretchFactor(1, 1)
+        self.split.setSizes([205, 600])
+        self.tree.setVisible(
+            self.pref.get("index", not parent or parent.width() >= 900)
+        )
+        self.split.setCollapsible(1, False)
+        self.open(self.target)
+
+    def toPlainText(self):
+        return "\n".join(self.strings)
+
+    def toggle_tree(self):
+        self.tree.setVisible(self.tree.isHidden())
+        self.pref["index"] = not self.tree.isHidden()
+        remember(self.lib.db, "prefs." + self.lib.scope, self.pref)
+
+    def setting(self, key, value):
+        self.pref[key] = value
+        remember(self.lib.db, "prefs." + self.lib.scope, self.pref)
+        self.find()
+
+    def font_change(self, n):
+        self.size = max(13, min(32, self.size + n)) if n else 17
+        self.setting("size", self.size)
+
+    def schedule(self):
+        self.hits = []
+        self.delay.start(280)
+
+    def enter(self):
+        if self.delay.isActive():
+            self.find()
+        else:
+            self.hit(1)
+
+    def flags(self):
+        return self.pref.get("translations", True), self.pref.get("transcription", True)
+
+    def find(self):
+        self.delay.stop()
+        q = self.query.text().strip()
+        self.hits = search(
+            self.lib, self.lesson, q, not self.exact.isChecked(), *self.flags()
+        )
+        self.num = -1
+        self.counter.setText("0" if q else "")
+        self.snippet.hide()
+        if self.hits:
+            self.hit(1)
+        else:
+            self.open(self.target)
+
+    def hit(self, n):
+        if not self.hits:
+            return
+        self.num = (self.num + n) % len(self.hits)
+        hit = self.hits[self.num]
+        self.counter.setText(f"{self.num+1} / {len(self.hits)}")
+        self.open(hit.target, hit)
+        self.snippet.setText(
+            (self.lib.rows[self.section]["title"] if self.section else "Ficha")
+            + "  ·  …"
+            + hit.snippet
+            + "…"
+        )
+        self.snippet.show()
+
+    def step(self, n):
+        ids = [self.lesson["id"]] + [s["id"] for s in self.sections]
+        i = ids.index(self.section or ids[0]) + n
+        if 0 <= i < len(ids):
+            self.open(ids[i])
+
+    def follow(self, e):
+        lesson = next((x for x in self.lib.path(e) if x["kind"] == "lesson"), None)
+        if lesson == self.lesson:
+            self.open(e["id"], history=True)
+        elif self.go and lesson:
+            self.go(lesson["id"], e["id"])
+        else:
+            QMessageBox.information(self, "Referencia", "Destino fuera de esta vista.")
+
+    def mark(self):
+        target = self.section or self.target
+        if self.marked:
+            self.lib.change(self.marked)
+        else:
+            self.lib.add(self.lesson["id"], target)
+        self.refresh_mark()
+
+    def refresh_mark(self):
+        t = self.section or self.target
+        self.marked = next(
+            (
+                r
+                for r in self.lib.records(self.lesson["id"])
+                if r["target"] == t and r["note"] is None and not self.lib.status(r)
+            ),
+            None,
+        )
+        self.star.setText("★" if self.marked else "☆")
+        self.star.setToolTip("Retirar marcador" if self.marked else "Marcar apartado")
+
+    def records(self):
+        Records(self).exec()
+        self.refresh_mark()
+
+    def note(self, key):
+        Note(self, self.lib, self.lesson["id"], key).exec()
+
+    def open(self, key, hit=None, history=False):
+        e = self.lib.rows.get(key)
+        if (
+            not e
+            or e["kind"] not in ("lesson", "section", "block")
+            or self.lesson not in self.lib.path(e)
+        ):
+            return
+        if not hit:
+            self.snippet.hide()
+        if history and self.target != key:
+            self.back.append(self.target)
+        self.target = key
+        self.section = (
+            e["parent"]
+            if e["kind"] == "block"
+            else key if e["kind"] == "section" else None
+        )
+        root = self.lib.rows[self.section] if self.section else self.lesson
+        i = self.sections.index(root) + 1 if self.section else 0
+        self.prev.setEnabled(i > 0)
+        self.nxt.setEnabled(i < len(self.sections))
+        self.where.setText(f"{i} / {len(self.sections)}" if i else "Ficha")
+        self.where.setToolTip("<qt>" + escape(root["title"]) + "</qt>")
+        self.tree.blockSignals(True)
+        self.tree.setCurrentItem(self.items.get(key, self.items[root["id"]]))
+        self.tree.blockSignals(False)
+        self.refresh_mark()
+        self.strings = []
+        self.active = None
+        paper = QWidget()
+        paper.setObjectName("paper")
+        self.paper = paper
+        layout = QVBoxLayout(paper)
+        layout.setContentsMargins(15, 9, 15, 16)
+        layout.setSpacing(12)
+        if not i:
+            self.strings.append("Objetivos curriculares")
+            layout.addWidget(text(self.strings[0], "eyebrow"))
+            if self.sections:
+                layout.addWidget(
+                    btn("Empezar lectura   →", lambda: self.step(1), True),
+                    0,
+                    Qt.AlignmentFlag.AlignLeft,
+                )
+            if not any(self.lib.sub(s, "block") for s in self.sections):
+                msg = "Todavía no hay teoría publicada para esta lección."
+                layout.addWidget(text(msg))
+                self.strings.append(msg)
+        blocks = self.lib.sub(root, "block") if i else []
+        if i and not blocks:
+            layout.addWidget(text("Apartado sin bloques disponibles."))
+        self.pending = iter([root, *blocks])
+        self.layout_body = layout
+        layout.addStretch()
+        self.area.setWidget(paper)
+        self.area.verticalScrollBar().setValue(0)
+        if self.position:
+            self.position(key)
+        self.fill(paper, hit)
+
+    def fill(self, paper, hit):
+        if paper is not self.paper:
+            return
+        for _ in range(12):
+            e = next(self.pending, None)
+            if not e:
+                return
+            frame = QFrame()
+            v = QVBoxLayout(frame)
+            v.setContentsMargins(12, 9, 12, 10)
+            v.setSpacing(7)
+            t = e["data"].get("type") if e["kind"] == "block" else None
+            if t:
+                color = {
+                    "rule": "#386D59",
+                    "warning": "#A33D32",
+                    "exception": "#A33D32",
+                    "example": "#D5A35B",
+                }.get(t, "#B2C3C7")
+                frame.setObjectName("fragment")
+                frame.setStyleSheet(
+                    "QFrame#fragment{background:#F7F5EE;border-left:3px solid "
+                    + color
+                    + ";border-radius:4px}"
+                )
+            actions = QHBoxLayout()
+            v.addLayout(actions)
+            actions.addWidget(
+                text(
+                    (TYPES.get(t, "Apartado" if self.section else "Lección")).upper()
+                    + "   /   r"
+                    + str(e["revision"]),
+                    "eyebrow",
+                ),
+                1,
+            )
+            actions.addWidget(
+                btn("+ Apunte", lambda checked=False, k=e["id"]: self.note(k))
+            )
+            target = frame
+            for idx, (style, val) in enumerate(content(self.lib, e, *self.flags())):
+                match = (
+                    hit if hit and e["id"] == hit.target and hit.field == idx else None
+                )
+                if style == "table":
+                    w = Grid(val, self.size, match)
+                elif style == "link":
+                    w = btn(
+                        "↗  " + val["title"],
+                        lambda checked=False, x=val: self.follow(x),
+                    )
+                    w.setToolTip("<qt>" + escape(val["title"]) + "</qt>")
+                    w.setSizePolicy(
+                        QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Fixed
+                    )
+                else:
+                    if style == "resource":
+                        d = val["data"]
+                        if d["mime"] != "audio/wav":
+                            try:
+                                v.addWidget(Illustration(self.lib, val))
+                            except Exception:
+                                v.addWidget(
+                                    text("Imagen no disponible o dañada", "eyebrow")
+                                )
+                        val = " · ".join(
+                            filter(
+                                None,
+                                [
+                                    val["title"],
+                                    d.get("description"),
+                                    (
+                                        "WAV · sin reproducción"
+                                        if d["mime"] == "audio/wav"
+                                        else "Pulsa para ampliar"
+                                    ),
+                                    d["source"],
+                                    d["license"],
+                                ],
+                            )
+                        )
+                    self.strings.append(val)
+                    prefix = "•   " if style == "item" else ""
+                    size = self.size + dict(
+                        title=3, heading=4, stress=5, ru=3, ref=-2, phon=-1
+                    ).get(style, 0)
+                    color = {
+                        "class": "#A33D32",
+                        "stress": "#386D59",
+                        "ref": "#49616E",
+                        "phon": "#49616E",
+                        "missing": "#A33D32",
+                    }.get(style, "#142D40")
+                    css = f"font-size:{size}px;color:{color};" + (
+                        "font-weight:700;"
+                        if style in ("title", "stress", "class", "heading")
+                        else ""
+                    )
+                    if len(val) > 1600:
+                        w = QTextEdit()
+                        w.setReadOnly(True)
+                        w.setAcceptRichText(False)
+                        w.setPlainText(prefix + val)
+                        w.setFixedHeight(320)
+                        if match:
+                            cur = w.textCursor()
+                            a = (
+                                len((prefix + val[: match.start]).encode("utf-16-le"))
+                                // 2
+                            )
+                            cur.setPosition(a)
+                            cur.setPosition(
+                                a
+                                + len(val[match.start : match.end].encode("utf-16-le"))
+                                // 2,
+                                QTextCursor.MoveMode.KeepAnchor,
+                            )
+                            w.setTextCursor(cur)
+                            w.ensureCursorVisible()
+                    else:
+                        w = text(prefix + val)
+                        w.setTextInteractionFlags(
+                            Qt.TextInteractionFlag.TextSelectableByMouse
+                            | Qt.TextInteractionFlag.TextSelectableByKeyboard
+                        )
+                        w.setSizePolicy(
+                            QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Preferred
+                        )
+                        if match:
+                            a, b = match.start, match.end
+                            w.setTextFormat(Qt.TextFormat.RichText)
+                            w.setText(
+                                (
+                                    escape(prefix + val[:a])
+                                    + '<span style="background-color:#F3CE84">'
+                                    + escape(val[a:b])
+                                    + "</span>"
+                                    + escape(val[b:])
+                                ).replace("\n", "<br>")
+                            )
+                    w.setStyleSheet(css)
+                v.addWidget(w)
+                if match:
+                    target = w
+            self.layout_body.insertWidget(self.layout_body.count() - 1, frame)
+            if e["id"] == self.target and (self.section or hit):
+                self.active = target
+
+                def focus(w=target):
+                    if self.paper is paper and w is self.active:
+                        self.area.verticalScrollBar().setValue(
+                            max(0, w.mapTo(paper, w.rect().topLeft()).y() - 8)
+                        )
+
+                QTimer.singleShot(0, self, focus)
+        QTimer.singleShot(0, self, lambda: self.fill(paper, hit))

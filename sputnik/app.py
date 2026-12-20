@@ -6,6 +6,8 @@ from PySide6.QtCore import Qt, QUrl, QLockFile, QTimer
 from PySide6.QtGui import QIcon, QFont, QDesktopServices, QPixmap
 from PySide6.QtWidgets import (QApplication,QMainWindow,QWidget,QHBoxLayout,QVBoxLayout,QLabel,QPushButton,QStackedWidget,QTreeWidget,QTreeWidgetItem,QTabWidget,QTextBrowser,QFrame,QScrollArea,QMessageBox,QSplitter,QFileDialog,QSizePolicy,QLineEdit,QComboBox,QCheckBox,QDialog,QDialogButtonBox,QFormLayout,QPlainTextEdit,QInputDialog,QStyle,QSpinBox,QListWidget,QGridLayout,QMenu,QHeaderView,QListWidgetItem,QAbstractItemView)
 from . import VERSION
+from .reader import Reader
+from .study import Library, preference, remember
 from .storage import Store
 from .paths import BASE, data_dir
 from .package import PackageError
@@ -111,7 +113,7 @@ def ask_item(parent,title,text,items,current=0,editable=False):
     dialog=QInputDialog(parent);dialog.setWindowTitle(title);dialog.setLabelText(text);dialog.setComboBoxItems(items);dialog.setComboBoxEditable(editable);dialog.setTextValue(items[current]);dialog.setOkButtonText('Aceptar');dialog.setCancelButtonText('Cancelar');ok=dialog.exec()==QDialog.DialogCode.Accepted;return dialog.textValue(),ok
 
 def ask_question(parent,title,text):
-    box=QMessageBox(QMessageBox.Icon.Question,title,text,QMessageBox.StandardButton.Yes|QMessageBox.StandardButton.No,parent);box.button(QMessageBox.StandardButton.Yes).setText('Sí');box.button(QMessageBox.StandardButton.No).setText('No');box.setDefaultButton(QMessageBox.StandardButton.No);return QMessageBox.StandardButton(box.exec())
+    box=QMessageBox(QMessageBox.Icon.Question,title,text,QMessageBox.StandardButton.Yes|QMessageBox.StandardButton.No,parent);box.setTextFormat(Qt.TextFormat.PlainText);box.button(QMessageBox.StandardButton.Yes).setText('Sí');box.button(QMessageBox.StandardButton.No).setText('No');box.setDefaultButton(QMessageBox.StandardButton.No);return QMessageBox.StandardButton(box.exec())
 
 def notify(parent,title,text,icon=QMessageBox.Icon.Information):
     box=QMessageBox(icon,title,text,QMessageBox.StandardButton.Ok,parent);box.setTextFormat(Qt.TextFormat.PlainText);box.button(QMessageBox.StandardButton.Ok).setText('Aceptar');box.exec()
@@ -168,10 +170,48 @@ class Window(QMainWindow):
         for i,t in enumerate(('Inicio  /  Главная','Mi curso  /  Мой курс','Biblioteca académica','Configuración')):
             if i in (0,2): sv.addWidget(label('APRENDIZAJE' if i==0 else 'ADMINISTRACIÓN','gold'))
             b=button(t,lambda checked=False,n=i:self.navigate(n)); b.setObjectName('nav'); b.setCheckable(True); b.setIcon(QIcon(str(BASE/'assets'/f'nav-{i}.svg'))); self.nav.append(b); sv.addWidget(b)
-        sv.addStretch(); sv.addWidget(label('BLOCK 02 · FIX02','gold')); sv.addWidget(label('Campus local · sin conexión','gold')); side_scroll=QScrollArea();side_scroll.setObjectName('sideScroll');side_scroll.setWidgetResizable(True);side_scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff);side_scroll.setFixedWidth(232);side_scroll.setWidget(side);layout.addWidget(side_scroll); layout.addWidget(self.stack,1)
+        sv.addStretch(); sv.addWidget(label('BLOCK 03 · BUILD01','gold')); sv.addWidget(label('Campus local · sin conexión','gold')); side_scroll=QScrollArea();side_scroll.setObjectName('sideScroll');side_scroll.setWidgetResizable(True);side_scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff);side_scroll.setFixedWidth(232);side_scroll.setWidget(side);layout.addWidget(side_scroll); self.side_scroll=side_scroll;self.history=[];self.links=[];self.reader=None;self.loading=False
+        main=QVBoxLayout();main.setSpacing(0);layout.addLayout(main,1)
+        strip=QFrame();strip.setStyleSheet("QFrame{background:#142D40} QPushButton{padding:7px 10px;border:0} QPushButton:disabled{background:#142D40;color:#96A6AB} QPushButton:focus{border:1px solid #D5A35B}")
+        actions=QHBoxLayout(strip);actions.setContentsMargins(14,4,16,4)
+        self.back_button=button("Volver",self.previous);self.start_button=button("Inicio",lambda:self.navigate(0))
+        for b,icon in [(self.back_button,"back"),(self.start_button,"nav-0")]:
+            b.setIcon(QIcon(str(BASE/"assets"/(icon+".svg"))));actions.addWidget(b)
+        self.focus_mode=button('Lectura ampliada',self.focus_reading);self.focus_mode.setCheckable(True);actions.addStretch();actions.addWidget(self.focus_mode);brand=label("СПУТНИК    /    CAMPUS");brand.setStyleSheet("color:#D5A35B;font-size:12px;font-weight:bold");actions.addWidget(brand)
+        main.addWidget(strip);main.addWidget(self.stack,1)
         self.build_home(); self.build_course(); self.build_library(); self.build_settings(); self.navigate(0)
 
-    def navigate(self,i):
+    def focus_reading(self,enabled):
+        self.side_scroll.setVisible(not enabled)
+        self.focus_mode.setText("Mostrar menú" if enabled else "Lectura ampliada")
+        QTimer.singleShot(0,self.render_course_cards)
+
+    def previous(self):
+        if self.stack.currentIndex()==1 and self.current_course in self.items:
+            if self.reader and self.reader.back:
+                self.tabs.setCurrentIndex(0);self.reader.open(self.reader.back.pop());return
+            if self.links:
+                lid,target=self.links.pop();self.restore_link(lid,target);return
+            parent=self.items[self.current_course].parent()
+            self.open_course(parent.data(0,256) if parent else None,True);return
+        self.navigate(self.history.pop() if self.history else 0,False)
+
+    def restore_link(self,lid,target):
+        links=self.links[:];self.open_course(lid,False);self.links=links
+        if self.reader:self.tabs.setCurrentIndex(0);self.reader.open(target)
+
+    def follow_link(self,lid,target):
+        if lid not in self.items:return
+        self.links.append((self.current_course,self.reader.target))
+        self.restore_link(lid,target)
+
+    def navigate(self,i,record=True):
+        prev=self.stack.currentIndex()
+        self.focus_mode.setVisible(i==1)
+        if i!=1 and self.focus_mode.isChecked():self.focus_mode.setChecked(False);self.focus_reading(False)
+        if not i:self.history.clear()
+        elif record and prev>=0 and prev!=i:self.history.append(prev)
+        self.start_button.setEnabled(bool(i));self.back_button.setEnabled(bool(i))
         for n,b in enumerate(self.nav): b.setChecked(n==i)
         self.stack.setCurrentIndex(i)
         if i==0: self.refresh_home()
@@ -195,34 +235,45 @@ class Window(QMainWindow):
         s=self.academy.stats(); last=self.academy.last()
         active=[x['title'] for x in self.academy.course_children() if x.get('official')];course_name=(' '+active[0]) if len(active)==1 else ''
         self.home_last.setText('Última ficha consultada: '+last['title'] if last else ('Pendiente de incorporar el currículo académico de Sputnik.' if not s['planned'] else (f'Tu curso{course_name} está preparado. {s["planned"]} lecciones planificadas. El material académico se incorporará progresivamente.' if not s['imported'] else 'Explora el material disponible para consulta.')))
-        self.resume.setText('Continuar consulta' if last else 'Explorar mi curso')
+        saved=preference(self.store.db,'last','')
+        if saved in self.items and s['planned']:self.home_last.setText('Última consulta · '+self.items[saved].text(0))
+        self.resume.setText('Continuar consulta' if last or saved in self.items else 'Explorar mi curso')
         for l,k in zip(self.metric_labels,('planned','visited','completed','imported')): l.setText(str(s[k]))
         self.academic_status.setText(f"{s['imported']} lecciones con material disponible. El tiempo de estudio aún no se mide.")
 
+    def memo(self,key=None):
+        if self.loading or not self.reader:return
+        key=key or self.reader.target
+        remember(self.store.db,"position."+self.current_course,dict(target=key,tab=self.tabs.currentIndex(),revision=self.reader.lib.rows[key]["revision"]))
+        remember(self.store.db,"last",self.current_course)
+
     def continue_course(self):
         self.navigate(1); last=self.academy.last()
-        if last and last['id'] in self.items:self.open_course(last['id'])
+        saved=preference(self.store.db,'last','')
+        if saved in self.items:self.open_course(saved)
+        elif last and last['id'] in self.items:self.open_course(last['id'])
         else:self.open_course(None)
 
     def build_course(self):
-        w,v=page(); v.addWidget(label('APRENDIZAJE','eyebrow')); v.addWidget(label('Mi curso','title'))
-        bar=QHBoxLayout();bread=QWidget();self.breadcrumb=QHBoxLayout(bread);self.breadcrumb.setContentsMargins(0,0,0,0);breadscroll=scroll(bread);breadscroll.setFixedHeight(59);breadscroll.setVerticalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff);bar.addWidget(breadscroll,1);self.quick_tree=QCheckBox('Índice rápido');bar.addWidget(self.quick_tree);v.addLayout(bar)
+        w,v=page();v.setContentsMargins(16,6,16,10);v.setSpacing(5)
+        bar=QHBoxLayout();bread=QWidget();bread.setObjectName('page');self.breadcrumb=QHBoxLayout(bread);self.breadcrumb.setContentsMargins(0,0,0,0);breadscroll=scroll(bread);breadscroll.setFixedHeight(59);breadscroll.setVerticalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff);bar.addWidget(breadscroll,1);self.quick_tree=QCheckBox('Índice rápido');bar.addWidget(self.quick_tree);v.addLayout(bar)
         split=QSplitter(Qt.Orientation.Horizontal);self.tree=QTreeWidget();self.tree.setHeaderLabels(['Índice','Estado']);self.tree.setMinimumWidth(170);self.items={};split.addWidget(self.tree)
         panel=QWidget();pv=QVBoxLayout(panel);pv.setContentsMargins(0,0,0,0);self.lesson_title=label('Selecciona tu nivel','title');self.lesson_title.setStyleSheet('font-size:24px;');pv.addWidget(self.lesson_title);self.lesson_status=label('','subtitle');pv.addWidget(self.lesson_status)
-        self.overview=QTextBrowser();self.overview.setOpenLinks(False);self.overview.setMaximumHeight(120);pv.addWidget(self.overview)
-        self.course_cards=QWidget();self.course_grid=QGridLayout(self.course_cards);self.course_grid.setContentsMargins(0,0,0,0);self.course_grid.setSpacing(12);self.course_scroll=scroll(self.course_cards);pv.addWidget(self.course_scroll,1)
+        self.overview=label('','subtitle');self.overview.setSizePolicy(QSizePolicy.Policy.Ignored,QSizePolicy.Policy.Maximum);pv.addWidget(self.overview)
+        self.course_cards=QWidget();self.course_cards.setObjectName('page');self.course_grid=QGridLayout(self.course_cards);self.course_grid.setContentsMargins(0,0,0,0);self.course_grid.setSpacing(12);self.course_scroll=scroll(self.course_cards);pv.addWidget(self.course_scroll,1)
         self.tabs=QTabWidget();self.tabs.setUsesScrollButtons(True);self.browsers=[]
         for t in ('TEORÍA','EJERCICIOS','TEST'):
             browser=QTextBrowser();browser.setOpenLinks(False);browser.setOpenExternalLinks(False);self.tabs.addTab(browser,t);self.browsers.append(browser)
-        pv.addWidget(self.tabs,1);split.addWidget(panel);split.setStretchFactor(1,1);v.addWidget(split,1);self.stack.addWidget(scroll(w))
-        self.tree.currentItemChanged.connect(self.select_node);self.quick_tree.toggled.connect(self.tree.setVisible);self.tree.hide();self.current_course=None;self.reload_course()
+        self.tabs.currentChanged.connect(lambda _:self.memo());self.tabs.setMinimumHeight(340);pv.addWidget(self.tabs,1);split.addWidget(panel);split.setStretchFactor(1,1);v.addWidget(split,1);self.stack.addWidget(scroll(w))
+        self.tree.currentItemChanged.connect(self.select_node);self.quick_tree.toggled.connect(self.tree.setVisible);self.quick_tree.toggled.connect(lambda _:QTimer.singleShot(0,self.render_course_cards));split.splitterMoved.connect(lambda *_:self.render_course_cards());self.tree.hide();self.current_course=None;self.reload_course()
 
     def reload_course(self):
         current=self.current_course;self.tree.blockSignals(True);self.tree.clear();self.items.clear()
+        snapshot=self.academy.entries('course')
         def add(parent,id=None):
-            for r in self.academy.course_children(id):
+            for r in self.academy.course_children(id,snapshot):
                 prefix=f"{r['sort_order']:02d} · " if r['kind']=='lesson' else ''
-                item=QTreeWidgetItem([prefix+r['title'],STATUS[r['status']]]);item.setData(0,Qt.ItemDataRole.UserRole,r['id']);item.setToolTip(0,r['title']);item.setIcon(0,kind_icon(r['kind']));self.items[r['id']]=item
+                item=QTreeWidgetItem([prefix+r['title'],STATUS[r['status']]]);item.setData(0,Qt.ItemDataRole.UserRole,r['id']);item.setToolTip(0,'<qt>'+escape(r['title'])+'</qt>');item.setIcon(0,kind_icon(r['kind']));self.items[r['id']]=item
                 if parent is None:self.tree.addTopLevelItem(item)
                 else:parent.addChild(item)
                 add(item,r['id'])
@@ -241,59 +292,83 @@ class Window(QMainWindow):
             elif it.layout():self.clear_layout(it.layout())
 
     def show_course(self,item,record):
-        id=item.data(0,Qt.ItemDataRole.UserRole) if item else None;n=self.academy.course_node(id) if id else None;self.current_course=id
+        id=item.data(0,Qt.ItemDataRole.UserRole) if item else None;n=self.academy.course_node(id) if id else None;self.current_course=id;self.links=[]
+        if self.reader:self.reader.delay.stop();self.reader.position=None
+        self.reader=None
+        if record and id:remember(self.store.db,'last',id)
         self.clear_layout(self.breadcrumb);self.breadcrumb.addWidget(button('Mi curso',lambda:self.open_course(None)))
         chain=[];cur=item
         while cur:chain.insert(0,cur);cur=cur.parent()
         for ancestor in chain:
-            aid=ancestor.data(0,Qt.ItemDataRole.UserRole);bn=button(ancestor.text(0),lambda checked=False,x=aid:self.open_course(x));bn.setObjectName('secondary');bn.setToolTip(ancestor.text(0));self.breadcrumb.addWidget(bn)
+            aid=ancestor.data(0,Qt.ItemDataRole.UserRole);bn=button(ancestor.text(0),lambda checked=False,x=aid:self.open_course(x));bn.setObjectName('secondary');bn.setToolTip('<qt>'+escape(ancestor.text(0))+'</qt>');self.breadcrumb.addWidget(bn)
         self.breadcrumb.addStretch();self.clear_layout(self.course_grid)
         self.tabs.setVisible(bool(n and n['kind']=='lesson'));self.course_scroll.setVisible(not (n and n['kind']=='lesson'));self.overview.setVisible(not (n and n['kind']=='lesson'))
-        e=self.academy.entry(id) if id else None;rows=self.academy.course_children(id);allrows=self.academy.entries('course');self.lesson_title.setText(n['title'] if n else 'Selecciona tu nivel');self.lesson_status.setText((STATUS[n['status']]+' · '+display_provenance(n['provenance'])+(' · '+n['title_ru'] if n.get('title_ru') else '')) if n else 'Tu viaje por la lengua rusa')
+        e=self.academy.entry(id) if id else None;allrows=self.academy.entries('course');rows=self.academy.course_children(id,allrows);self.lesson_title.setText(n['title'] if n else 'Selecciona tu nivel');self.lesson_status.setText((STATUS[n['status']]+' · '+display_provenance(n['provenance'])+(' · '+n['title_ru'] if n.get('title_ru') else '')) if n else 'Tu viaje por la lengua rusa')
         if n and n['kind']=='lesson':
             if record:self.academy.visit(id);item.setText(1,STATUS[n['status']]+' · Consultada')
-            self.tabs.setCurrentIndex(0);head=[]
-            if e:head=['<h3>Objetivos curriculares</h3>']+['<p>'+escape(t)+'</p>' for t in e['data'].get('objectives',[])]+['<p><b>Prerrequisitos:</b> '+escape(e['data'].get('prerequisite_text','Sin especificar'))+'</p>']
-            parts=list(head)
-            for section,blocks in self.academy.materials(id):
-                if blocks:parts.append('<h2>'+escape(section['title'])+'</h2>');parts.extend(render_block(b['data']) for b in blocks)
-            if parts==head:parts.append('<p>Teoría pendiente de incorporar. Todavía no hay teoría publicada para esta lección.</p>')
-            self.browsers[0].setHtml(''.join(parts));self.browsers[1].setPlainText('Ejercicios pendientes de incorporar o activar. La práctica interactiva aún no está disponible.');self.browsers[2].setPlainText('Test planificado, pendiente de contenido o activación. Todavía no es posible realizarlo.');return
-        self.overview.setPlainText(e['data'].get('description','') if e else ('Elige un nivel para explorar sus módulos.' if not n else 'Pendiente de incorporar el currículo académico de Sputnik.'))
+            self.loading=True
+            self.tabs.setCurrentIndex(0)
+            lib=Library(self.academy)
+            old=self.tabs.widget(0);self.tabs.removeTab(0);old.deleteLater()
+            if e and id in lib.rows:
+                self.reader=Reader(lib,lib.rows[id],self,self.follow_link,self.memo)
+                self.browsers[0]=self.reader
+                saved=preference(self.store.db,"position."+id,{})
+                target=saved.get("target",id)
+                if isinstance(target,str) and target in lib.rows:self.reader.open(target)
+                if self.reader.target!=target:self.lesson_status.setText(self.lesson_status.text()+" · Destino anterior no disponible")
+                elif saved.get("revision") and saved["revision"]!=lib.rows[target]["revision"]:self.lesson_status.setText(self.lesson_status.text()+" · Revisión actualizada")
+                exercises=len(lib.sub(e,"exercise"));tests=len(list(lib.tests(e)))
+            else:
+                saved={};exercises=tests=0;self.browsers[0]=QTextBrowser();self.browsers[0].setPlainText("Todavía no hay teoría publicada para esta lección.")
+            self.tabs.insertTab(0,self.browsers[0],"TEORÍA")
+            self.tabs.setCurrentIndex(saved.get("tab") if saved.get("tab") in (0,1,2) else 0)
+            self.browsers[1].setPlainText((f"Ejercicios autorizados: {exercises}." if exercises else "Ejercicios pendientes de incorporar o activar.")+" La práctica interactiva aún no está disponible.")
+            self.browsers[2].setPlainText((f"Tests con preguntas autorizadas: {tests}." if tests else "Test pendiente de contenido o activación.")+" Todavía no es posible realizarlo.")
+            self.loading=False
+            if record:self.memo()
+            return
+        self.overview.setText(e['data'].get('description','') if e else ('Elige un nivel para explorar sus módulos.' if not n else 'Pendiente de incorporar el currículo académico de Sputnik.'))
         self.card_specs=[];visits={x[0] for x in self.store.db.execute('SELECT id FROM academic_visits')};visits.update(x[0] for x in self.store.db.execute('SELECT lesson_id FROM progress WHERE visits>0') if not self.academy.historical_index())
         for r in rows:
-            child=self.academy.course_children(r['id']);lessons=child if r['kind']=='module' else [l for m in child for l in self.academy.course_children(m['id'])] if r['kind']=='level' else [r]
+            child=self.academy.course_children(r['id'],allrows);lessons=child if r['kind']=='module' else [l for m in child for l in self.academy.course_children(m['id'],allrows)] if r['kind']=='level' else [r]
             available=sum(x['status'] in ('partial','available') for x in lessons)
             desc= (f'{len(child)} módulos · {len(lessons)} lecciones' if r['kind']=='level' else f'{len(lessons)} lecciones' if r['kind']=='module' else f"Lección {r['sort_order']:02d}")
             if r['kind']=='lesson':
                 related=[x for x in allrows if x['parent']==r['id']];ex=sum(x['kind']=='exercise' and self.academy.approved(x) for x in related);tests=sum(x['kind']=='test' and self.academy.approved(x) for x in related)
-                desc+=' · '+('Teoría disponible' if available else 'Teoría pendiente')+f' · Ejercicios autorizados: {ex} · Tests autorizados: {tests}'+(' · Consultada' if r['id'] in visits else '')
-            else:desc+=f' · {available} con material disponible · {sum(x["id"] in visits for x in lessons)} consultadas'
-            exams=[x['title'] for x in allrows if x['parent']==r['id'] and x['kind']=='exam']
+                desc+=' · '+('Teoría disponible' if available else 'Teoría pendiente')+(f' · {ex} ejercicios' if ex else '')+(f' · {tests} tests' if tests else '')+(' · Consultada' if r['id'] in visits else '')
+            else:
+                seen=sum(x["id"] in visits for x in lessons)
+                if available:desc+=f' · {available} con material'
+                if seen:desc+=f' · {seen} '+('consultada' if seen==1 else 'consultadas') 
+            exams=[x['title'] for x in allrows if x['parent']==r['id'] and x['kind']=='exam' and (x['editorial']=='planned' or self.academy.approved(x))]
             if exams:desc+=' · Examen previsto'
+            if not child and r['kind']=='level':desc='Sin módulos incorporados'
             self.card_specs.append(((f"Módulo {r['sort_order']:02d} · " if r['kind']=='module' else '')+r['title'],r.get('title_ru',''),desc,STATUS[r['status']],lambda checked=False,x=r['id']:self.open_course(x),r['kind']))
         if id:
             for x in allrows:
-                if x['parent']==id and x['kind'] in ('exam','annex'):
+                if x['parent']==id and x['kind'] in ('exam','annex') and (x['editorial']=='planned' or self.academy.approved(x)):
                     self.card_specs.append((x['title'],x['title_ru'],tr(x['kind']),tr(x['editorial']),lambda checked=False,e=x:self.show_planned(e),x['kind']))
         self.render_course_cards()
 
+    def columns(self):
+        return max(1,min(3 if self.current_course is None else 4,self.course_scroll.viewport().width()//228))
     def render_course_cards(self):
         self.clear_layout(self.course_grid);
         for row in range(self.course_grid.rowCount()):self.course_grid.setRowStretch(row,0)
         for col in range(self.course_grid.columnCount()):self.course_grid.setColumnStretch(col,0)
-        width=self.course_scroll.viewport().width();cols=max(1,min(4,width//275));self._course_cols=cols
+        width=self.course_scroll.viewport().width();cols=self.columns();self._course_cols=cols
         for i,(title,ru,desc,status,action,kind) in enumerate(getattr(self,'card_specs',[])):
-            f,c=card();top=QHBoxLayout();ic=QLabel();ic.setPixmap(kind_icon(kind).pixmap(24,24));top.addWidget(ic);top.addWidget(label(status,'eyebrow'),1);c.addLayout(top);t=label(title);t.setStyleSheet('font-weight:700;font-size:17px');c.addWidget(t)
+            f,c=card();c.setContentsMargins(11,8,11,9);c.setSpacing(4);top=QHBoxLayout();ic=QLabel();ic.setPixmap(kind_icon(kind).pixmap(24,24));top.addWidget(ic);top.addWidget(label(({'module':'Módulo','lesson':'Lección','exam':'Evaluación','annex':'Anexo'}.get(kind,status) if status=='Planificado' else status).upper(),'eyebrow'),1);c.addLayout(top);t=label(title);t.setStyleSheet('font-weight:700;font-size:17px');c.addWidget(t)
             if ru:c.addWidget(label(ru,'subtitle'))
-            c.addWidget(label(desc));c.addStretch();c.addWidget(button('Consultar',action));self.course_grid.addWidget(f,i//cols,i%cols)
+            c.addWidget(label(desc));c.addStretch();b=button('Consultar   →',action);b.setStyleSheet('padding:6px;background:'+('#A33D32' if kind=='exam' else '#386D59' if kind=='annex' else '#142D40')+';');c.addWidget(b);self.course_grid.addWidget(f,i//cols,i%cols)
         if not getattr(self,'card_specs',[]):self.course_grid.addWidget(label('No hay apartados disponibles todavía.'),0,0)
         for col in range(cols):self.course_grid.setColumnStretch(col,1)
         self.course_grid.setRowStretch((len(getattr(self,'card_specs',[]))+cols-1)//cols,1)
 
     def resizeEvent(self,event):
         super().resizeEvent(event)
-        if hasattr(self,'course_scroll') and hasattr(self,'card_specs') and self.course_scroll.isVisible() and max(1,min(4,self.course_scroll.viewport().width()//275))!=getattr(self,'_course_cols',0):self.render_course_cards()
+        if hasattr(self,'course_scroll') and hasattr(self,'card_specs') and self.course_scroll.isVisible() and self.columns()!=getattr(self,'_course_cols',0):self.render_course_cards()
 
     def show_planned(self,e):
         notify(self,e['title'],tr(e['kind'])+' · '+tr(e['editorial'])+'\n'+e['data'].get('description','')+('\nConsulta curricular. Aún no se puede realizar esta evaluación.' if e['kind']=='exam' else '\nAnexo previsto. Su contenido se incorporará cuando esté disponible.'))
@@ -323,9 +398,32 @@ class Window(QMainWindow):
             m,_=validate_any(path); self.validation_result.setText(f"Válido estructuralmente: {m['package_id']} · revisión {m['revision']}. No importado. Formato: {m['schema_version']}. No certifica revisión académica.")
         except (PackageError,OSError) as exc:self.validation_result.setText('Rechazado: '+str(exc))
 
+    def demonstration(self):
+        lib=Library(self.academy,"demo")
+        if not lib.lessons:notify(self,"Demostración","Importa primero un paquete técnico de demostración.");return
+        names=[str(i+1)+" · "+x["title"] for i,x in enumerate(lib.lessons)]
+        name,ok=ask_item(self,"Visor técnico","Selecciona la lección de prueba",names)
+        if not ok:return
+        d=QDialog(self);d.setWindowTitle("Sputnik · Demostración aislada");d.resize(min(1080,self.width()),min(740,self.height()))
+        v=QVBoxLayout(d);v.addWidget(label("DEMOSTRACIÓN TÉCNICA   /   Sin progreso ni contenido oficial","eyebrow"))
+        history=[]
+        back=button("Volver",lambda:previous());v.addWidget(back,0,Qt.AlignmentFlag.AlignLeft)
+        def previous():
+            r=v.itemAt(2).widget()
+            if r.back:r.open(r.back.pop())
+            elif history:show(*history.pop())
+            else:d.reject()
+        def follow(lid,key):
+            r=v.itemAt(2).widget();history.append((r.lesson["id"],r.target));show(lid,key)
+        def show(lid,key):
+            if v.count()>2:
+                old=v.takeAt(2).widget();old.hide();old.deleteLater()
+            r=Reader(lib,lib.rows[lid],d,follow);v.addWidget(r,1);r.open(key)
+        lid=lib.lessons[names.index(name)]["id"];show(lid,lid);d.exec()
+
     def build_library(self):
         w,v=page();v.addWidget(label('ADMINISTRACIÓN','eyebrow'));v.addWidget(label('Biblioteca académica','title'));v.addWidget(label('Organiza los currículos y materiales. Las pruebas técnicas permanecen separadas del curso.','subtitle'))
-        self.library_tabs=QTabWidget();self.library_tabs.setObjectName('libraryTabs');v.addWidget(self.library_tabs,1)
+        v.addWidget(button('Abrir visor de demostración',self.demonstration),0,Qt.AlignmentFlag.AlignLeft);self.library_tabs=QTabWidget();self.library_tabs.setObjectName('libraryTabs');v.addWidget(self.library_tabs,1)
         content=QWidget();cv=QVBoxLayout(content);filters=QHBoxLayout();self.lib_search=QLineEdit();self.lib_search.setPlaceholderText('Buscar título, ID, ruta, fecha o revisión…');cv.addWidget(self.lib_search)
         self.lib_scope=QComboBox();self.lib_type=QComboBox();self.lib_state=QComboBox();self.lib_scope.setAccessibleName('Ámbito');self.lib_type.setAccessibleName('Tipo de contenido');self.lib_state.setAccessibleName('Estado editorial')
         for combo,caption,values in [(self.lib_scope,'Ámbito',['course','demo']),(self.lib_type,'Tipo de contenido',['curriculum','level','module','lesson','objective','section','block','exercise','question','test','exam','annex','resource','reference','lexeme']),(self.lib_state,'Estado editorial',['planned','draft','pending_review','reviewed','published','technical_fixture','archived'])]:
@@ -578,7 +676,7 @@ class Window(QMainWindow):
         if (self.store.path.parent/'migration-from-most.json').exists():sv.addWidget(label('Perfil copiado de MOST. No continúes utilizando el ejecutable antiguo.'))
         sv.addStretch();tabs.addTab(scroll(st),'Almacenamiento')
         bk,bv=page();bv.addWidget(label('Copias consistentes de SQLite, incluidos recursos académicos administrados.'));bv.addWidget(button('Crear copia manual',self.make_backup));bv.addWidget(button('Consultar copias',self.open_backups));bv.addWidget(button('Restaurar copia',self.restore_backup));self.backup_status=label('');bv.addWidget(self.backup_status);bv.addStretch();tabs.addTab(scroll(bk),'Copias de seguridad')
-        tabs.addTab(self.build_technical(),'Herramientas técnicas');about,av=page();f,c=card();c.addWidget(label(VERSION));c.addWidget(label('SQLite · esquema 2 · formato '+FORMAT_VERSION));c.addWidget(label('Modo local, sin conexión. Formatos históricos disponibles para validación.'));av.addWidget(f);av.addStretch();tabs.addTab(scroll(about),'Acerca de');self.stack.addWidget(scroll(w))
+        tabs.addTab(self.build_technical(),'Herramientas técnicas');about,av=page();f,c=card();c.addWidget(label(VERSION));c.addWidget(label('SQLite · esquema 3 · formato '+FORMAT_VERSION));c.addWidget(label('Modo local, sin conexión. Formatos históricos disponibles para validación.'));av.addWidget(f);av.addStretch();tabs.addTab(scroll(about),'Acerca de');self.stack.addWidget(scroll(w))
     def save_name(self):
         with self.store.transaction() as db:db.execute("INSERT INTO settings VALUES('student_name',?) ON CONFLICT(key) DO UPDATE SET value=excluded.value",(self.student_name.text(),))
         notify(self,'Configuración','Nombre guardado.')
@@ -617,7 +715,7 @@ def main():
         # Stable taskbar identity, independent of temporary onefile path.
         import ctypes
         ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID('SPUTNIK.Academia')
-    app=QApplication(sys.argv); app.setApplicationName('SPUTNIK'); app.setApplicationDisplayName('СПУТНИК — Academia de Lengua Rusa'); app.setApplicationVersion('0.1 BLOCK 02 FIX02'); app.setFont(QFont('Segoe UI',10)); app.setWindowIcon(QIcon(str(BASE/'assets'/'sputnik.ico')))
+    app=QApplication(sys.argv); app.setApplicationName('SPUTNIK'); app.setApplicationDisplayName('СПУТНИК — Academia de Lengua Rusa'); app.setApplicationVersion('0.1 BLOCK 03 BUILD01'); app.setFont(QFont('Segoe UI',10)); app.setWindowIcon(QIcon(str(BASE/'assets'/'sputnik.ico')))
     store=None;lock=None
     try:
         profile=data_dir();lock=QLockFile(str(profile/'sputnik.lock'));lock.setStaleLockTime(0)
@@ -631,6 +729,10 @@ def main():
                 result=a.import_files([sample]); assert result[0]['result']=='imported' and a.entries('demo') and not a.stats()['planned']
                 assert a.import_files([sample])[0]['result']=='unchanged'
                 window.refresh_after_write()
+                from .word import build
+                lib=Library(a,'demo')
+                with tempfile.TemporaryDirectory() as td:
+                    build(lib,[lib.lessons[0]['id']]).save(Path(td)/'prueba.docx')
             from PySide6.QtCore import QTimer
             QTimer.singleShot(500,app.quit)
         return app.exec()

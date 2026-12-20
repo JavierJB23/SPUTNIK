@@ -20,7 +20,7 @@ def test_official_package_matches_source(academy):
     m,c,b,h=load(OFF);assert c['entities']==extract();assert len(b)==0
     assert Counter(e['kind'] for e in c['entities'])=={'curriculum':1,'level':1,'module':8,'lesson':32,'objective':64,'test':32,'exam':9,'annex':8}
     assert all(len(e['data']['curriculum_fields'])==18 for e in c['entities'] if e['kind']=='lesson')
-    assert len((ROOT/'sources'/'SPUTNIK_INVENTARIO_LEXICO_A1_REGISTRO.tsv').read_text().splitlines())==1
+    assert len((ROOT/'sources'/'SPUTNIK_INVENTARIO_LEXICO_A1_REGISTRO.tsv').read_text(encoding='utf-8').splitlines())==1
     p=academy.preview([OFF]);assert len(p[0]['added'])==155 and not academy.entries();assert academy.stats()['planned']==0
     academy.import_files([OFF],expected=p);assert academy.stats()==dict(planned=32,visited=0,completed=0,sessions=0,imported=0)
     levels=academy.course_children();assert [x['title'] for x in levels]==['A1','A2','B1','B2','C1','C2'];mods=academy.course_children(levels[0]['id']);assert len(mods)==8
@@ -105,7 +105,7 @@ def test_demo_cannot_authorize(academy):
 
 def test_backup_restore_resources_history(academy,tmp_path):
     academy.import_files([OFF,get('01-'),get('06-')]);before=state(academy);path=backup(academy.db,tmp_path/'backup with spaces');academy.import_files([get('02-')]);assert state(academy)!=before
-    old=restore(academy.store,path);assert old.exists();assert state(academy)==before and academy.stats()['planned']==32;assert check_db(academy.db)==2
+    old=restore(academy.store,path);assert old.exists();assert state(academy)==before and academy.stats()['planned']==32;assert check_db(academy.db)==3
     with closing(sqlite3.connect(old)) as db:assert db.execute('SELECT count(*) FROM academic_entities').fetchone()[0]>before['academic_entities']
 
 def test_restore_invalid_preserves_data(academy,tmp_path):
@@ -127,7 +127,7 @@ def test_fix02_v1_migration(tmp_path):
         db.execute("INSERT INTO nodes VALUES('old-root',NULL,'level',1,1)");db.execute("INSERT INTO node_revisions(node_id,revision,title,status) VALUES('old-root',1,'A1','pending')")
         db.execute("INSERT INTO nodes VALUES('old-mod','old-root','module',1,1)");db.execute("INSERT INTO node_revisions(node_id,revision,title,status) VALUES('old-mod',1,'Old','pending')")
         db.execute("INSERT INTO nodes VALUES('old-lesson','old-mod','lesson',1,1)");db.execute("INSERT INTO node_revisions(node_id,revision,title,status) VALUES('old-lesson',1,'Old lesson','pending')");db.execute("INSERT INTO progress(lesson_id,visits) VALUES('old-lesson',3)")
-    s=Store(p);a=Academy(s);assert check_db(s.db)==2;assert s.stats()['visited']==1;assert s.db.execute("SELECT value FROM settings WHERE key='custom'").fetchone()[0]=='Москва́';copies=list((p.parent/'backups').glob('before-schema2*'));assert len(copies)==1
+    s=Store(p);a=Academy(s);assert check_db(s.db)==3;assert s.stats()['visited']==1;assert s.db.execute("SELECT value FROM settings WHERE key='custom'").fetchone()[0]=='Москва́';copies=list((p.parent/'backups').glob('before-schema2*'));assert len(copies)==1
     with closing(sqlite3.connect(copies[0])) as db:assert db.execute('PRAGMA user_version').fetchone()[0]==1
     a.import_files([OFF]);assert a.stats()['visited']==0 and s.stats()['visited']==1;s.close();s=Store(p);assert len(list((p.parent/'backups').glob('before-schema2*')))==1;assert Academy(s).stats()['planned']==32;s.close()
 
@@ -176,7 +176,7 @@ def test_docx_recovery(tmp_path,academy):
     pkg=mk(tmp_path,m,es,blobs);academy.import_files([pkg]);assert academy.stats()['imported']==0;assert academy.entry(es[1]['id'])['data']['text']=='Москва́'
 
 def test_workflow_manual_exe_only():
-    s=(ROOT/'.github/workflows/build-windows.yml').read_text();assert 'workflow_dispatch:' in s and '\n  push:' not in s and '\n  pull_request:' not in s;assert 'path: dist/SPUTNIK.exe\n' in s and 'FIX02-Validacion' in s and 'Get-FileHash' in s and 'SPUTNIK_REQUIRE_QT' in s
+    s=(ROOT/'.github/workflows/build-windows.yml').read_text(encoding='utf-8');assert 'workflow_dispatch:' in s and '\n  push:' not in s and '\n  pull_request:' not in s;assert 'path: dist/SPUTNIK.exe\n' in s and 'BUILD01-Validacion' in s and 'Get-FileHash' in s and 'SPUTNIK_REQUIRE_QT' in s
 
 def test_failure_after_writes_rolls_back(academy,monkeypatch):
     real=academy._plan;calls=0
@@ -193,7 +193,7 @@ def test_interruption_uncommitted_database(tmp_path):
     p=tmp_path/'sputnik.sqlite3';s=Store(p);s.close()
     script='''import os,sys\nfrom sputnik.storage import Store\nfrom sputnik.academic import Academy\ns=Store(sys.argv[1]);a=Academy(s);batch=a.read_batch([sys.argv[2]]);s.db.execute('BEGIN IMMEDIATE');a._plan(batch);os._exit(17)'''
     result=subprocess.run([sys.executable,'-c',script,str(p),str(get('01-'))],cwd=ROOT);assert result.returncode==17
-    s=Store(p);assert not Academy(s).entries();assert check_db(s.db)==2;s.close()
+    s=Store(p);assert not Academy(s).entries();assert check_db(s.db)==3;s.close()
 
 def test_migration_failure_preserves_schema1(tmp_path):
     p=tmp_path/'db.sqlite3'
