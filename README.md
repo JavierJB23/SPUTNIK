@@ -1,20 +1,20 @@
 # СПУТНИК — Academia de Lengua Rusa
-## v0.1 — BLOCK 03 — FIX01
+## v0.1 — BLOCK 03 — FIX02
 
-Base directa: BLOCK 03 BUILD01 (pendiente de validación tras el fallo Windows de la prueba de 510 × 335). FIX01 modifica únicamente la adaptación del visor y sus pruebas. Visor académico RC1, herramientas personales de lectura y exportación Word editable. Pendiente de compilación y validación Windows de este FIX01. Funciona localmente y sin conexión. No requiere instalar Python en el ordenador del alumno.
+Base directa: BLOCK 03 FIX01, rama main de Javier (commit cd3f666b98420bfae5e7f827778ffafcad5faa46). FIX02 corrige el mínimo horizontal residual de los grupos de controles del visor, sin modificar los requisitos de aceptación. Visor académico RC1, herramientas personales de lectura y exportación Word editable. Pendiente de compilación y validación Windows de este FIX02. Funciona localmente y sin conexión. No requiere instalar Python en el ordenador del alumno.
 
 ## Actualización por GitHub (manual, sin terminal)
 
 1. Cierra Sputnik y conserva el EXE anterior y una copia de la carpeta de datos `%LOCALAPPDATA%/SPUTNIK`.
-2. Guarda el ZIP COMPLETO como respaldo. Si tu repositorio contiene BLOCK 03 BUILD01, descomprime el ZIP SUBIR_A_GITHUB y sube su contenido en la raíz del repositorio respetando las carpetas. Sustituye los archivos coincidentes por los nuevos. No subas el ZIP en sí ni el perfil SQLite. No hay retiradas nuevas. En la web de GitHub, comprueba especialmente `.github/workflows/build-windows.yml` y la presencia de `.gitattributes` ya existente e intacta. Si tu origen no coincide con BUILD01, no apliques el incremental a ciegas: recupera primero ese checkpoint o instala el ZIP completo.
-3. En Actions, abre **SPUTNIK Windows — BLOCK 03 FIX01**, pulsa Run workflow, selecciona la rama que contiene la actualización y confirma Run workflow. No se ejecuta por push ni pull_request.
+2. Guarda el ZIP COMPLETO como respaldo. Si tu repositorio contiene BLOCK 03 FIX01, descomprime el ZIP SUBIR_A_GITHUB y sube su contenido en la raíz del repositorio respetando las carpetas. Sustituye los archivos coincidentes por los nuevos. No subas el ZIP en sí ni el perfil SQLite. No hay retiradas nuevas. En la web de GitHub, comprueba especialmente `.github/workflows/build-windows.yml` y la presencia de `.gitattributes` ya existente e intacta. Si tu origen no coincide con FIX01, no apliques el incremental a ciegas: recupera primero ese checkpoint o instala el ZIP completo.
+3. En Actions, abre **SPUTNIK Windows — BLOCK 03 FIX02**, pulsa Run workflow, selecciona la rama que contiene la actualización y confirma Run workflow. No se ejecuta por push ni pull_request.
 4. El runner instala dependencias, verifica el hash curricular, ejecuta las pruebas con Qt obligatorio y escalados 125/150 %, compila PyInstaller onefile sin UPX, realiza smoke test (incluida exportación DOCX), inspecciona el icono, calcula SHA-256 y registra la comprobación antivirus o su indisponibilidad. No se garantiza ausencia de alertas ni firma digital. Si hay detección de amenaza, no ejecutes hasta revisar.
-5. Descarga `SPUTNIK-v0.1-BLOCK03-FIX01-Windows` (solo SPUTNIK.exe en la raíz del artefacto) y `SPUTNIK-v0.1-BLOCK03-FIX01-Validacion` (informes, hash, icono, pruebas, documentación y muestras). Extrae el EXE y ábrelo con Sputnik anterior cerrado. Comparte el resultado de Actions para revisión.
-6. La ruta de datos se conserva. SQLite mantiene el esquema 3 de BUILD01; si el perfil sigue en esquema 2 (BUILD01 no llegó a compilar en Windows), migra de 2 a 3 y crea una copia automática previa. No vuelvas a importar el A1 si ya está instalado. Para regresar a FIX02, cierra FIX01 y recupera una copia anterior de esquema 2 (conserva también la base de esquema 3 en lugar seguro).
+5. Descarga `SPUTNIK-v0.1-BLOCK03-FIX02-Windows` (solo SPUTNIK.exe en la raíz del artefacto) y `SPUTNIK-v0.1-BLOCK03-FIX02-Validacion` (informes, hash, icono, pruebas, documentación y muestras). Extrae el EXE y ábrelo con Sputnik anterior cerrado. Comparte el resultado de Actions para revisión.
+6. La ruta de datos se conserva. SQLite mantiene el esquema 3 de BUILD01; si el perfil sigue en esquema 2 (BUILD01 no llegó a compilar en Windows), migra de 2 a 3 y crea una copia automática previa. No vuelvas a importar el A1 si ya está instalado. Para regresar a BLOCK 02 FIX02, cierra BLOCK 03 FIX02 y recupera una copia anterior de esquema 2 (conserva también la base de esquema 3 en lugar seguro).
 
-## Corrección FIX01
+## Corrección FIX02
 
-Las barras del visor se distribuyen en una o dos filas según sus métricas de Qt; el índice y las tablas mantienen desplazamiento local. La prueba Windows original de 510 × 335 conserva exactamente su criterio. Véase `docs/BLOCK03_FIX01.md` para el diagnóstico, pruebas nuevas y estado.
+Las barras del visor conservan su distribución compacta y sus grupos internos también pueden envolver controles completos cuando las métricas de Qt lo requieren. El índice y las tablas mantienen desplazamiento local. Se conservan las pruebas anteriores, incluida la exigencia de 510 × 335. Véase `docs/BLOCK03_FIX02.md` para diagnóstico, regresiones y validación pendiente.
 
 ## Uso
 

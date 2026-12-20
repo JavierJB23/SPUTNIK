@@ -89,5 +89,5 @@ def test_brand_wiring_and_version():
     source=(BASE/'app.py').read_text(encoding='utf-8');spec=(BASE.parent/'SPUTNIK.spec').read_text(encoding='utf-8');workflow=(BASE.parent/'.github/workflows/build-windows.yml').read_text(encoding='utf-8')
     assert "brand_pixmap('sputnik-logo.png'" in source and "brand_pixmap('sputnik-icon.png'" in source
     assert 'homeOfficialLogo' in source and 'sidebarOfficialIcon' in source
-    assert "icon='sputnik/assets/sputnik.ico'" in spec and 'BLOCK03-FIX01-Windows' in workflow
+    assert "icon='sputnik/assets/sputnik.ico'" in spec and 'BLOCK03-FIX02-Windows' in workflow
     assert 'SPUTNIK_REQUIRE_QT' in workflow and 'dist/SPUTNIK.exe' in workflow

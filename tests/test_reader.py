@@ -709,3 +709,62 @@ def test_reader_layout_embedded(app, tmp_path, monkeypatch):
     finally:
         w.close()
         s.close()
+
+
+@pytest.mark.parametrize("index_open", [True, False])
+@pytest.mark.parametrize("pressure", ["tools", "results", "both"])
+def test_reader_layout_inner_group_pressure(reader, app, index_open, pressure):
+    """Native metrics may exceed even a single FIX01 group.
+
+    510px minus 16px of margins leaves 494px. The synthetic widths make
+    a single group's old minimum at least 497px, and the combined case
+    adds extra headroom. They are not asserted to be Windows font metrics.
+    """
+    from sputnik.app import STYLE
+
+    r = reader
+    r.setStyleSheet(STYLE + r.styleSheet())
+    if r.tree.isHidden() == index_open:
+        r.toggle.click()
+    r.query.setText("Москва")
+    r.find()
+    r.hits = list(r.hits) * 1000
+    r.num = len(r.hits) - 1
+    r.hit(0)
+    assert r.counter.text() == "153000 / 153000"
+    tools = (r.settings_button, r.star, r.notes_button, r.word_button)
+    results = (r.exact, r.counter, *r.hit_buttons)
+    pressured = []
+    if pressure in ("tools", "both"):
+        pressured.append(tools)
+        for w, minimum in zip(tools, (120, 120, 121, 121)):
+            w.setMinimumWidth(max(minimum + (20 if pressure == "both" else 0),
+                                  w.minimumSizeHint().width()))
+    if pressure in ("results", "both"):
+        pressured.append(results)
+        for w, minimum in zip(results, (120, 137, 120, 120)):
+            w.setMinimumWidth(max(minimum + (20 if pressure == "both" else 0),
+                                  w.minimumSizeHint().width()))
+
+    for width, height in ((1080, 680), (510, 335), (1080, 680), (510, 335)):
+        r.resize(width, height)
+        app.processEvents()
+        app.processEvents()
+        assert r.height() <= height, reader_metrics(r)
+        assert_reader_controls(r, width)
+        assert r.tree.isHidden() != index_open
+        for widgets in pressured:
+            for i, w in enumerate(widgets):
+                assert w.width() >= w.minimumWidth()
+                for other in widgets[i+1:]:
+                    assert not w.geometry().intersects(other.geometry())
+            assert (len({w.y() for w in widgets}) > 1) if width == 510 else (
+                max(w.geometry().top() for w in widgets)
+                <= min(w.geometry().bottom() for w in widgets))
+        assert r.counter.text() == "153000 / 153000"
+    r.hit_buttons[1].click()
+    assert r.counter.text() == "1 / 153000"
+    r.hit_buttons[0].click()
+    assert r.counter.text() == "153000 / 153000"
+    app.processEvents()
+    assert_reader_controls(r, 510)

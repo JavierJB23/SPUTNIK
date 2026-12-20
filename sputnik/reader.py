@@ -6,7 +6,6 @@ from PySide6.QtGui import QPixmap, QTextCursor, QKeySequence, QShortcut
 from PySide6.QtWidgets import (
     QWidget,
     QVBoxLayout,
-    QHBoxLayout,
     QLayout,
     QTreeWidget,
     QTreeWidgetItem,
@@ -112,12 +111,114 @@ class AdaptiveRow(QLayout):
             item.setGeometry(geometry.translated(rect.topLeft()))
 
 
+class ControlFlow(QLayout):
+    """Keep whole controls visible; wrap within a group if native metrics demand it.
+
+    A group's minimum width is its widest individual control, not the sum
+    of a fixed row. The same geometry calculation drives height-for-width
+    and placement, so neither the outer toolbar nor the search bar clips
+    controls or forces the reader wider than the space assigned by Qt.
+    """
+
+    def __init__(self, parent):
+        super().__init__(parent)
+        self._items = []
+        self._stretches = set()
+        self.setContentsMargins(0, 0, 0, 0)
+        self.setSpacing(5)
+
+    def addWidget(self, widget, stretch=0):
+        super().addWidget(widget)
+        if stretch:
+            self._stretches.add(widget)
+
+    def addItem(self, item):
+        self._items.append(item)
+        self.invalidate()
+
+    def count(self):
+        return len(self._items)
+
+    def itemAt(self, index):
+        return self._items[index] if 0 <= index < self.count() else None
+
+    def takeAt(self, index):
+        if 0 <= index < self.count():
+            item = self._items.pop(index)
+            self._stretches.discard(item.widget())
+            self.invalidate()
+            return item
+
+    def expandingDirections(self):
+        return Qt.Orientation.Horizontal
+
+    def hasHeightForWidth(self):
+        return True
+
+    @staticmethod
+    def _width(item):
+        return max(item.minimumSize().width(), item.sizeHint().width())
+
+    def minimumSize(self):
+        return QSize(max((self._width(i) for i in self._items), default=0),
+                     max((i.minimumSize().height() for i in self._items), default=0))
+
+    def sizeHint(self):
+        width = sum(self._width(i) for i in self._items) + self.spacing() * max(0, self.count() - 1)
+        return QSize(width, self.heightForWidth(width))
+
+    def _placements(self, width):
+        gap = self.spacing()
+        rows = []
+        row = []
+        used = 0
+        for item in self._items:
+            w = self._width(item)
+            if row and used + gap + w > width:
+                rows.append(row)
+                row, used = [], 0
+            used += (gap if row else 0) + w
+            row.append((item, w))
+        if row:
+            rows.append(row)
+        # When four controls need two rows, prefer two balanced pairs if they fit.
+        if len(rows) == 2 and len(self._items) == 4:
+            pairs = [[(i, self._width(i)) for i in self._items[j:j+2]] for j in (0, 2)]
+            if all(sum(w for _, w in pair) + gap <= width for pair in pairs):
+                rows = pairs
+        y = 0
+        placements = []
+        for row in rows:
+            extra = max(0, width - sum(w for _, w in row) - gap * (len(row) - 1))
+            stretch = next((i for i, _ in row if i.widget() in self._stretches), None)
+            sizes = [(i, w + extra if i is stretch else w) for i, w in row]
+            heights = [AdaptiveRow._height(i, w) for i, w in sizes]
+            h = max(heights)
+            x = 0
+            for (item, w), ih in zip(sizes, heights):
+                placements.append((item, QRect(x, y + (h - ih) // 2, w, ih)))
+                x += w + gap
+            y += h + gap
+        return placements
+
+    def heightForWidth(self, width):
+        return max((rect.bottom() + 1 for _, rect in self._placements(width)), default=0)
+
+    def minimumHeightForWidth(self, width):
+        return self.heightForWidth(width)
+
+    def setGeometry(self, rect):
+        super().setGeometry(rect)
+        for item, geometry in self._placements(rect.width()):
+            item.setGeometry(geometry.translated(rect.topLeft()))
+
+
 def control_group():
     widget = QWidget()
-    layout = QHBoxLayout(widget)
-    layout.setContentsMargins(0, 0, 0, 0)
-    layout.setSpacing(5)
-    return widget, layout
+    policy = QSizePolicy(QSizePolicy.Policy.Preferred, QSizePolicy.Policy.Preferred)
+    policy.setHeightForWidth(True)
+    widget.setSizePolicy(policy)
+    return widget, ControlFlow(widget)
 
 
 class Matrix(QAbstractTableModel):
