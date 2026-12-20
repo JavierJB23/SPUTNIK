@@ -124,7 +124,8 @@ def test_exact_and_acute(lib):
 def test_index_link_and_preferences(reader, app):
     r = reader
     r.step(1)
-    assert r.section == S and r.tree.topLevelItemCount() == 44
+    assert r.section == S and r.tree.topLevelItemCount() == 45
+    assert r.tree.topLevelItem(44).text(0) == "Bibliografía"
     assert r.items[S].childCount() == 1
     r.follow(r.lib.rows["demo-v-rule"])
     assert r.target == "demo-v-rule" and r.back == [S]
@@ -369,11 +370,14 @@ def test_word_categories(lib, category):
     assert ("PERSONAL-Ё" in value) == (category == CATEGORIES[5])
     assert ("CLAVE-TEST" in value) == (category == CATEGORIES[4])
     assert ("CLAVE-PRÁCTICA" in value) == (category == CATEGORIES[2])
+    if category == "Bibliografía":
+        assert "§ 1" in value and "Ficha de verificación" in value
+        assert not opened.inline_shapes and not opened.tables
     if category == "Teoría":
         assert (
             len(opened.inline_shapes) == 2
             and "Москва́ и Орёл" in value
-            and "§ 1" in value
+            and "§ 1" not in value
         )
         assert any(p.style.name == "List Bullet" for p in opened.paragraphs)
         assert any(p.style.name == "Heading 2" for p in opened.paragraphs)
@@ -466,7 +470,9 @@ def test_demo_isolation_and_safety(lib):
         for b in lib.sub(s, "block")
         for field in content(lib, b)
     )
-    assert list(search(lib, lib.rows[L], "example.invalid"))
+    assert not list(search(lib, lib.rows[L], "example.invalid"))
+    from sputnik.bibliography import bibliography
+    assert any("https://example.invalid/" in e.links for e in bibliography(lib, [lib.rows[L]]))
     assert not list(search(lib, lib.rows[L], "correct_option_id"))
 
 
@@ -768,3 +774,134 @@ def test_reader_layout_inner_group_pressure(reader, app, index_open, pressure):
     assert r.counter.text() == "153000 / 153000"
     app.processEvents()
     assert_reader_controls(r, 510)
+
+
+def test_editorial_projection_exact_variants(lib):
+    """No asymmetric loss of ordinaria, acentuada, traducción or transcripción."""
+    from copy import deepcopy
+    from sputnik.theory import content
+    e = deepcopy(lib.rows[B])
+    e["data"].update(ru="Привет!", text_ru="Привет!", text_ru_stressed="Приве́т!",
+                     es="¡Hola!", translation="¡Hola!", transcription="[prʲɪˈvʲet]")
+    rendered = list(content(lib, e))
+    assert rendered.count(("ru", "Привет!")) == 1
+    assert rendered.count(("es", "¡Hola!")) == 1
+    assert ("stress", "Приве́т!") in rendered and ("phon", "[prʲɪˈvʲet]") in rendered
+    assert not any(style == "class" for style, _ in rendered)
+    assert ("es", "¡Hola!") not in list(content(lib, e, False))
+    assert ("phon", "[prʲɪˈvʲet]") not in list(content(lib, e, True, False))
+    e["data"]["translation"] = "¡Buenas!"
+    e["data"]["text_ru"] = "привет"
+    assert ("ru", "привет") in list(content(lib, e))
+    assert ("es", "¡Buenas!") in list(content(lib, e))
+
+
+def test_editorial_objective_mirror_and_position(lib, reader, app):
+    from sputnik.theory import objectives, mirrors_objectives
+    from copy import deepcopy
+    lesson = lib.rows[L]
+    obj = lib.sub(lesson, "objective")[0]
+    obj["data"]["description"] = lesson["data"]["objectives"][0]
+    obj["title"] = "Título breve de un objetivo"
+    assert list(objectives(lib, lesson)) == lesson["data"]["objectives"]
+    block = next(b for b in lib.sub(lib.rows[S], "block") if b["data"].get("type") == "list")
+    block["data"]["items"] = list(objectives(lib, lesson))
+    block["refs"].append(obj["id"])
+    assert mirrors_objectives(lib, block)
+    reader.open(S)
+    app.processEvents()
+    assert lesson["data"]["objectives"][0] not in reader.toPlainText()
+    reader.open(block["id"])
+    app.processEvents()
+    assert reader.target == block["id"] and not any(
+        x == lesson["data"]["objectives"][0] for x in reader.strings)
+    # An existing record can still point to the original (unmodified) entity.
+    lib.add(L, block["id"], "Apunte sobre los objetivos")
+    assert lib.records(L)[0]["target"] == block["id"]
+    rendered = build(lib, [L])
+    values = [p.text for p in rendered.paragraphs]
+    assert values.count(lesson["data"]["objectives"][0]) == 1
+
+
+def test_bibliography_dedup_shared_scope_and_literals(lib):
+    from sputnik.bibliography import bibliography
+    lesson = lib.rows[L]
+    second = lib.rows["demo-v-second"]
+    ref = lib.rows["demo-v-ref"]
+    ref["data"]["description"] = "Fuente de prueba. Consulta del 18/12/2026. https://example.invalid/"
+    ref["references"] = [ref["data"]["description"]]
+    sample = lib.rows[B]
+    sample["refs"].append(ref["id"])
+    sample["references"] = [ref["title"] + " · 18/12/2026", "Fuente literal distinta"]
+    second["refs"].append(ref["id"])
+    second["references"] = ["Fuente literal distinta"]
+    result = bibliography(lib, [lesson, second])
+    structured = [e for e in result if e.key == (ref["id"], ref["revision"])]
+    assert len(result) == 2 and len(structured) == 1
+    assert structured[0].links == ("https://example.invalid/",)
+    assert sum("Fuente de prueba." in line for line in structured[0].details) == 1
+    assert len([e for e in result if e.title == "Fuente literal distinta"]) == 1
+    assert len(bibliography(lib, [lesson], S)) == 2
+    assert not bibliography(lib, [second], S)
+    assert not list(search(lib, lesson, "Fuente literal distinta"))
+
+
+def test_bibliography_integrated_and_separate(lib, tmp_path):
+    from sputnik.bibliography import bibliography
+    lesson = lib.rows[L]
+    ref = lib.rows["demo-v-ref"]
+    other = lib.rows["demo-v-second"]
+    other["refs"].append(ref["id"])
+    plain = build(lib, [L], ["Teoría", "Ejercicios", "Tests"])
+    assert not any(p.text == ref["title"] for p in plain.paragraphs)
+    doc = build(lib, [L, other["id"]], ["Bibliografía", "Teoría", "Ejercicios", "Tests",
+                                      "Soluciones de ejercicios", "Soluciones de tests"])
+    values = [p.text for p in doc.paragraphs]
+    assert values.count("Bibliografía") == 1
+    idx = values.index("Bibliografía")
+    assert idx > values.index("Soluciones de tests")
+    assert values.count(ref["title"]) == 1 and values.index(ref["title"]) > idx
+    assert any("https://example.invalid/" in r.target_ref for r in doc.part.rels.values()
+               if r.is_external)
+    a, b = tmp_path / "teoria.docx", tmp_path / "fuentes.docx"
+    save(lib, [L], {a: ["Teoría"], b: ["Bibliografía"]})
+    assert not any(p.text == ref["title"] for p in Document(a).paragraphs)
+    assert any(p.text == ref["title"] for p in Document(b).paragraphs)
+    assert not Document(b).tables and not Document(b).inline_shapes
+
+
+@pytest.mark.parametrize("index_open", [True, False])
+def test_reader_layout_bibliography(reader, app, index_open):
+    from sputnik.app import STYLE
+    from sputnik.reader import BIBLIOGRAPHY
+    from sputnik.bibliography import bibliography
+    r = reader
+    r.setStyleSheet(STYLE + r.styleSheet())
+    r.open(S)
+    if r.tree.isHidden() == index_open:
+        r.toggle.click()
+    target = r.target
+    r.open(BIBLIOGRAPHY)
+    assert r.showing_bibliography and r.target == target and not r.star.isEnabled()
+    assert r.section is None and r.bibliography_item.text(0) == "Bibliografía"
+    assert len(r.paper.findChildren(QLabel, "bibliographyEntry")) == len(bibliography(r.lib, [r.lesson]))
+    for width, height in ((1080, 680), (510, 335), (860, 520)):
+        r.resize(width, height)
+        app.processEvents()
+        app.processEvents()
+        assert r.height() <= height, reader_metrics(r)
+        assert_reader_controls(r, width)
+    dialog = Export(r)
+    assert not dialog.checks["Bibliografía"].isChecked()
+    dialog.checks["Bibliografía"].setChecked(True)
+    assert "Bibliografía" in dialog.cats
+    dialog.reject()
+    r.prev.click()
+    assert not r.showing_bibliography and r.target == target
+    assert "example.invalid" not in r.toPlainText()
+    r.open(BIBLIOGRAPHY)
+    r.query.setText("Москва")
+    r.find()
+    app.processEvents()
+    assert not r.showing_bibliography and r.hits and r.star.isEnabled()
+    assert r.tree.isHidden() != index_open

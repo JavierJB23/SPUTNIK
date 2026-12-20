@@ -176,7 +176,7 @@ def test_docx_recovery(tmp_path,academy):
     pkg=mk(tmp_path,m,es,blobs);academy.import_files([pkg]);assert academy.stats()['imported']==0;assert academy.entry(es[1]['id'])['data']['text']=='Москва́'
 
 def test_workflow_manual_exe_only():
-    s=(ROOT/'.github/workflows/build-windows.yml').read_text(encoding='utf-8');assert 'workflow_dispatch:' in s and '\n  push:' not in s and '\n  pull_request:' not in s;assert 'path: dist/SPUTNIK.exe\n' in s and 'FIX02-Validacion' in s and 'Get-FileHash' in s and 'SPUTNIK_REQUIRE_QT' in s
+    s=(ROOT/'.github/workflows/build-windows.yml').read_text(encoding='utf-8');assert 'workflow_dispatch:' in s and '\n  push:' not in s and '\n  pull_request:' not in s;assert 'path: dist/SPUTNIK.exe\n' in s and 'FIX03-Validacion' in s and 'Get-FileHash' in s and 'SPUTNIK_REQUIRE_QT' in s
 
 def test_failure_after_writes_rolls_back(academy,monkeypatch):
     real=academy._plan;calls=0

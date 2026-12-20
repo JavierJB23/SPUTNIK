@@ -170,7 +170,7 @@ class Window(QMainWindow):
         for i,t in enumerate(('Inicio  /  Главная','Mi curso  /  Мой курс','Biblioteca académica','Configuración')):
             if i in (0,2): sv.addWidget(label('APRENDIZAJE' if i==0 else 'ADMINISTRACIÓN','gold'))
             b=button(t,lambda checked=False,n=i:self.navigate(n)); b.setObjectName('nav'); b.setCheckable(True); b.setIcon(QIcon(str(BASE/'assets'/f'nav-{i}.svg'))); self.nav.append(b); sv.addWidget(b)
-        sv.addStretch(); sv.addWidget(label('BLOCK 03 · FIX02','gold')); sv.addWidget(label('Campus local · sin conexión','gold')); side_scroll=QScrollArea();side_scroll.setObjectName('sideScroll');side_scroll.setWidgetResizable(True);side_scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff);side_scroll.setFixedWidth(232);side_scroll.setWidget(side);layout.addWidget(side_scroll); self.side_scroll=side_scroll;self.history=[];self.links=[];self.reader=None;self.loading=False
+        sv.addStretch(); sv.addWidget(label('BLOCK 03 · FIX03','gold')); sv.addWidget(label('Campus local · sin conexión','gold')); side_scroll=QScrollArea();side_scroll.setObjectName('sideScroll');side_scroll.setWidgetResizable(True);side_scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff);side_scroll.setFixedWidth(232);side_scroll.setWidget(side);layout.addWidget(side_scroll); self.side_scroll=side_scroll;self.history=[];self.links=[];self.reader=None;self.loading=False
         main=QVBoxLayout();main.setSpacing(0);layout.addLayout(main,1)
         strip=QFrame();strip.setStyleSheet("QFrame{background:#142D40} QPushButton{padding:7px 10px;border:0} QPushButton:disabled{background:#142D40;color:#96A6AB} QPushButton:focus{border:1px solid #D5A35B}")
         actions=QHBoxLayout(strip);actions.setContentsMargins(14,4,16,4)
@@ -188,6 +188,8 @@ class Window(QMainWindow):
 
     def previous(self):
         if self.stack.currentIndex()==1 and self.current_course in self.items:
+            if self.reader and self.reader.showing_bibliography:
+                self.tabs.setCurrentIndex(0);self.reader.open(self.reader.target);return
             if self.reader and self.reader.back:
                 self.tabs.setCurrentIndex(0);self.reader.open(self.reader.back.pop());return
             if self.links:
@@ -305,6 +307,8 @@ class Window(QMainWindow):
         self.tabs.setVisible(bool(n and n['kind']=='lesson'));self.course_scroll.setVisible(not (n and n['kind']=='lesson'));self.overview.setVisible(not (n and n['kind']=='lesson'))
         e=self.academy.entry(id) if id else None;allrows=self.academy.entries('course');rows=self.academy.course_children(id,allrows);self.lesson_title.setText(n['title'] if n else 'Selecciona tu nivel');self.lesson_status.setText((STATUS[n['status']]+' · '+display_provenance(n['provenance'])+(' · '+n['title_ru'] if n.get('title_ru') else '')) if n else 'Tu viaje por la lengua rusa')
         if n and n['kind']=='lesson':
+            # Publication status remains visible; administrative provenance lives in Biblioteca.
+            self.lesson_status.setText(STATUS[n['status']]+(' · '+n['title_ru'] if n.get('title_ru') else ''))
             if record:self.academy.visit(id);item.setText(1,STATUS[n['status']]+' · Consultada')
             self.loading=True
             self.tabs.setCurrentIndex(0)
@@ -410,7 +414,8 @@ class Window(QMainWindow):
         back=button("Volver",lambda:previous());v.addWidget(back,0,Qt.AlignmentFlag.AlignLeft)
         def previous():
             r=v.itemAt(2).widget()
-            if r.back:r.open(r.back.pop())
+            if r.showing_bibliography:r.open(r.target)
+            elif r.back:r.open(r.back.pop())
             elif history:show(*history.pop())
             else:d.reject()
         def follow(lid,key):
@@ -715,7 +720,7 @@ def main():
         # Stable taskbar identity, independent of temporary onefile path.
         import ctypes
         ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID('SPUTNIK.Academia')
-    app=QApplication(sys.argv); app.setApplicationName('SPUTNIK'); app.setApplicationDisplayName('СПУТНИК — Academia de Lengua Rusa'); app.setApplicationVersion('0.1 BLOCK 03 FIX02'); app.setFont(QFont('Segoe UI',10)); app.setWindowIcon(QIcon(str(BASE/'assets'/'sputnik.ico')))
+    app=QApplication(sys.argv); app.setApplicationName('SPUTNIK'); app.setApplicationDisplayName('СПУТНИК — Academia de Lengua Rusa'); app.setApplicationVersion('0.1 BLOCK 03 FIX03'); app.setFont(QFont('Segoe UI',10)); app.setWindowIcon(QIcon(str(BASE/'assets'/'sputnik.ico')))
     store=None;lock=None
     try:
         profile=data_dir();lock=QLockFile(str(profile/'sputnik.lock'));lock.setStaleLockTime(0)

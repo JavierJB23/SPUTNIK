@@ -1,6 +1,7 @@
 """Section-oriented Qt reader for both authorized lessons and isolated demonstrations."""
 
 from html import escape
+from urllib.parse import urlsplit
 from PySide6.QtCore import Qt, QTimer, QAbstractTableModel, QModelIndex, QRect, QSize
 from PySide6.QtGui import QPixmap, QTextCursor, QKeySequence, QShortcut
 from PySide6.QtWidgets import (
@@ -9,6 +10,8 @@ from PySide6.QtWidgets import (
     QLayout,
     QTreeWidget,
     QTreeWidgetItem,
+    QStyledItemDelegate,
+    QStyleOptionViewItem,
     QSplitter,
     QScrollArea,
     QPushButton,
@@ -24,7 +27,8 @@ from PySide6.QtWidgets import (
 )
 from .study_dialogs import btn, text, Note, Records, Export
 from .study import preference, remember
-from .theory import content, TYPES, search
+from .theory import content, search, study_blocks, mirrors_objectives, resource_caption, resource_credit
+from .bibliography import bibliography
 
 
 class AdaptiveRow(QLayout):
@@ -353,6 +357,32 @@ class Illustration(QPushButton):
         d.exec()
 
 
+BIBLIOGRAPHY = "@bibliography"  # UI-only value; impossible as an RC1 identifier.
+
+
+class IndexDelegate(QStyledItemDelegate):
+    """Wrap index titles at the actual viewport width, including indentation."""
+    def sizeHint(self, option, index):
+        opt = QStyleOptionViewItem(option)
+        self.initStyleOption(opt, index)
+        tree = self.parent()
+        depth = 1
+        parent = index.parent()
+        while parent.isValid():
+            depth += 1
+            parent = parent.parent()
+        width = max(30, tree.viewport().width() - depth * tree.indentation() - 13)
+        flags = Qt.TextFlag.TextWordWrap | Qt.TextFlag.TextWrapAnywhere
+        height = opt.fontMetrics.boundingRect(0, 0, width, 100000, int(flags), opt.text).height()
+        return QSize(width, max(super().sizeHint(option, index).height(), height + 12))
+
+
+class ReadingIndex(QTreeWidget):
+    def resizeEvent(self, event):
+        super().resizeEvent(event)
+        self.scheduleDelayedItemsLayout()
+
+
 class Reader(QWidget):
     def __init__(self, lib, lesson, parent=None, go=None, position=None):
         super().__init__(parent)
@@ -365,6 +395,7 @@ class Reader(QWidget):
         self.active = None
         self.target = lesson["id"]
         self.section = None
+        self.showing_bibliography = False
         self.sections = lib.sub(lesson, "section")
         self.pref = preference(lib.db, "prefs." + lib.scope, {})
         self.size = (
@@ -468,7 +499,13 @@ class Reader(QWidget):
         QShortcut(QKeySequence.StandardKey.Find, self, activated=self.query.setFocus)
         self.split = QSplitter()
         v.addWidget(self.split, 1)
-        self.tree = QTreeWidget()
+        self.tree = ReadingIndex()
+        self.tree.setWordWrap(True)
+        self.tree.setTextElideMode(Qt.TextElideMode.ElideNone)
+        self.tree.setIndentation(13)
+        self.tree.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
+        self.tree.header().setSectionResizeMode(QHeaderView.ResizeMode.Stretch)
+        self.tree.setItemDelegate(IndexDelegate(self.tree))
         self.tree.setHeaderLabel("En esta lección")
         self.tree.setMinimumWidth(118)
         self.tree.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Expanding)
@@ -491,6 +528,9 @@ class Reader(QWidget):
             for b in lib.sub(s, "block"):
                 if b["data"]["type"] == "heading":
                     item(b, branch)
+        self.bibliography_item = QTreeWidgetItem(self.tree, ["Bibliografía"])
+        self.bibliography_item.setData(0, 256, BIBLIOGRAPHY)
+        self.bibliography_item.setToolTip(0, "Fuentes y referencias de esta lección")
         self.tree.expandAll()
         self.tree.currentItemChanged.connect(
             lambda x, _: self.open(x.data(0, 256)) if x else None
@@ -553,6 +593,8 @@ class Reader(QWidget):
         self.snippet.hide()
         if self.hits:
             self.hit(1)
+        elif self.showing_bibliography and not q:
+            self.show_bibliography()
         else:
             self.open(self.target)
 
@@ -572,6 +614,10 @@ class Reader(QWidget):
         self.snippet.show()
 
     def step(self, n):
+        if self.showing_bibliography:
+            if n < 0:
+                self.open(self.target)
+            return
         ids = [self.lesson["id"]] + [s["id"] for s in self.sections]
         i = ids.index(self.section or ids[0]) + n
         if 0 <= i < len(ids):
@@ -587,6 +633,8 @@ class Reader(QWidget):
             QMessageBox.information(self, "Referencia", "Destino fuera de esta vista.")
 
     def mark(self):
+        if self.showing_bibliography:
+            return
         target = self.section or self.target
         if self.marked:
             self.lib.change(self.marked)
@@ -614,7 +662,79 @@ class Reader(QWidget):
     def note(self, key):
         Note(self, self.lib, self.lesson["id"], key).exec()
 
+    def show_bibliography(self):
+        self.showing_bibliography = True
+        self.section = None
+        self.active = None
+        self.delay.stop()
+        self.query.blockSignals(True)
+        self.query.clear()
+        self.query.blockSignals(False)
+        self.hits = []
+        self.counter.clear()
+        self.snippet.hide()
+        self.prev.setEnabled(True)
+        self.nxt.setEnabled(False)
+        self.star.setEnabled(False)
+        self.where.setText("Bibliografía")
+        self.where.setToolTip("Fuentes de esta lección")
+        self.tree.blockSignals(True)
+        self.tree.setCurrentItem(self.bibliography_item)
+        self.tree.blockSignals(False)
+        self.strings = ["Bibliografía"]
+        paper = QWidget()
+        paper.setObjectName("paper")
+        self.paper = paper
+        layout = QVBoxLayout(paper)
+        layout.setContentsMargins(15, 12, 15, 16)
+        layout.setSpacing(12)
+
+        def label(value, size, color="#142D40", bold=False):
+            lab = text(value)
+            lab.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Preferred)
+            lab.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
+            lab.setStyleSheet(f"font-size:{size}px;color:{color};" + ("font-weight:700;" if bold else ""))
+            layout.addWidget(lab)
+            self.strings.append(value)
+            return lab
+
+        label("Bibliografía", self.size + 9, bold=True)
+        self.strings = ["Bibliografía"]
+        sources = bibliography(self.lib, [self.lesson])
+        label(f"{len(sources)} fuentes registradas" if sources else "No hay fuentes registradas.",
+              max(13, self.size - 2), "#49616E")
+        for entry in sources:
+            heading = label(entry.title, self.size + 1, "#386D59", True)
+            heading.setObjectName("bibliographyEntry")
+            for line in entry.details:
+                label(line, self.size)
+            for n, url in enumerate(entry.links, 1):
+                lab = text("")
+                lab.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Preferred)
+                lab.setTextFormat(Qt.TextFormat.RichText)
+                lab.setTextInteractionFlags(Qt.TextInteractionFlag.TextBrowserInteraction)
+                lab.setOpenExternalLinks(True)
+                lab.setText('<a style="color:#275F78" href="' + escape(url, quote=True) +
+                            '">Consultar fuente ' + str(n) + ' · ' + escape(urlsplit(url).hostname or "web") + '</a>')
+                lab.setToolTip("<qt>" + escape(url) + "</qt>")
+                lab.setAccessibleName("Consultar fuente: " + url)
+                layout.addWidget(lab)
+                self.strings.append(url)
+            if entry.contexts:
+                label("Utilizada en: " + " · ".join(entry.contexts), max(12, self.size - 3), "#49616E")
+            rule = QFrame()
+            rule.setFrameShape(QFrame.Shape.HLine)
+            rule.setStyleSheet("color:#DAD7CB")
+            layout.addWidget(rule)
+        layout.addStretch()
+        self.area.setWidget(paper)
+        self.area.verticalScrollBar().setValue(0)
+        # Keep the last academic position and personal records unchanged.
+
     def open(self, key, hit=None, history=False):
+        if key == BIBLIOGRAPHY:
+            self.show_bibliography()
+            return
         e = self.lib.rows.get(key)
         if (
             not e
@@ -626,6 +746,8 @@ class Reader(QWidget):
             self.snippet.hide()
         if history and self.target != key:
             self.back.append(self.target)
+        self.showing_bibliography = False
+        self.star.setEnabled(True)
         self.target = key
         self.section = (
             e["parent"]
@@ -648,24 +770,12 @@ class Reader(QWidget):
         paper.setObjectName("paper")
         self.paper = paper
         layout = QVBoxLayout(paper)
-        layout.setContentsMargins(15, 9, 15, 16)
-        layout.setSpacing(12)
-        if not i:
-            self.strings.append("Objetivos curriculares")
-            layout.addWidget(text(self.strings[0], "eyebrow"))
-            if self.sections:
-                layout.addWidget(
-                    btn("Empezar lectura   →", lambda: self.step(1), True),
-                    0,
-                    Qt.AlignmentFlag.AlignLeft,
-                )
-            if not any(self.lib.sub(s, "block") for s in self.sections):
-                msg = "Todavía no hay teoría publicada para esta lección."
-                layout.addWidget(text(msg))
-                self.strings.append(msg)
-        blocks = self.lib.sub(root, "block") if i else []
-        if i and not blocks:
-            layout.addWidget(text("Apartado sin bloques disponibles."))
+        layout.setContentsMargins(17, 12, 17, 18)
+        layout.setSpacing(14)
+        blocks = study_blocks(self.lib, root) if i else []
+        # Existing records/links to a mirrored objective block remain navigable.
+        if i and e["kind"] == "block" and mirrors_objectives(self.lib, e):
+            blocks = [b for b in self.lib.sub(root, "block") if b in blocks or b == e]
         self.pending = iter([root, *blocks])
         self.layout_body = layout
         layout.addStretch()
@@ -684,30 +794,29 @@ class Reader(QWidget):
                 return
             frame = QFrame()
             v = QVBoxLayout(frame)
-            v.setContentsMargins(12, 9, 12, 10)
-            v.setSpacing(7)
+            v.setSpacing(6)
             t = e["data"].get("type") if e["kind"] == "block" else None
-            if t:
-                color = {
-                    "rule": "#386D59",
-                    "warning": "#A33D32",
-                    "exception": "#A33D32",
-                    "example": "#D5A35B",
-                }.get(t, "#B2C3C7")
+            accents = {
+                "rule": ("#386D59", "#F0F5F1"),
+                "warning": ("#A33D32", "#FAF0EA"),
+                "exception": ("#A33D32", "#FAF0EA"),
+                "note": ("#668895", "#F0F4F4"),
+                "example": ("#D5A35B", "#F9F4E9"),
+                "summary": ("#386D59", "#F0F5F1"),
+            }
+            if t in accents:
+                color, bg = accents[t]
                 frame.setObjectName("fragment")
-                frame.setStyleSheet(
-                    "QFrame#fragment{background:#F7F5EE;border-left:3px solid "
-                    + color
-                    + ";border-radius:4px}"
-                )
-            kind_label = text(
-                (TYPES.get(t, "Apartado" if self.section else "Lección")).upper()
-                + "   /   r"
-                + str(e["revision"]),
-                "eyebrow",
-            )
+                frame.setStyleSheet(f"QFrame#fragment{{background:{bg};border-left:3px solid {color};border-radius:4px}}")
+                v.setContentsMargins(12, 9, 12, 10)
+            else:
+                v.setContentsMargins(1, 3, 1, 5)
             note_button = btn("+ Apunte", lambda checked=False, k=e["id"]: self.note(k))
-            v.addLayout(AdaptiveRow(kind_label, note_button))
+            note_button.setAccessibleName("Añadir apunte: " + e["title"])
+            note_button.setToolTip("Añadir apunte personal")
+            if mirrors_objectives(self.lib, e):
+                v.addWidget(note_button, 0, Qt.AlignmentFlag.AlignRight)
+            objective_heading = False
             target = frame
             for idx, (style, val) in enumerate(content(self.lib, e, *self.flags())):
                 match = (
@@ -725,47 +834,37 @@ class Reader(QWidget):
                         QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Fixed
                     )
                 else:
+                    credit = None
                     if style == "resource":
-                        d = val["data"]
+                        resource = val
+                        d = resource["data"]
                         if d["mime"] != "audio/wav":
                             try:
-                                v.addWidget(Illustration(self.lib, val))
+                                v.addWidget(Illustration(self.lib, resource))
                             except Exception:
-                                v.addWidget(
-                                    text("Imagen no disponible o dañada", "eyebrow")
-                                )
-                        val = " · ".join(
-                            filter(
-                                None,
-                                [
-                                    val["title"],
-                                    d.get("description"),
-                                    (
-                                        "WAV · sin reproducción"
-                                        if d["mime"] == "audio/wav"
-                                        else "Pulsa para ampliar"
-                                    ),
-                                    d["source"],
-                                    d["license"],
-                                ],
-                            )
-                        )
+                                v.addWidget(text("Imagen no disponible o dañada", "eyebrow"))
+                        val = resource_caption(e, resource)
+                        if d["mime"] == "audio/wav":
+                            val += " · Audio WAV · sin reproducción"
+                        credit = resource_credit(resource)
+                    if e["kind"] == "lesson" and style == "item" and not objective_heading:
+                        head = text("Objetivos de aprendizaje")
+                        head.setStyleSheet(f"font-size:{self.size + 1}px;font-weight:700;color:#386D59")
+                        head.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Preferred)
+                        v.addWidget(head)
+                        self.strings.append("Objetivos de aprendizaje")
+                        objective_heading = True
                     self.strings.append(val)
                     prefix = "•   " if style == "item" else ""
-                    size = self.size + dict(
-                        title=3, heading=4, stress=5, ru=3, ref=-2, phon=-1
-                    ).get(style, 0)
+                    bump = dict(title=7 if t is None else 2, heading=3, stress=5,
+                                ru=4, phon=-1, resource=-1, **{"class": -2}).get(style, 0)
+                    size = max(12, self.size + bump)
                     color = {
-                        "class": "#A33D32",
-                        "stress": "#386D59",
-                        "ref": "#49616E",
-                        "phon": "#49616E",
-                        "missing": "#A33D32",
-                    }.get(style, "#142D40")
+                        "class": "#A33D32", "stress": "#386D59", "resource": "#49616E",
+                        "phon": "#49616E", "missing": "#A33D32",
+                    }.get(style, accents.get(t, ("#142D40", ""))[0] if style == "title" else "#142D40")
                     css = f"font-size:{size}px;color:{color};" + (
-                        "font-weight:700;"
-                        if style in ("title", "stress", "class", "heading")
-                        else ""
+                        "font-weight:700;" if style in ("title", "stress", "ru", "class", "heading") else ""
                     )
                     if len(val) > 1600:
                         w = QTextEdit()
@@ -810,9 +909,28 @@ class Reader(QWidget):
                                 ).replace("\n", "<br>")
                             )
                     w.setStyleSheet(css)
-                v.addWidget(w)
+                if style == "title":
+                    v.addLayout(AdaptiveRow(w, note_button))
+                else:
+                    v.addWidget(w)
+                if style == "resource" and credit:
+                    w.setToolTip("<qt>" + escape("Crédito y licencia: " + credit) + "</qt>")
                 if match:
                     target = w
+            if e["kind"] == "lesson":
+                if self.sections:
+                    v.addWidget(btn("Empezar lectura   →", lambda: self.step(1), True),
+                                0, Qt.AlignmentFlag.AlignLeft)
+                if not any(self.lib.sub(sec, "block") for sec in self.sections):
+                    msg = "Todavía no hay teoría publicada para esta lección."
+                    v.addWidget(text(msg))
+                    self.strings.append(msg)
+            elif e["kind"] == "section" and not study_blocks(self.lib, e):
+                if self.lib.sub(e, "block"):
+                    v.addWidget(btn("Consultar objetivos de la lección", lambda: self.open(self.lesson["id"])),
+                                0, Qt.AlignmentFlag.AlignLeft)
+                else:
+                    v.addWidget(text("Apartado sin bloques disponibles."))
             self.layout_body.insertWidget(self.layout_body.count() - 1, frame)
             if e["id"] == self.target and (self.section or hit):
                 self.active = target

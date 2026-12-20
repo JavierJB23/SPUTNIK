@@ -5,6 +5,7 @@ from bisect import bisect_right
 from itertools import islice
 import re
 from typing import NamedTuple
+from .bibliography import identity
 
 TYPES = dict(
     heading="Encabezado",
@@ -19,34 +20,21 @@ TYPES = dict(
     example="Ejemplo",
 )
 CLASSES = {"F": "Fundamental", "C": "Complementario", "A": "Anticipo · no evaluable"}
-REF = {
-    "author": "Autor",
-    "institution": "Institución",
-    "title": "Título",
-    "edition": "Edición",
-    "url": "URL",
-    "locator": "Localizador",
-    "date": "Fecha",
-    "access_date": "Consulta",
-    "consulted": "Consulta",
-    "claim": "Afirmación",
-    "access": "Acceso",
-    "observations": "Observaciones",
-    "source": "Fuente",
-    "description": "Descripción",
-}
 
 
 def fields(e, translations=True, transcription=True):
+    """Study fields only; identical same-role representations appear once."""
     d = e["data"]
     t = d.get("type") if e["kind"] == "block" else None
     yield "title", e["title"]
+    seen = {"ru": set(), "es": set(), "body": set()}
     if e["title_ru"]:
         yield "ru", e["title_ru"]
+        seen["ru"].add(identity(e["title_ru"]))
     if "classification" in d:
         yield "class", CLASSES[d["classification"]]
     if e["kind"] == "lesson":
-        for v in d.get("objectives", []):
+        for v in dict.fromkeys(d.get("objectives", [])):
             yield "item", v
         if d.get("prerequisite_text"):
             yield "body", "Prerrequisitos · " + d["prerequisite_text"]
@@ -56,9 +44,13 @@ def fields(e, translations=True, transcription=True):
     elif t == "table":
         yield "table", [d["headers"], *d["rows"]]
     elif t == "example":
-        yield "ru", d["ru"]
+        if identity(d["ru"]) not in seen["ru"]:
+            yield "ru", d["ru"]
+            seen["ru"].add(identity(d["ru"]))
     elif t:
-        yield "heading" if t == "heading" else "body", d["text"]
+        if t != "heading" or identity(d["text"]) != identity(e["title"]):
+            yield "heading" if t == "heading" else "body", d["text"]
+        seen["body"].add(identity(d["text"]))
     for key, style in [
         ("text_ru", "ru"),
         ("text_ru_stressed", "stress"),
@@ -69,46 +61,91 @@ def fields(e, translations=True, transcription=True):
         ("explanation", "body"),
         ("context", "body"),
         ("notes", "body"),
-        ("source", "ref"),
     ]:
         if (
-            key == "es"
-            and t != "example"
-            or style == "es"
-            and not translations
-            or style == "phon"
-            and not transcription
+            key == "es" and t != "example"
+            or style == "es" and not translations
+            or style == "phon" and not transcription
         ):
             continue
-        if isinstance(d.get(key), str) and d[key]:
-            yield style, d[key]
-    for ref in e["references"]:
-        yield "ref", ref
+        value = d.get(key)
+        if not isinstance(value, str) or not value:
+            continue
+        group = "ru" if style == "stress" else style
+        if group in seen:
+            norm = identity(value)
+            if norm in seen[group]:
+                continue
+            seen[group].add(norm)
+        yield style, value
 
 
-def citation(e):
-    return "\n".join(
-        [
-            e["title"],
-            *([e["title_ru"]] if e["title_ru"] else []),
-            *(
-                label + " · " + e["data"][k]
-                for k, label in REF.items()
-                if isinstance(e["data"].get(k), str)
-            ),
-            *e["references"],
-        ]
-    )
+def objectives(lib, lesson):
+    seen = set()
+    for value in lesson["data"].get("objectives", []):
+        norm = identity(value)
+        if norm not in seen:
+            seen.add(norm)
+            yield value
+    for obj in lib.sub(lesson, "objective"):
+        value = obj["data"].get("description") or obj["title"]
+        if identity(value) in seen:
+            continue
+        seen.add(identity(value))
+        yield value
+
+
+def mirrors_objectives(lib, e):
+    if e["kind"] != "block" or e["data"].get("type") != "list":
+        return False
+    lesson = next((p for p in lib.path(e) if p["kind"] == "lesson"), None)
+    if not lesson:
+        return False
+    expected = [identity(v) for v in objectives(lib, lesson)]
+    actual = [identity(v) for v in e["data"]["items"]]
+    # Only an exact, complete repetition explicitly tied to objective entities.
+    ids = {x["id"] for x in lib.sub(lesson, "objective")}
+    return bool(expected and actual == expected and ids.intersection(e["refs"]))
+
+
+def study_blocks(lib, section):
+    return [b for b in lib.sub(section, "block") if not mirrors_objectives(lib, b)]
+
+
+def resource_caption(owner, resource):
+    d = resource["data"]
+    desc = d.get("description", "")
+    prior = {identity(v) for style, v in fields(owner)
+             if isinstance(v, str) and style in ("title", "body", "heading")}
+    values = [resource["title"]]
+    if desc and identity(desc) not in prior and identity(desc) != identity(resource["title"]):
+        values.append(desc)
+    return " · ".join(values)
+
+
+def resource_credit(resource):
+    d = resource["data"]
+    return " · ".join(dict.fromkeys(v for v in (d["source"], d["license"]) if v))
 
 
 def content(lib, e, translations=True, transcription=True):
-    yield from fields(e, translations, transcription)
-    if e["kind"] == "lesson":
-        for obj in lib.sub(e, "objective"):
-            if obj["title"] not in e["data"].get("objectives", []):
-                yield "item", obj["title"]
-    for x in lib.related(e, "reference"):
-        yield "ref", citation(x)
+    # The same projection is rendered in Qt, exported, and searched.
+    if mirrors_objectives(lib, e):
+        lesson = next(p for p in lib.path(e) if p["kind"] == "lesson")
+        yield "link", lesson
+        return
+    objective_done = False
+    for style, value in fields(e, translations, transcription):
+        if e["kind"] == "lesson" and style == "item":
+            if not objective_done:
+                yield from (("item", v) for v in objectives(lib, e))
+                objective_done = True
+            continue
+        if style == "class" and value == CLASSES["F"]:
+            continue
+        yield style, value
+    if e["kind"] == "lesson" and not objective_done:
+        yield from (("item", v) for v in objectives(lib, e))
     for x in lib.related(e, "resource"):
         yield "resource", x
     for key in e["refs"]:
@@ -173,7 +210,7 @@ class Search:
             yield lesson
             for s in lib.sub(lesson, "section"):
                 yield s
-                yield from lib.sub(s, "block")
+                yield from study_blocks(lib, s)
 
         if not self.query:
             return
@@ -182,10 +219,10 @@ class Search:
             for i, (style, value) in enumerate(
                 content(lib, e, translations, transcription)
             ):
-                if style in ("missing", "link"):
+                if style in ("missing", "link", "class"):
                     continue
                 if style == "resource":
-                    value = value["title"]
+                    value = resource_caption(e, value)
                 matrix = value if style == "table" else [[value]]
                 for r, row in enumerate(matrix):
                     for c, text in enumerate(row):

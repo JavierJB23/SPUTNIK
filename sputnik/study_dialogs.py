@@ -214,7 +214,7 @@ class Export(QDialog):
         layout.addWidget(self.combined)
         layout.addWidget(
             text(
-                "Las soluciones y los apuntes solo se incluyen al marcarlos. La teoría contiene también las traducciones y transcripciones ocultas en pantalla.",
+                "Las soluciones, los apuntes y la bibliografía solo se incluyen al marcarlos. La bibliografía integrada se añade al final. La teoría contiene también las traducciones y transcripciones ocultas en pantalla.",
                 "subtitle",
             )
         )

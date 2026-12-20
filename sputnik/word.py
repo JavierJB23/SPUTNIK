@@ -6,9 +6,12 @@ from tempfile import TemporaryDirectory
 import os
 from docx import Document
 from docx.shared import Cm, Pt, RGBColor
+from docx.enum.style import WD_STYLE_TYPE
+from docx.opc.constants import RELATIONSHIP_TYPE as RT
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
-from .theory import content, TYPES
+from .theory import content, study_blocks, mirrors_objectives, resource_caption, resource_credit
+from .bibliography import bibliography
 from .paths import BASE
 
 CATEGORIES = (
@@ -18,6 +21,7 @@ CATEGORIES = (
     "Tests",
     "Soluciones de tests",
     "Apuntes personales",
+    "Bibliografía",
 )
 SUPPORTED = ("written", "single_choice")
 
@@ -32,11 +36,13 @@ def compatible(e):
 def groups(lib, lesson, category, section=None):
     if category not in CATEGORIES:
         raise ValueError("Categoría desconocida")
-    if section and category not in (CATEGORIES[0], CATEGORIES[5]):
+    if section and category not in (CATEGORIES[0], CATEGORIES[5], "Bibliografía"):
         return []
+    if category == "Bibliografía":
+        return bibliography(lib, [lesson], section)
     if category == CATEGORIES[0]:
         return [
-            (s, lib.sub(s, "block"))
+            (s, study_blocks(lib, s))
             for s in lib.sub(lesson, "section")
             if (not section or s["id"] == section) and lib.sub(s, "block")
         ]
@@ -91,26 +97,42 @@ def table(doc, values):
                     run.font.color.rgb = RGBColor.from_string("FFFFFF")
 
 
-def provenance(doc, lib, e):
-    doc.add_paragraph(
-        f'{e["id"]} · r{e["revision"]}   /   {lib.origins[e["id"]]}', "Caption"
-    )
+def _callout(paragraph, fill, border):
+    ppr = paragraph._p.get_or_add_pPr()
+    shd = OxmlElement("w:shd")
+    shd.set(qn("w:fill"), fill)
+    borders = OxmlElement("w:pBdr")
+    left = OxmlElement("w:left")
+    for k, v in (("val", "single"), ("sz", "16"), ("space", "8"), ("color", border)):
+        left.set(qn("w:" + k), v)
+    borders.append(left)
+    ppr.append(borders)
+    ppr.append(shd)
 
 
-def render(doc, lib, e):
+def render(doc, lib, e, section_level=2):
+    if mirrors_objectives(lib, e):
+        return
+    t = e["data"].get("type") if e["kind"] == "block" else None
+    objective_heading = False
+    accents = {"rule": ("EFF5EF", "386D59"), "warning": ("FBEFEA", "A33D32"),
+               "exception": ("FBEFEA", "A33D32"), "note": ("EEF3F4", "668895"),
+               "example": ("FBF4E7", "D5A35B"), "summary": ("EFF5EF", "386D59")}
     for style, value in content(lib, e):
         if style == "title":
             if e["kind"] == "block":
-                doc.add_heading(TYPES[e["data"]["type"]] + "  ·  " + value, 3)
+                p = doc.add_heading(value, section_level + 1)
+                if t in accents:
+                    for run in p.runs:
+                        run.font.color.rgb = RGBColor.from_string(accents[t][1])
             elif e["kind"] == "section":
-                doc.add_heading(value, 2)
+                doc.add_heading(value, section_level)
         elif style == "table":
             table(doc, value)
         elif style == "resource":
             d = value["data"]
             if d["mime"] != "audio/wav":
                 from PIL import Image
-
                 raw = lib.blob(value)
                 with Image.open(BytesIO(raw)) as im:
                     w, h = im.size
@@ -119,45 +141,72 @@ def render(doc, lib, e):
                         width=Cm(min(14, 16 * w / h)),
                         height=Cm(min(16, 14 * h / w)),
                     )
-                    shape._inline.docPr.set(
-                        "descr", d.get("description", value["title"])
-                    )
+                    shape._inline.docPr.set("descr", d.get("description", value["title"]))
             else:
-                doc.add_paragraph("Audio WAV · sin reproducción")
-            doc.add_paragraph(
-                " · ".join(
-                    filter(
-                        None,
-                        [
-                            value["title"],
-                            d.get("description"),
-                            d["source"],
-                            d["license"],
-                        ],
-                    )
-                ),
-                "Caption",
-            )
-            provenance(doc, lib, value)
+                doc.add_paragraph("Audio WAV · sin reproducción", "Caption")
+            doc.add_paragraph(resource_caption(e, value), "Caption")
+            # Image attribution/license is distinct from bibliographic citations.
+            credit = resource_credit(value)
+            if credit:
+                doc.add_paragraph("Crédito y licencia del recurso · " + credit, "Caption")
         elif style == "link":
-            doc.add_paragraph(f'Ver {value["title"]} · {value["id"]}', "Caption")
+            doc.add_paragraph(f'Ver: {value["title"]}', "Caption")
         elif style == "item":
+            if e["kind"] == "lesson" and not objective_heading:
+                doc.add_heading("Objetivos de aprendizaje", section_level)
+                objective_heading = True
             doc.add_paragraph(value, "List Bullet")
-        elif style in ("ru", "stress", "heading"):
-            r = doc.add_paragraph().add_run(value)
-            r.bold = True
-            r.font.size = Pt(14)
-            r.font.color.rgb = RGBColor.from_string("386D59")
+        elif style == "heading":
+            p = doc.add_paragraph(value, "Sputnik Subheading")
+        elif style in ("ru", "stress", "phon", "es", "class"):
+            styles = {"ru": "Sputnik Russian", "stress": "Sputnik Stressed",
+                      "phon": "Sputnik Phonetic", "es": "Sputnik Translation",
+                      "class": "Sputnik Classification"}
+            p = doc.add_paragraph(value, styles[style])
+            if t == "example" and style in ("ru", "stress", "phon", "es"):
+                _callout(p, *accents[t])
         else:
-            doc.add_paragraph(
-                value, "Caption" if style in ("ref", "phon", "missing") else "Normal"
-            )
-    provenance(doc, lib, e)
+            p = doc.add_paragraph(value, "Caption" if style == "missing" else "Normal")
+            if t in accents and style == "body":
+                _callout(p, *accents[t])
 
 
-def activity(doc, lib, e, solutions):
+def _hyperlink(paragraph, url):
+    link = OxmlElement("w:hyperlink")
+    link.set(qn("r:id"), paragraph.part.relate_to(url, RT.HYPERLINK, is_external=True))
+    run = OxmlElement("w:r")
+    props = OxmlElement("w:rPr")
+    color = OxmlElement("w:color")
+    color.set(qn("w:val"), "275F78")
+    props.append(color)
+    under = OxmlElement("w:u")
+    under.set(qn("w:val"), "single")
+    props.append(under)
+    run.append(props)
+    node = OxmlElement("w:t")
+    node.text = url
+    run.append(node)
+    link.append(run)
+    paragraph._p.append(link)
+
+
+def render_bibliography(doc, entries, has_previous):
+    if has_previous:
+        doc.add_page_break()
+    doc.add_heading("Bibliografía", 1)
+    for entry in entries:
+        doc.add_heading(entry.title, 2)
+        for line in entry.details:
+            doc.add_paragraph(line, "Normal")
+        for url in entry.links:
+            _hyperlink(doc.add_paragraph(style="Sputnik Source Link"), url)
+        if entry.contexts:
+            doc.add_paragraph("Utilizada en: " + " · ".join(entry.contexts), "Caption")
+
+
+def activity(doc, lib, e, solutions, level=3):
     d = e["data"]
-    doc.add_heading(e["title"], 3)
+    doc.add_heading(e["title"], level)
     doc.add_paragraph(d["prompt"])
     if solutions:
         if d["type"] == "written":
@@ -176,7 +225,6 @@ def activity(doc, lib, e, solutions):
                 doc.add_paragraph(o["text"], "List Bullet")
         else:
             doc.add_paragraph("________________________________________________")
-    provenance(doc, lib, e)
 
 
 def build(lib, ids, categories=("Teoría",), section=None):
@@ -196,58 +244,95 @@ def build(lib, ids, categories=("Teoría",), section=None):
     num = OxmlElement("w:fldSimple")
     num.set(qn("w:instr"), "PAGE")
     footer._p.append(num)
-    for name, size, color in [
-        ("Normal", 11, "142D40"),
-        ("Heading 1", 21, "142D40"),
-        ("Heading 2", 17, "A33D32"),
-        ("Heading 3", 13, "386D59"),
-        ("Caption", 9, "49616E"),
+    for name, size, color, before, after in [
+        ("Normal", 11, "142D40", 0, 7),
+        ("Title", 25, "142D40", 0, 12),
+        ("Heading 1", 19, "142D40", 17, 8),
+        ("Heading 2", 16, "386D59", 14, 6),
+        ("Heading 3", 13, "142D40", 11, 5),
+        ("Heading 4", 12, "142D40", 9, 4),
+        ("Caption", 9, "49616E", 4, 6),
+        ("List Bullet", 11, "142D40", 0, 5),
     ]:
-        f = doc.styles[name].font
+        st = doc.styles[name]
+        f = st.font
         f.name = "Calibri"
         f.size = Pt(size)
         f.color.rgb = RGBColor.from_string(color)
+        st.paragraph_format.space_before = Pt(before)
+        st.paragraph_format.space_after = Pt(after)
+        st.paragraph_format.line_spacing = 1.13
+        if name.startswith("Heading") or name == "Title":
+            st.paragraph_format.keep_with_next = True
+    for name, size, color, bold, indent, after in [
+        ("Sputnik Russian", 16, "142D40", True, .3, 3),
+        ("Sputnik Stressed", 16, "386D59", True, .3, 3),
+        ("Sputnik Phonetic", 10, "49616E", False, .3, 3),
+        ("Sputnik Translation", 11, "142D40", False, .3, 7),
+        ("Sputnik Classification", 10, "A33D32", True, 0, 4),
+        ("Sputnik Subheading", 13, "142D40", True, 0, 5),
+        ("Sputnik Source Link", 9, "275F78", False, 0, 4),
+    ]:
+        st = doc.styles.add_style(name, WD_STYLE_TYPE.PARAGRAPH)
+        st.base_style = doc.styles["Normal"]
+        st.font.name = "Calibri"
+        st.font.size = Pt(size)
+        st.font.color.rgb = RGBColor.from_string(color)
+        st.font.bold = bold
+        st.paragraph_format.left_indent = Cm(indent)
+        st.paragraph_format.space_after = Pt(after)
+        if name in ("Sputnik Subheading", "Sputnik Russian", "Sputnik Stressed"):
+            st.paragraph_format.keep_with_next = True
+    selected = [lesson for lesson in lib.lessons if lesson["id"] in ids]
+    if not selected or any(category not in CATEGORIES for category in categories):
+        raise ValueError("Selección o categoría desconocida")
     if lib.scope == "demo":
-        doc.add_paragraph("DEMOSTRACIÓN TÉCNICA  /  Sin valor académico", "Caption")
+        doc.add_paragraph("DEMOSTRACIÓN TÉCNICA · Sin progreso ni publicación en el curso", "Caption")
+    if len(selected) == 1:
+        lesson = selected[0]
+        doc.add_paragraph(lib.path(lesson)[-2]["title"], "Caption")
+        doc.add_heading(lesson["title"], 0)
+    else:
+        doc.add_heading("Material de estudio", 0)
     count = 0
-    for category in categories:
+    # Regardless of the caller's ordering, bibliography is always appended once.
+    for category in dict.fromkeys(categories):
+        if category == "Bibliografía":
+            continue
         first = True
-        for lesson in lib.lessons:
-            if lesson["id"] not in ids:
-                continue
+        for lesson in selected:
             material = groups(lib, lesson, category, section)
             if not material:
                 continue
             if first:
-                doc.add_heading(category, 0)
+                doc.add_heading(category, 1)
                 first = False
             count += 1
-            doc.add_paragraph(
-                "   /   ".join(x["title"] for x in lib.path(lesson)[:-1]), "Caption"
-            )
-            doc.add_heading(lesson["title"], 1)
+            if len(selected) > 1:
+                doc.add_heading(lesson["title"], 2)
+            depth = 2 if len(selected) == 1 else 3
             if category == "Teoría":
-                render(doc, lib, lesson)
+                render(doc, lib, lesson, depth)
                 for sec, blocks in material:
-                    render(doc, lib, sec)
+                    render(doc, lib, sec, depth)
                     for block in blocks:
-                        render(doc, lib, block)
+                        render(doc, lib, block, depth)
             elif category == "Apuntes personales":
                 for r in material:
-                    doc.add_heading(r["title"], 2)
-                    doc.add_paragraph(
-                        f'{r["target"]} · r{r["revision"]} · {r["modified"]} · {lib.status(r)}',
-                        "Caption",
-                    )
+                    doc.add_heading(r["title"], depth)
+                    doc.add_paragraph(" · ".join(filter(None, (r["modified"], lib.status(r)))), "Caption")
                     doc.add_paragraph(r["note"])
             else:
-                provenance(doc, lib, lesson)
                 for test, items in material:
                     if test:
-                        doc.add_heading(test["title"], 2)
-                        provenance(doc, lib, test)
+                        doc.add_heading(test["title"], depth)
                     for x in items:
-                        activity(doc, lib, x, category.startswith("Soluciones"))
+                        activity(doc, lib, x, category.startswith("Soluciones"), depth + bool(test))
+    if "Bibliografía" in categories:
+        entries = bibliography(lib, selected, section)
+        if entries:
+            render_bibliography(doc, entries, bool(count))
+            count += 1
     if not count:
         raise ValueError("Sin material disponible para esta selección.")
     return doc
