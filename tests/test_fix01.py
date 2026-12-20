@@ -169,7 +169,7 @@ def test_review_metadata_required():
 
 
 def test_brand_resources():
-    assert VERSION=='СПУТНИК v0.1 — BLOCK 03 — BUILD01'
+    assert VERSION=='СПУТНИК v0.1 — BLOCK 03 — FIX01'
     for name in ['sputnik-icon.png','sputnik-logo.png','identity-preview.png']:
         assert (BASE/'assets'/name).read_bytes().startswith(b'\x89PNG\r\n\x1a\n')
     for name in ['sputnik-icon.svg','sputnik-logo.svg']:

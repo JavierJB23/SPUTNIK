@@ -1,12 +1,13 @@
 """Section-oriented Qt reader for both authorized lessons and isolated demonstrations."""
 
 from html import escape
-from PySide6.QtCore import Qt, QTimer, QAbstractTableModel, QModelIndex
+from PySide6.QtCore import Qt, QTimer, QAbstractTableModel, QModelIndex, QRect, QSize
 from PySide6.QtGui import QPixmap, QTextCursor, QKeySequence, QShortcut
 from PySide6.QtWidgets import (
     QWidget,
     QVBoxLayout,
     QHBoxLayout,
+    QLayout,
     QTreeWidget,
     QTreeWidgetItem,
     QSplitter,
@@ -25,6 +26,98 @@ from PySide6.QtWidgets import (
 from .study_dialogs import btn, text, Note, Records, Export
 from .study import preference, remember
 from .theory import content, TYPES, search
+
+
+class AdaptiveRow(QLayout):
+    """Two logical groups, one row when they fit, two otherwise.
+
+    The minimum width is the largest group, not their sum. Height-for-width
+    reserves the second row before the parent lays out the reading viewport.
+    No fixed button widths, elision, hidden actions or resize-event hysteresis.
+    """
+    def __init__(self, first, second, *, wide_floor=0, gap=5):
+        super().__init__()
+        self._items = []
+        self.wide_floor = wide_floor
+        self.setContentsMargins(0, 0, 0, 0)
+        self.setSpacing(gap)
+        self.addWidget(first)
+        self.addWidget(second)
+
+    def addItem(self, item):
+        self._items.append(item)
+        self.invalidate()
+
+    def count(self):
+        return len(self._items)
+
+    def itemAt(self, index):
+        return self._items[index] if 0 <= index < self.count() else None
+
+    def takeAt(self, index):
+        if 0 <= index < self.count():
+            item = self._items.pop(index)
+            self.invalidate()
+            return item
+
+    def expandingDirections(self):
+        return Qt.Orientation.Horizontal
+
+    def hasHeightForWidth(self):
+        return True
+
+    def _wide_width(self):
+        return max(self.wide_floor, sum(i.sizeHint().width() for i in self._items)
+                   + self.spacing() * max(0, self.count() - 1))
+
+    def minimumSize(self):
+        if not self._items:
+            return QSize(0, 0)
+        return QSize(max(i.minimumSize().width() for i in self._items),
+                     max(i.minimumSize().height() for i in self._items))
+
+    def sizeHint(self):
+        width = self._wide_width()
+        return QSize(width, self.heightForWidth(width))
+
+    @staticmethod
+    def _height(item, width):
+        h = item.heightForWidth(width) if item.hasHeightForWidth() else -1
+        return max(item.minimumSize().height(), item.sizeHint().height() if h < 0 else h)
+
+    def _placements(self, width):
+        if self.count() != 2:
+            return [(i, QRect(0, 0, width, self._height(i, width))) for i in self._items]
+        first, second = self._items
+        right = min(width, max(second.minimumSize().width(), second.sizeHint().width()))
+        gap = self.spacing()
+        if width >= self._wide_width():
+            left = width - right - gap
+            h = max(self._height(first, left), self._height(second, right))
+            return [(first, QRect(0, 0, left, h)),
+                    (second, QRect(left + gap, 0, right, h))]
+        h = self._height(first, width)
+        return [(first, QRect(0, 0, width, h)),
+                (second, QRect(width - right, h + gap, right, self._height(second, right)))]
+
+    def heightForWidth(self, width):
+        return max((rect.bottom() + 1 for _, rect in self._placements(width)), default=0)
+
+    def minimumHeightForWidth(self, width):
+        return self.heightForWidth(width)
+
+    def setGeometry(self, rect):
+        super().setGeometry(rect)
+        for item, geometry in self._placements(rect.width()):
+            item.setGeometry(geometry.translated(rect.topLeft()))
+
+
+def control_group():
+    widget = QWidget()
+    layout = QHBoxLayout(widget)
+    layout.setContentsMargins(0, 0, 0, 0)
+    layout.setSpacing(5)
+    return widget, layout
 
 
 class Matrix(QAbstractTableModel):
@@ -85,6 +178,9 @@ class Grid(QTableView):
         self.verticalHeader().setSectionResizeMode(
             QHeaderView.ResizeMode.ResizeToContents
         )
+        # The table viewport, not its columns, participates in the outer layout.
+        self.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Fixed)
+        self.setMinimumWidth(0)
         self.setFixedHeight(min(360, 75 + len(data) * (size * 2 + 8)))
         self.setAccessibleName("Tabla académica")
         if match:
@@ -178,16 +274,19 @@ class Reader(QWidget):
         self.setObjectName("reader")
         self.setStyleSheet(
             """QWidget#reader{background:#FFFEFA} QWidget#reader QPushButton{padding:5px 8px;font-size:13px}
+    QWidget#reader QPushButton#secondary:checked{background:#DDE7E6;color:#142D40;border:1px solid #386D59}
     QWidget#reader QTreeWidget::item{padding:6px 1px} QWidget#reader QLineEdit{padding:5px}
     QWidget#reader QScrollArea, QWidget#paper{background:#FFFEFA}"""
         )
         v = QVBoxLayout(self)
         v.setContentsMargins(8, 7, 8, 6)
         v.setSpacing(6)
-        bar = QHBoxLayout()
-        bar.setSpacing(5)
-        v.addLayout(bar)
+        self.nav_group, bar = control_group()
+        self.tools_group, tools = control_group()
+        self.toolbar = AdaptiveRow(self.nav_group, self.tools_group, wide_floor=570)
+        v.addLayout(self.toolbar)
         self.toggle = btn("Índice", self.toggle_tree)
+        self.toggle.setCheckable(True)
         bar.addWidget(self.toggle)
         self.prev = btn("‹", lambda: self.step(-1))
         self.nxt = btn("›", lambda: self.step(1))
@@ -199,10 +298,11 @@ class Reader(QWidget):
             b.setToolTip(label)
             bar.addWidget(b)
         self.where = text("", "subtitle")
+        self.where.setWordWrap(False)
         bar.addWidget(self.where, 1)
-        settings = btn("Aa", lambda: None)
+        settings = self.settings_button = btn("Aa", lambda: None)
         settings.setAccessibleName("Preferencias de lectura")
-        bar.addWidget(settings)
+        tools.addWidget(settings)
         menu = QMenu(settings)
         settings.setMenu(menu)
         for name, n in [
@@ -222,32 +322,41 @@ class Reader(QWidget):
             a.toggled.connect(lambda on, k=key: self.setting(k, on))
         self.star = btn("☆", self.mark)
         self.star.setAccessibleName("Marcador del apartado")
-        bar.addWidget(self.star)
-        bar.addWidget(btn("Apuntes", self.records))
-        bar.addWidget(btn("Word", lambda: Export(self).exec(), True))
-        find = QHBoxLayout()
-        v.addLayout(find)
+        tools.addWidget(self.star)
+        self.notes_button = btn("Apuntes", self.records)
+        self.word_button = btn("Word", lambda: Export(self).exec(), True)
+        tools.addWidget(self.notes_button)
+        tools.addWidget(self.word_button)
+        self.query_group, find = control_group()
+        self.results_group, results = control_group()
+        self.searchbar = AdaptiveRow(self.query_group, self.results_group)
+        v.addLayout(self.searchbar)
         self.query = QLineEdit()
         self.query.setAccessibleName("Buscar en la teoría")
         self.query.setPlaceholderText("Buscar en la teoría…")
         self.query.setClearButtonEnabled(True)
+        self.query.setMinimumWidth(128)
         find.addWidget(self.query, 1)
         self.exact = btn("Exacta", self.find)
         self.exact.setCheckable(True)
         self.exact.setToolTip(
             "Desactivada: ignora mayúsculas y acento agudo. Е y Ё se distinguen."
         )
-        find.addWidget(self.exact)
+        results.addWidget(self.exact)
         self.counter = text("")
         self.counter.setWordWrap(False)
-        find.addWidget(self.counter)
+        self.counter.setAccessibleName("Contador de coincidencias")
+        results.addWidget(self.counter)
+        self.hit_buttons = []
         for t, n in [("↑", -1), ("↓", 1)]:
             b = btn(t, lambda checked=False, n=n: self.hit(n))
             b.setAccessibleName(
                 "Coincidencia anterior" if n < 0 else "Coincidencia siguiente"
             )
-            find.addWidget(b)
+            self.hit_buttons.append(b)
+            results.addWidget(b)
         self.snippet = text("", "subtitle")
+        self.snippet.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Preferred)
         self.snippet.hide()
         v.addWidget(self.snippet)
         self.delay = QTimer(self)
@@ -261,6 +370,8 @@ class Reader(QWidget):
         self.tree = QTreeWidget()
         self.tree.setHeaderLabel("En esta lección")
         self.tree.setMinimumWidth(118)
+        self.tree.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Expanding)
+        self.tree.setAccessibleName("Índice de la lección")
         self.split.addWidget(self.tree)
         self.items = {}
 
@@ -292,7 +403,11 @@ class Reader(QWidget):
         self.tree.setVisible(
             self.pref.get("index", not parent or parent.width() >= 900)
         )
+        # Only the explicit Índice control hides the tree. Dragging cannot
+        # collapse it behind that preference or squeeze the reading pane.
+        self.split.setChildrenCollapsible(False)
         self.split.setCollapsible(1, False)
+        self.toggle.setChecked(not self.tree.isHidden())
         self.open(self.target)
 
     def toPlainText(self):
@@ -301,6 +416,7 @@ class Reader(QWidget):
     def toggle_tree(self):
         self.tree.setVisible(self.tree.isHidden())
         self.pref["index"] = not self.tree.isHidden()
+        self.toggle.setChecked(self.pref["index"])
         remember(self.lib.db, "prefs." + self.lib.scope, self.pref)
 
     def setting(self, key, value):
@@ -483,20 +599,14 @@ class Reader(QWidget):
                     + color
                     + ";border-radius:4px}"
                 )
-            actions = QHBoxLayout()
-            v.addLayout(actions)
-            actions.addWidget(
-                text(
-                    (TYPES.get(t, "Apartado" if self.section else "Lección")).upper()
-                    + "   /   r"
-                    + str(e["revision"]),
-                    "eyebrow",
-                ),
-                1,
+            kind_label = text(
+                (TYPES.get(t, "Apartado" if self.section else "Lección")).upper()
+                + "   /   r"
+                + str(e["revision"]),
+                "eyebrow",
             )
-            actions.addWidget(
-                btn("+ Apunte", lambda checked=False, k=e["id"]: self.note(k))
-            )
+            note_button = btn("+ Apunte", lambda checked=False, k=e["id"]: self.note(k))
+            v.addLayout(AdaptiveRow(kind_label, note_button))
             target = frame
             for idx, (style, val) in enumerate(content(self.lib, e, *self.flags())):
                 match = (

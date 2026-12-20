@@ -495,3 +495,217 @@ def test_export_partial_and_integrated(lib):
     assert "CLAVE-" not in value and "PERSONAL-Ё" not in value
     lib.rows["demo-v-ex"]["data"]["type"] = "oral"
     assert not groups(lib, lib.rows[L], "Ejercicios")
+
+
+def reader_metrics(r):
+    """Useful native Qt metrics if a runner rejects the geometry."""
+    return dict(
+        style=r.style().objectName(),
+        reader=(r.width(), r.height()),
+        minimum=r.minimumSizeHint().toTuple(),
+        hint=r.sizeHint().toTuple(),
+        toolbar_min=r.toolbar.minimumSize().toTuple(),
+        toolbar_hint=r.toolbar.sizeHint().toTuple(),
+        search_min=r.searchbar.minimumSize().toTuple(),
+        search_hint=r.searchbar.sizeHint().toTuple(),
+        splitter_min=r.split.minimumSizeHint().toTuple(),
+        tree=r.tree.width(),
+        area=r.area.width(),
+    )
+
+
+def assert_reader_controls(r, width):
+    assert r.width() <= width and r.area.width() >= 220, reader_metrics(r)
+    for group in (r.nav_group, r.tools_group, r.query_group, r.results_group):
+        assert group.isVisible() and r.rect().contains(group.geometry()), reader_metrics(r)
+        for i in range(group.layout().count()):
+            w = group.layout().itemAt(i).widget()
+            assert w.isVisible() and group.rect().contains(w.geometry()), (w.text(), reader_metrics(r))
+            assert w.width() >= w.minimumSizeHint().width(), (w.text(), reader_metrics(r))
+            if isinstance(w, type(r.star)):
+                assert w.width() >= w.sizeHint().width(), (w.text(), reader_metrics(r))
+                assert w.focusPolicy() != Qt.FocusPolicy.NoFocus
+    assert not r.nav_group.geometry().intersects(r.tools_group.geometry())
+    assert not r.query_group.geometry().intersects(r.results_group.geometry())
+    assert r.split.geometry().top() > r.results_group.geometry().bottom()
+    assert r.query.width() >= 128
+    assert r.counter.width() >= r.counter.fontMetrics().horizontalAdvance(r.counter.text())
+    assert r.area.horizontalScrollBar().maximum() == 0, reader_metrics(r)
+
+
+@pytest.mark.parametrize("width,height", [(510, 335), (860, 520), (1080, 680)])
+@pytest.mark.parametrize("index_open", [True, False])
+@pytest.mark.parametrize("metric_pressure", [False, True])
+def test_reader_layout_responsive(reader, app, width, height, index_open, metric_pressure):
+    from sputnik.app import STYLE
+
+    r = reader
+    # Exercise the actual campus styling as well as deterministic native-style
+    # minimum-width pressure, without claiming to emulate Windows itself.
+    r.setStyleSheet(STYLE + r.styleSheet())
+    if metric_pressure:
+        for b in (r.toggle, r.prev, r.nxt, r.settings_button, r.star,
+                  r.notes_button, r.word_button, r.exact, *r.hit_buttons):
+            b.setMinimumWidth(max(88, b.minimumSizeHint().width()))
+    if r.tree.isHidden() == index_open:
+        r.toggle.click()
+    assert r.toggle.isChecked() == index_open
+    assert preference(r.lib.db, "prefs." + r.lib.scope, {}).get("index", True) == index_open
+    r.resize(1080, 680)
+    app.processEvents()
+    r.query.setText("Москва")
+    r.find()
+    assert len(r.hits) == 153
+    # Long counter with valid hits (no need to create academic data).
+    r.hits = list(r.hits) * 1000
+    r.num = len(r.hits) - 1
+    r.hit(0)
+    assert r.counter.text() == "153000 / 153000"
+    target = r.target
+    r.resize(width, height)
+    app.processEvents()
+    app.processEvents()
+    assert r.target == target and r.tree.isHidden() != index_open
+    assert r.height() <= height, reader_metrics(r)
+    assert_reader_controls(r, width)
+    if width == 510:
+        capture(r, "reader-compact-search-" + ("open" if index_open else "closed")
+                + ("-pressure" if metric_pressure else ""), app)
+    if width == 510:
+        assert r.tools_group.geometry().top() >= r.nav_group.geometry().bottom()
+    if width == 1080:
+        assert r.tools_group.y() == r.nav_group.y()
+    r.hit_buttons[1].click()
+    assert r.counter.text() == "1 / 153000"
+    r.hit_buttons[0].click()
+    assert r.counter.text() == "153000 / 153000"
+    app.processEvents()
+    assert_reader_controls(r, width)
+    # Layout pressure must not permanently constrain the parent window.
+    r.resize(1080, 680)
+    app.processEvents()
+    assert r.tools_group.y() == r.nav_group.y()
+    r.resize(width, height)
+    app.processEvents()
+    r.query.clear()
+    r.find()
+    r.open("demo-v-grids")
+    for size in (13, 32, 17):
+        r.size = size
+        r.setting("size", size)
+        app.processEvents()
+        tables = r.paper.findChildren(Grid)
+        assert len(tables) == 2
+        assert tables[0].horizontalScrollBar().maximum() > 0
+        assert tables[0].model().columnCount() == 9
+        assert tables[1].model().rowCount() == 150
+        assert_reader_controls(r, width)
+        for table in tables:
+            assert table.width() <= r.area.viewport().width()
+    r.open("demo-v-media")
+    app.processEvents()
+    for image in r.paper.findChildren(Illustration):
+        assert image.width() <= r.area.viewport().width()
+        assert not image.pic.isNull()
+    assert len(r.paper.findChildren(Illustration)) == 2
+    assert_reader_controls(r, width)
+    assert r.tree.isHidden() != index_open
+
+
+def test_reader_layout_compact_actions(reader, app):
+    from sputnik.app import STYLE
+    r = reader
+    r.setStyleSheet(STYLE + r.styleSheet())
+    r.resize(510, 335)
+    r.open(S)
+    app.processEvents()
+    r.nxt.click()
+    assert r.section == "demo-v-grids"
+    r.prev.click()
+    assert r.section == S
+    r.star.click()
+    assert r.marked and r.star.text() == "★"
+    r.star.click()
+    assert not r.marked
+    menu = r.settings_button.menu()
+    assert menu is not None
+    menu.actions()[0].trigger()
+    assert r.size == 19
+    next(a for a in menu.actions() if a.text() == "Mostrar traducciones").trigger()
+    assert r.flags()[0] is False
+    # Open the actual dialogs using the compact toolbar controls, then close
+    # them in the nested Qt event loop without manual interaction.
+    from PySide6.QtCore import QTimer
+    from PySide6.QtWidgets import QDialog
+    visited = []
+    def visit(cls):
+        def close():
+            obj = app.activeModalWidget()
+            visited.append(isinstance(obj, cls))
+            if isinstance(obj, QDialog):
+                obj.reject()
+        QTimer.singleShot(30, close)
+    visit(Records)
+    r.notes_button.click()
+    visit(Export)
+    r.word_button.click()
+    assert visited == [True, True]
+    r.toggle.click()
+    assert r.tree.isHidden() and not r.toggle.isChecked()
+    r2 = Reader(r.lib, r.lesson)
+    assert r2.tree.isHidden() and not r2.toggle.isChecked()
+    r2.close()
+    r.toggle.click()
+    assert not r.tree.isHidden() and r.toggle.isChecked()
+    app.processEvents()
+    assert_reader_controls(r, 510)
+
+
+def test_reader_layout_embedded(app, tmp_path, monkeypatch):
+    """Real course tab plus actual demo dialog, not just standalone Reader."""
+    from PySide6.QtCore import QTimer
+    from PySide6.QtWidgets import QDialog
+    s = Store(tmp_path / "embedded.db")
+    a = Academy(s)
+    a.import_files([OFF, BASE])
+    w = Window(s)
+    w.resize(780, 520)
+    w.show()
+    w.navigate(1)
+    w.open_course(A)
+    app.processEvents()
+    for expanded in (False, True, False):
+        w.focus_mode.setChecked(expanded)
+        w.focus_reading(expanded)
+        app.processEvents()
+        r = w.reader
+        assert_reader_controls(r, r.parentWidget().width())
+    w.navigate(2)
+    monkeypatch.setattr("sputnik.app.ask_item", lambda *args: (args[-1][0], True))
+    visited = []
+    def inspect_dialog():
+        d = app.activeModalWidget()
+        try:
+            assert isinstance(d, QDialog)
+            d.resize(530, 420)
+            app.processEvents()
+            r = d.findChild(Reader)
+            assert r is not None
+            r.open("demo-v-grids")
+            app.processEvents()
+            assert d.width() <= 530
+            assert_reader_controls(r, 510)
+            assert r.paper.findChildren(Grid)[0].horizontalScrollBar().maximum() > 0
+            visited.append(True)
+        except Exception as exc:
+            visited.append(exc)
+        finally:
+            if isinstance(d, QDialog):
+                d.reject()
+    QTimer.singleShot(50, inspect_dialog)
+    w.demonstration()
+    try:
+        assert visited == [True], visited
+    finally:
+        w.close()
+        s.close()
